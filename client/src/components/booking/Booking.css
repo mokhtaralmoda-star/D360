@@ -27,11 +27,23 @@
 }
 
 .booking-page button:focus-visible,
-.booking-page a:focus-visible,
-.booking-page input:focus-visible,
-.booking-page select:focus-visible {
+.booking-page a:focus-visible {
   outline: 3px solid rgba(0, 168, 168, 0.3);
   outline-offset: 2px;
+}
+
+/* الحقول داخل الحاوية المخصصة: الحاوية نفسها تعرض حلقة التركيز،
+   لذا نُلغي أي إطار/ظل داخلي على العنصر نفسه لمنع ظهور مربعين متراكبين. */
+.booking-page .booking-input-wrap input:focus,
+.booking-page .booking-input-wrap input:focus-visible,
+.booking-page .booking-select-wrap select:focus,
+.booking-page .booking-select-wrap select:focus-visible,
+.booking-page .booking-input-wrap textarea:focus,
+.booking-page .booking-input-wrap textarea:focus-visible {
+  outline: none;
+  outline-offset: 0;
+  box-shadow: none;
+  border: 0;
 }
 
 .booking-container {
