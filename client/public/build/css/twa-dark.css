@@ -1906,3 +1906,276 @@ Input States
     text-decoration: none;
     font-family: "regularFont";
 }
+/* ===== RESTORED dark: damage assessment centers styles ===== */
+.damage-assesment-centers {
+padding: 78px 0;
+    background-color: #ffffff;
+    background-image: url("../assets/images/damage-assesment-centers-bg.svg");
+    min-height: 910px;
+    height: fit-content !important;
+    background-repeat: no-repeat;
+    text-align: center;
+}
+.damage-assesment-centers .drop-down-custom {
+display: flex;
+        justify-content: end;
+        margin-top: 32px;
+}
+.damage-assesment-centers .drop-down-custom .btn {
+align-items: center;
+            display: flex;
+            height: 58px;
+            background-color: #04adab;
+            border-radius: 300px;
+            padding: 12px 27px;
+            font-size: 16px;
+            font-weight: bold;
+            border: none;
+}
+.damage-assesment-centers .drop-down-custom .btn .vr {
+margin: 0 10px;
+}
+.damage-assesment-centers .drop-down-custom .dropdown-toggle::after {
+display: none;
+}
+.damage-assesment-centers .dac-list {
+margin-top: 32px;
+        /*        max-height: 500px;*/
+        overflow-y: auto;
+        scrollbar-width: none;
+        padding: 0 !important;
+}
+[dir=rtl] .damage-assesment-centers .dac-list {
+padding-right: 0;
+    padding-left: 10px;
+    scrollbar-width: none;
+    padding: 0 !important;
+}
+.damage-assesment-centers .dac-list .dac-list-card {
+background-color: #f9f9f9;
+    border: 1px solid #f0f0f0;
+    padding: 11px;
+    border-radius: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 17px;
+}
+.damage-assesment-centers .dac-list .dac-list-card:first-child {
+margin-top: 0;
+}
+.damage-assesment-centers .dac-list .dac-list-card .dac-list-card-left {
+margin-right: 34px;
+        display: flex;
+        align-items: center;
+}
+[dir=rtl] .damage-assesment-centers .dac-list .dac-list-card .dac-list-card-left {
+margin-left: 34px;
+    margin-right: 0 !important;
+}
+.damage-assesment-centers .dac-list .dac-list-card .dac-list-card-left .doc-icon {
+padding: 16.25px 10.25px;
+    background-color: rgba(177, 179, 179, 0.2);
+    border-radius: 4.82px;
+    margin-right: 8px;
+}
+[dir=rtl] .damage-assesment-centers .dac-list .dac-list-card .dac-list-card-left .doc-icon {
+margin-left: 8px;
+    margin-right: 0;
+}
+.damage-assesment-centers .dac-list .dac-list-card .dac-list-card-left .dac-details {
+display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    align-items: center;
+}
+.damage-assesment-centers .dac-list .dac-list-card .dac-list-card-left .dac-details .badges {
+display: flex;
+}
+.damage-assesment-centers .dac-list .dac-list-card .dac-list-card-left .dac-details .badges .green-tag {
+color: #33835c;
+            background-color: rgba(51, 131, 92, 0.2);
+            padding: 5px 8px;
+            border-radius: 300px;
+            white-space: nowrap;
+}
+.damage-assesment-centers .dac-list .dac-list-card .dac-list-card-left .dac-details .badges .red-tag {
+color: #BD0000;
+            background-color: #E5000033;
+            padding: 5px 8px;
+            border-radius: 300px;
+            white-space: nowrap;
+}
+.damage-assesment-centers .dac-list .dac-list-card .dac-list-card-left .dac-details .badges .blue-tag {
+color: #2374ba;
+            background-color: rgba(35, 116, 186, 0.1019607843);
+            padding: 5px 8px;
+            border-radius: 300px;
+            white-space: nowrap;
+}
+.damage-assesment-centers .dac-list .dac-list-card .dac-list-card-left .dac-details .working-hrs {
+width: 56%;
+}
+.damage-assesment-centers .dac-list .dac-list-card .dac-list-card-left .dac-details h3 {
+width: 75%;
+        text-align: left;
+}
+.damage-assesment-centers .dac-list .dac-list-card .dac-list-card-left .dac-details .city-name {
+width: 25%;
+        text-align: right;
+}
+.damage-assesment-centers .dac-list .dac-list-card .dac-list-card-left .dac-details .distance {
+width: 44%;
+        justify-content: flex-end;
+}
+[dir=rtl] .damage-assesment-centers .dac-list .dac-list-card .dac-list-card-left .dac-details h3 {
+text-align: right;
+}
+[dir=rtl] .damage-assesment-centers .dac-list .dac-list-card .dac-list-card-left .dac-details .city-name {
+text-align: left;
+}
+.damage-assesment-centers .dac-list .dac-list-card .dac-list-card-left .dac-details h3 {
+width: 25%;
+        text-align: left;
+}
+.damage-assesment-centers .dac-list .dac-list-card .dac-list-card-left .dac-details .city-name {
+width: 15%;
+}
+.damage-assesment-centers .dac-list .dac-list-card .dac-list-card-left .dac-details .working-hrs {
+width: 30%;
+}
+.damage-assesment-centers .dac-list .dac-list-card .dac-list-card-left .dac-details .distance {
+width: 30%;
+        justify-content: flex-end;
+}
+[dir=rtl] .damage-assesment-centers .dac-list .dac-list-card .dac-list-card-left .dac-details h3 {
+text-align: right;
+}
+[dir=rtl] .damage-assesment-centers .dac-list .dac-list-card .dac-list-card-left .dac-details .city-name {
+text-align: left;
+}
+.damage-assesment-centers .dac-list .dac-list-card .dac-list-card-left .dac-details h3 {
+width: 28%;
+        text-align: left;
+}
+.damage-assesment-centers .dac-list .dac-list-card .dac-list-card-left .dac-details .city-name {
+width: 15%;
+}
+.damage-assesment-centers .dac-list .dac-list-card .dac-list-card-left .dac-details .working-hrs {
+width: 33%;
+}
+.damage-assesment-centers .dac-list .dac-list-card .dac-list-card-left .dac-details .distance {
+width: 24%;
+        justify-content: flex-end;
+}
+[dir=rtl] .damage-assesment-centers .dac-list .dac-list-card .dac-list-card-left .dac-details h3 {
+text-align: right;
+}
+.damage-assesment-centers .dac-list .dac-list-card .dac-list-card-left .dac-details .badges .red-tag,
+    .damage-assesment-centers .dac-list .dac-list-card .dac-list-card-left .dac-details .badges .blue-tag {
+display: inline-block;
+}
+.objection-details .damage-assesment-centers .dac-list {
+height: auto !important;
+        max-height: fit-content;
+}
+.objection-details .damage-assesment-centers {
+height: auto !important;
+}
+.damage-assesment-centers {
+height: auto;
+}
+.dac-details {
+display: block !important;
+        text-align: start;
+        gap: 10px;
+}
+.damage-assesment-centers .dac-list .dac-list-card .dac-list-card-left {
+margin-right: 0 !important;
+}
+.damage-assesment-centers {
+background-image: none;
+}
+.rental-page .damage-assesment-centers .dac-list {
+max-height: fit-content !important;
+}
+.rental-page .damage-assesment-centers {
+background-image: none !important;
+    min-height: -moz-fit-content;
+    min-height: fit-content !important;
+}
+.damage-assesment-centers .dac-list .dac-list-card.service-item .dac-list-card-left .dac-details h3 {
+width: 20%;
+    word-break: break-word;
+}
+.damage-assesment-centers .dac-list .dac-list-card.service-item .dac-list-card-left .dac-details .city-name {
+width: 12%;
+}
+.damage-assesment-centers .dac-list .dac-list-card.service-item .dac-list-card-left .dac-details .working-hrs {
+width: 26%;
+}
+.damage-assesment-centers .dac-list .dac-list-card.service-item .dac-list-card-left .dac-details .service-request {
+width: 17%;
+    font-size: 12px;
+    line-height: 15px;
+    color: #000;
+}
+.damage-assesment-centers .dac-list .dac-list-card.service-item .dac-list-card-left .dac-details .distance {
+width: 25%;
+}
+.damage-assesment-centers .dac-list .dac-list-card.service-item .dac-list-card-left .dac-details .service-request a {
+display: inline-block;
+    color: #2374BA;
+    text-decoration: none;
+}
+.damage-assesment-centers .dac-list .dac-list-card.service-item .dac-list-card-left .dac-details .service-request .service-icon {
+width: 15px;
+    height: 15px;
+    object-fit: contain;
+    object-position: center;
+}
+.damage-assesment-centers .dac-list .dac-list-card.service-item .dac-list-card-left .dac-details .distance {
+width: 50%;
+        justify-content: flex-start;
+}
+.damage-assesment-centers .dac-list .dac-list-card.service-item .dac-list-card-left .dac-details h3 {
+width: 24%;
+}
+.damage-assesment-centers .dac-list .dac-list-card.service-item .dac-list-card-left .dac-details .working-hrs {
+width: 36%;
+}
+.damage-assesment-centers .dac-list .dac-list-card.service-item .dac-list-card-left .dac-details .service-request {
+width: 25%;
+}
+.damage-assesment-centers .dac-list .dac-list-card.service-item .dac-list-card-left .dac-details .city-name {
+width: 15%;
+}
+.damage-assesment-centers .dac-list .dac-list-card.service-item .dac-list-card-left .dac-details h3 {
+width: 50%;
+}
+.damage-assesment-centers .dac-list .dac-list-card.service-item .dac-list-card-left .dac-details .city-name {
+width: 50%;
+}
+.damage-assesment-centers .dac-list .dac-list-card.service-item .dac-list-card-left .dac-details .working-hrs {
+width: 63%;
+}
+.damage-assesment-centers .dac-list .dac-list-card.service-item .dac-list-card-left .dac-details .service-request {
+width: 37%;
+        text-align: right;
+}
+.damage-assesment-centers .dac-list .dac-list-card.service-item .dac-list-card-left .dac-details h3,
+    .damage-assesment-centers .dac-list .dac-list-card.service-item .dac-list-card-left .dac-details .city-name,
+    .damage-assesment-centers .dac-list .dac-list-card.service-item .dac-list-card-left .dac-details .working-hrs,
+    .damage-assesment-centers .dac-list .dac-list-card.service-item .dac-list-card-left .dac-details .service-request,
+    .damage-assesment-centers .dac-list .dac-list-card.service-item .dac-list-card-left .dac-details .distance {
+width: 100%;
+}
+.damage-assesment-centers .dac-list .dac-list-card.service-item .dac-list-card-left .dac-details .service-request {
+text-align: left;
+}
+.damage-assesment-centers .dac-list .dac-list-card.service-item .dac-list-card-left .dac-details .service-request {
+margin-bottom: 8px;
+}
+.damage-assesment-centers .dac-list .dac-list-card.service-item .dac-list-card-left .dac-details .service-request span {
+display: block;
+}
