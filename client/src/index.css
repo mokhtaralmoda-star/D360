@@ -189,3 +189,25 @@
     visibility: visible !important;
   }
 }
+
+/* ============================================================
+   FIX (v2): Tailwind v4 preflight forces `img { display: block }`,
+   which pushes the icon of `.btn-back` / `.btn-next` onto its own line
+   above the label ("السابق" / "التالي") inside the original Taqdeer pages,
+   making the two buttons look overlapped. Restore inline icons in buttons.
+   ============================================================ */
+.btn img,
+.btn-back img,
+.btn-next img {
+  display: inline-block;
+  vertical-align: middle;
+}
+
+.btn-back,
+.btn-next {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  line-height: 1;
+}
