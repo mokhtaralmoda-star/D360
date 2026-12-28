@@ -42,10 +42,15 @@ export default function OriginalHtmlPage({
         const doc = new DOMParser().parseFromString(text, "text/html");
 
         // 1) أنماط الرأس
-        const styles = Array.from(
-          doc.querySelectorAll('link[rel="stylesheet"], style')
+        const styleNodes = Array.from(
+          doc.querySelectorAll('link[rel="stylesheet"]')
+        ) as HTMLLinkElement[];
+        const inlineStyles = Array.from(
+          doc.querySelectorAll("style")
         ) as HTMLElement[];
-        styles.forEach((node) => {
+
+        // حقن الأنماط المضمّنة فوراً (لا تحتاج انتظار تحميل)
+        inlineStyles.forEach((node) => {
           const el = node.cloneNode(true) as HTMLElement;
           document.head.appendChild(el);
           injectedNodesRef.current.push(el);
@@ -56,16 +61,51 @@ export default function OriginalHtmlPage({
           title || doc.querySelector("title")?.textContent?.trim() || "";
         if (pageTitle) document.title = pageTitle;
 
-        // 3) ضخ جسم الصفحة داخل الحاوية
+        // 3) ضخ جسم الصفحة داخل الحاوية (مخفياً حتى اكتمال الأنماط)
         const bodyHtml = doc.body?.innerHTML ?? "";
         if (cancelled) return;
         if (containerRef.current) containerRef.current.innerHTML = bodyHtml;
+
+        // 4) حقن أوراق الأنماط الخارجية وانتظار اكتمال تحميلها قبل الإظهار
+        // حتى لا تظهر الصفحة "مكسورة" لثوانٍ ثم تتزبط (Flash of Unstyled Content).
+        await new Promise<void>((resolve) => {
+          let remaining = styleNodes.length;
+          if (remaining === 0) return resolve();
+          const done = () => {
+            remaining -= 1;
+            if (remaining <= 0) resolve();
+          };
+          styleNodes.forEach((node) => {
+            const el = node.cloneNode(true) as HTMLLinkElement;
+            el.onload = () => done();
+            el.onerror = () => done();
+            document.head.appendChild(el);
+            injectedNodesRef.current.push(el);
+          });
+        });
+
+        if (cancelled) return;
         setState("ready");
 
         // 4) جمع السكربتات وتنفيذها بالتتابع بعد وجود العناصر
-        const scripts: ScriptItem[] = Array.from(doc.scripts).map((s) =>
-          s.src ? { src: new URL(s.getAttribute("src") || "", window.location.origin).href } : { code: s.textContent || "" }
-        );
+        const scripts: ScriptItem[] = Array.from(doc.scripts)
+          .filter((s) => {
+            // استثنِ السكربتات غير التنفيذية (JSON-LD / application/json ...)
+            const t = (s.getAttribute("type") || "").trim().toLowerCase();
+            if (!t) return true;
+            return (
+              t === "text/javascript" ||
+              t === "application/javascript" ||
+              t === "module" ||
+              t === "text/ecmascript" ||
+              t === "application/ecmascript"
+            );
+          })
+          .map((s) =>
+            s.src
+              ? { src: new URL(s.getAttribute("src") || "", window.location.origin).href }
+              : { code: s.textContent || "" }
+          );
         await runScriptsSequentially(scripts, injectedNodesRef.current);
       } catch (e) {
         if (!cancelled) {
