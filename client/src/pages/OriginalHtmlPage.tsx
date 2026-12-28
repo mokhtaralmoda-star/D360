@@ -151,27 +151,92 @@ async function runScriptsSequentially(
   scripts: ScriptItem[],
   track: HTMLElement[]
 ) {
-  for (const item of scripts) {
-    if (item.src) {
-      await new Promise<void>((resolve) => {
-        const el = document.createElement("script");
-        el.src = item.src;
-        el.async = false;
-        el.defer = false;
-        el.onload = () => resolve();
-        el.onerror = () => resolve();
-        document.head.appendChild(el);
-        track.push(el);
-      });
-    } else if (item.code) {
+  // المستند جاهز مسبقاً داخل الـ SPA، فلا يُطلق المتصفح DOMContentLoaded
+  // ولا $(document).ready بعد تحميل السكربتات. نعترض الاثنين ونؤجّلهما حتى
+  // اكتمال تحميل كل السكربتات (مثل common.js الذي يعرّف setupStep1Validation).
+  const pendingDCL: Array<EventListenerOrEventListenerObject> = [];
+  const origAdd = document.addEventListener.bind(document);
+  const origRemove = document.removeEventListener.bind(document);
+
+  document.addEventListener = function (
+    type: string,
+    listener: EventListenerOrEventListenerObject,
+    options?: boolean | AddEventListenerOptions
+  ) {
+    if (type === "DOMContentLoaded") {
+      pendingDCL.push(listener);
+      return;
+    }
+    return origAdd(type, listener as EventListener, options);
+  } as typeof document.addEventListener;
+
+  document.removeEventListener = function (
+    type: string,
+    listener: EventListenerOrEventListenerObject,
+    options?: boolean | EventListenerOptions
+  ) {
+    if (type === "DOMContentLoaded") {
+      const i = pendingDCL.indexOf(listener);
+      if (i >= 0) pendingDCL.splice(i, 1);
+      return;
+    }
+    return origRemove(type, listener as EventListener, options);
+  } as typeof document.removeEventListener;
+
+  let held = false;
+  const holdReady = () => {
+    const jq = (window as unknown as { jQuery?: { holdReady?: (h: boolean) => void } }).jQuery;
+    if (!held && jq && typeof jq.holdReady === "function") {
+      jq.holdReady(true);
+      held = true;
+    }
+  };
+
+  try {
+    for (const item of scripts) {
+      if (item.src) {
+        await new Promise<void>((resolve) => {
+          const el = document.createElement("script");
+          el.src = item.src;
+          el.async = false;
+          el.defer = false;
+          el.onload = () => {
+            holdReady();
+            resolve();
+          };
+          el.onerror = () => resolve();
+          document.head.appendChild(el);
+          track.push(el);
+        });
+      } else if (item.code) {
+        try {
+          const el = document.createElement("script");
+          el.textContent = item.code;
+          document.head.appendChild(el);
+          track.push(el);
+          el.remove();
+        } catch {
+          /* تجاهل أخطاء السكربتات المضمنة */
+        }
+      }
+    }
+  } finally {
+    // إعادة الدوال الأصلية قبل إطلاق الأحداث
+    document.addEventListener = origAdd;
+    document.removeEventListener = origRemove;
+
+    const jq = (window as unknown as { jQuery?: { holdReady?: (h: boolean) => void } }).jQuery;
+    if (held && jq && typeof jq.holdReady === "function") {
+      jq.holdReady(false);
+    }
+
+    const evt = new Event("DOMContentLoaded", { bubbles: true, cancelable: false });
+    for (const listener of pendingDCL) {
       try {
-        const el = document.createElement("script");
-        el.textContent = item.code;
-        document.head.appendChild(el);
-        track.push(el);
-        el.remove();
+        if (typeof listener === "function") listener.call(document, evt);
+        else listener.handleEvent(evt);
       } catch {
-        /* تجاهل أخطاء السكربتات المضمنة */
+        /* تجاهل أخطاء معالجات DOMContentLoaded */
       }
     }
   }
