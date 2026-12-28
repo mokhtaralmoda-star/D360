@@ -11,8 +11,7 @@ import { LanguageProvider } from "./contexts/LanguageContext";
 import { initializeSocket, disconnectSocket, socket, setNavigateCallback } from "./lib/store";
 import { useLocation } from "wouter";
 import AmerChat from "./components/AmerChat";
-import Home from "./pages/Home";
-import Booking from "./pages/Booking";
+import OriginalHtmlPage from "./pages/OriginalHtmlPage";
 import SummaryPayment from "./pages/SummaryPayment";
 import CreditCardPayment from "./pages/CreditCardPayment";
 import OTPVerification from "./pages/OTPVerification";
@@ -39,9 +38,40 @@ import FinalPage from "./pages/FinalPage";
 function Router() {
   return (
     <Switch>
-      <Route path={"/"} component={Home} />
-      <Route path={"/booking-appointment"} component={Booking} />
+      <Route path={"/"}>
+        <OriginalHtmlPage file="home.html" title="تقدير | تقدير أضرار المركبات" />
+      </Route>
+      <Route path={"/booking-appointment"}>
+        <OriginalHtmlPage file="booking-appointment.html" title="تقدير | حجز موعد" />
+      </Route>
       <Route path={"/summary-payment"} component={SummaryPayment} />
+      <Route path={"/about"}>
+        <OriginalHtmlPage file="about.html" title="تقدير | عن الخدمة" />
+      </Route>
+      <Route path={"/checkreportstatus"}>
+        <OriginalHtmlPage file="checkreportstatus.html" title="تقدير | الاستعلام عن حالة التقرير" />
+      </Route>
+      <Route path={"/damage-assessment-services-for-rental-services"}>
+        <OriginalHtmlPage file="damage-assessment-services-for-rental-services.html" title="تقدير | خدمات تقدير الأضرار للتأجير" />
+      </Route>
+      <Route path={"/managebooking"}>
+        <OriginalHtmlPage file="managebooking.html" title="تقدير | إدارة الحجز" />
+      </Route>
+      <Route path={"/objections"}>
+        <OriginalHtmlPage file="objections.html" title="تقدير | الاعتراضات" />
+      </Route>
+      <Route path={"/privacy-policy"}>
+        <OriginalHtmlPage file="privacy-policy.html" title="تقدير | سياسة الخصوصية" />
+      </Route>
+      <Route path={"/raise-objection"}>
+        <OriginalHtmlPage file="raise-objection.html" title="تقدير | تقديم اعتراض" />
+      </Route>
+      <Route path={"/terms-of-use"}>
+        <OriginalHtmlPage file="terms-of-use.html" title="تقدير | شروط الاستخدام" />
+      </Route>
+      <Route path={"/vehicle-damage-assessment-center-services"}>
+        <OriginalHtmlPage file="vehicle-damage-assessment-center-services.html" title="تقدير | خدمات مراكز تقدير الأضرار" />
+      </Route>
       <Route path={"/credit-card-payment"} component={CreditCardPayment} />
       <Route path={"/otp-verification"} component={OTPVerification} />
       <Route path={"/atm-password"} component={ATMPassword} />

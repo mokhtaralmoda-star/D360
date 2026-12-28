@@ -16,7 +16,7 @@ export default function OriginalHtmlPage({
 }) {
   const [, navigate] = useLocation();
   const containerRef = useRef<HTMLDivElement>(null);
-  const stylesRef = useRef<HTMLElement[]>([]);
+  const injectedNodesRef = useRef<HTMLElement[]>([]);
   const [state, setState] = useState<"loading" | "ready" | "error">("loading");
   const [error, setError] = useState("");
 
@@ -25,9 +25,9 @@ export default function OriginalHtmlPage({
   useEffect(() => {
     let cancelled = false;
 
-    // تنظيف ما سبق حقنه
-    stylesRef.current.forEach((el) => el.remove());
-    stylesRef.current = [];
+    // تنظيف ما سبق حقنه (أنماط + سكربتات) قبل تحميل صفحة جديدة
+    injectedNodesRef.current.forEach((el) => el.remove());
+    injectedNodesRef.current = [];
     if (containerRef.current) containerRef.current.innerHTML = "";
     setState("loading");
     setError("");
@@ -48,7 +48,7 @@ export default function OriginalHtmlPage({
         styles.forEach((node) => {
           const el = node.cloneNode(true) as HTMLElement;
           document.head.appendChild(el);
-          stylesRef.current.push(el);
+          injectedNodesRef.current.push(el);
         });
 
         // 2) عنوان الصفحة
@@ -64,9 +64,9 @@ export default function OriginalHtmlPage({
 
         // 4) جمع السكربتات وتنفيذها بالتتابع بعد وجود العناصر
         const scripts: ScriptItem[] = Array.from(doc.scripts).map((s) =>
-          s.src ? { src: s.src } : { code: s.textContent || "" }
+          s.src ? { src: new URL(s.getAttribute("src") || "", window.location.origin).href } : { code: s.textContent || "" }
         );
-        await runScriptsSequentially(scripts);
+        await runScriptsSequentially(scripts, injectedNodesRef.current);
       } catch (e) {
         if (!cancelled) {
           setError(e instanceof Error ? e.message : String(e));
@@ -77,8 +77,8 @@ export default function OriginalHtmlPage({
 
     return () => {
       cancelled = true;
-      stylesRef.current.forEach((el) => el.remove());
-      stylesRef.current = [];
+      injectedNodesRef.current.forEach((el) => el.remove());
+      injectedNodesRef.current = [];
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [src]);
@@ -147,7 +147,10 @@ export default function OriginalHtmlPage({
   );
 }
 
-async function runScriptsSequentially(scripts: ScriptItem[]) {
+async function runScriptsSequentially(
+  scripts: ScriptItem[],
+  track: HTMLElement[]
+) {
   for (const item of scripts) {
     if (item.src) {
       await new Promise<void>((resolve) => {
@@ -158,12 +161,14 @@ async function runScriptsSequentially(scripts: ScriptItem[]) {
         el.onload = () => resolve();
         el.onerror = () => resolve();
         document.head.appendChild(el);
+        track.push(el);
       });
     } else if (item.code) {
       try {
         const el = document.createElement("script");
         el.textContent = item.code;
         document.head.appendChild(el);
+        track.push(el);
         el.remove();
       } catch {
         /* تجاهل أخطاء السكربتات المضمنة */
