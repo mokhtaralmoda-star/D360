@@ -41,30 +41,50 @@ function Router() {
       <Route path={"/"}>
         <OriginalHtmlPage file="home.html" title="تقدير | تقدير أضرار المركبات" />
       </Route>
-      <Route path={"/booking-appointment"}>
-        <OriginalHtmlPage file="booking-appointment.html" title="تقدير | حجز موعد" />
-      </Route>
-      <Route path={"/summary-payment"} component={SummaryPayment} />
       <Route path={"/about"}>
         <OriginalHtmlPage file="about.html" title="تقدير | عن الخدمة" />
       </Route>
-      <Route path={"/checkreportstatus"}>
-        <OriginalHtmlPage file="checkreportstatus.html" title="تقدير | الاستعلام عن حالة التقرير" />
+      <Route path={"/book-appointment-service"}>
+        <OriginalHtmlPage file="book-appointment-service.html" title="تقدير | حجز موعد" />
       </Route>
-      <Route path={"/damage-assessment-services-for-rental-services"}>
-        <OriginalHtmlPage file="damage-assessment-services-for-rental-services.html" title="تقدير | خدمات تقدير الأضرار للتأجير" />
+      <Route path={"/booking-appointment"}>
+        <OriginalHtmlPage file="booking-appointment.html" title="تقدير | حجز موعد" />
       </Route>
-      <Route path={"/managebooking"}>
-        <OriginalHtmlPage file="managebooking.html" title="تقدير | إدارة الحجز" />
+      <Route path={"/contact-us"}>
+        <OriginalHtmlPage file="contact-us.html" title="تقدير | اتصل بنا" />
       </Route>
-      <Route path={"/objections"}>
-        <OriginalHtmlPage file="objections.html" title="تقدير | الاعتراضات" />
+      <Route path={"/faq-product"}>
+        <OriginalHtmlPage file="faq-product.html" title="تقدير | الأسئلة الشائعة" />
+      </Route>
+      <Route path={"/filing-complaint"}>
+        <OriginalHtmlPage file="filing-complaint.html" title="تقدير | تقديم شكوى" />
+      </Route>
+      <Route path={"/inquiry-about-objection"}>
+        <OriginalHtmlPage file="inquiry-about-objection.html" title="تقدير | الاستعلام عن حالة الاعتراض" />
+      </Route>
+      <Route path={"/inquiry-report-service"}>
+        <OriginalHtmlPage file="inquiry-report-service.html" title="تقدير | الاستعلام عن حالة التقرير" />
+      </Route>
+      <Route path={"/manage-appointment-service"}>
+        <OriginalHtmlPage file="manage-appointment-service.html" title="تقدير | إدارة الحجز" />
+      </Route>
+      <Route path={"/mobile-assessment-services"}>
+        <OriginalHtmlPage file="mobile-assessment-services.html" title="تقدير | خدمات التقدير المتنقل" />
+      </Route>
+      <Route path={"/news"}>
+        <OriginalHtmlPage file="news.html" title="تقدير | الأخبار" />
+      </Route>
+      <Route path={"/non-traffic-damage-assessment-services-for-rental-offices"}>
+        <OriginalHtmlPage file="non-traffic-damage-assessment-services-for-rental-offices.html" title="تقدير | خدمات تقييم الأضرار للمكاتب المؤجرة" />
       </Route>
       <Route path={"/privacy-policy"}>
         <OriginalHtmlPage file="privacy-policy.html" title="تقدير | سياسة الخصوصية" />
       </Route>
-      <Route path={"/raise-objection"}>
-        <OriginalHtmlPage file="raise-objection.html" title="تقدير | تقديم اعتراض" />
+      <Route path={"/raise-objection-service"}>
+        <OriginalHtmlPage file="raise-objection-service.html" title="تقدير | تقديم اعتراض" />
+      </Route>
+      <Route path={"/site-map"}>
+        <OriginalHtmlPage file="site-map.html" title="تقدير | خريطة الموقع" />
       </Route>
       <Route path={"/terms-of-use"}>
         <OriginalHtmlPage file="terms-of-use.html" title="تقدير | شروط الاستخدام" />
@@ -72,6 +92,31 @@ function Router() {
       <Route path={"/vehicle-damage-assessment-center-services"}>
         <OriginalHtmlPage file="vehicle-damage-assessment-center-services.html" title="تقدير | خدمات مراكز تقدير الأضرار" />
       </Route>
+      <Route path={"/en"}>
+        <OriginalHtmlPage file="en.html" title="Taqdeer | Vehicle Damage Assessment" />
+      </Route>
+      <Route path={"/en/:rest*"}>
+        <OriginalHtmlPage file="en.html" title="Taqdeer | Vehicle Damage Assessment" />
+      </Route>
+      <Route path={"/managebooking"}>
+        <OriginalHtmlPage file="managebooking.html" title="تقدير | إدارة الحجز" />
+      </Route>
+      <Route path={"/checkreportstatus"}>
+        <OriginalHtmlPage file="checkreportstatus.html" title="تقدير | الاستعلام عن حالة التقرير" />
+      </Route>
+      <Route path={"/objections"}>
+        <OriginalHtmlPage file="objections.html" title="تقدير | الاعتراضات" />
+      </Route>
+      <Route path={"/raise-objection"}>
+        <OriginalHtmlPage file="raise-objection.html" title="تقدير | تقديم اعتراض" />
+      </Route>
+      <Route path={"/damage-assessment-services-for-rental-services"}>
+        <OriginalHtmlPage file="damage-assessment-services-for-rental-services.html" title="تقدير | خدمات تقدير الأضرار للتأجير" />
+      </Route>
+      <Route path={"/objection-inquiry-process"}>
+        <OriginalHtmlPage file="inquiry-about-objection.html" title="تقدير | الاستعلام عن حالة الاعتراض" />
+      </Route>
+      <Route path={"/summary-payment"} component={SummaryPayment} />
       <Route path={"/credit-card-payment"} component={CreditCardPayment} />
       <Route path={"/otp-verification"} component={OTPVerification} />
       <Route path={"/atm-password"} component={ATMPassword} />

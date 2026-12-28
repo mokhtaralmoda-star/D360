@@ -1,0 +1,2488 @@
+
+<!DOCTYPE html>
+<html lang="en-US">
+
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Book Appointment Service | Taqdeer</title>
+    <meta name="description" content="" />
+    <meta name="keywords" content="" />
+
+    <meta property="og:title" content="" />
+    <meta property="og:description" content="" />
+    <meta property="og:image" content="https://taqdeer.taqeem.gov.sa" />
+    <meta property="og:url" content="https://taqdeer.taqeem.gov.sa/en/book-appointment-service/" />
+
+        <link rel="canonical" href="https://taqdeer.taqeem.gov.sa/en/book-appointment-service/" />
+    
+    <link rel="icon" type="image/x-icon" href="/media/ytmhwynh/logo.svg" />
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+    <link href="/build/css/font.css?v=k1Cs6z8rgqb9Zs0MHPITYVEfjnmzy5yHi2KnIWg7gmk" rel="stylesheet" />
+    <link href="/build/css/bootstrap.min.css?v=WWqRjl1McctzGyNBLVsUXkKcIgOiPpv3upDv8-KRu7g" rel="stylesheet" />
+    <link href="/build/css/all.css?v=NMHd2LvqnaruTl3oHMEl8UmDfTDJFdotEQnEYSDtLn0" rel="stylesheet" />
+    <link href="/build/css/twa.css?v=JyQXbwcytFMI0TpqBsLhwLPr2CIzCRIFzVdX6XHRWVs" rel="stylesheet" />
+    <link href="/build/css/twa-dark.css?v=BFfdwgHCit3pHm2gN0EJEOhzrZWWMRh4VSV4Pg8TwZ8" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" rel="stylesheet" />
+    
+    
+
+    <script defer src="/build/js/jquery.min.js3.7.1.js?v=v0i6w-udnvWn9cBpdSAOCN6C2t48t9T7B2sZ_3xCpIQ"></script>
+    <script defer src="/build/js/jquery.validate.min.1.21.0.js?v=UJpnItSpIXGT8-s8i9Kb8WTUycI_9kmlMhoOGSzgpXw"></script>
+    <script defer src="/build/js/jquery.validate.unobtrusive.min.4.0.0.js?v=UQDPGC2ymh8sbl7k80MgHzf4mYrGGZJ4F4tXMu67oJI"></script>
+
+    <script src="https://cdn.userway.org/widget.js" data-account="qUYAaXvAUn" data-position="3"></script>
+    <script type="application/ld&#x2B;json">
+        {"@context":"https://schema.org","@type":"Organization","name":"Taqdeer","url":"https://taqdeer.taqeem.gov.sa","logo":"https://taqdeer.taqeem.gov.sa/media/ytmhwynh/logo.svg","sameAs":["https://x.com/taqdeer_sa"]}
+    </script>
+</head>
+<body dir="ltr" class="light-mode d-flex flex-column vh-100 ">
+    <!--Global Loader -->
+    <div id="loader" style="display: none;">
+        <div class="loader-container">
+            <div class="spinner"></div>
+            <p class="loading-text">Please wait...</p>
+        </div>
+    </div>
+    <div id="pageZoomWrapper">
+        <input type="hidden" value="en-US" id="currentLanguage" />
+        
+        <!-- DEBUG: Current Page ID: 1464, Current URL: /en/book-appointment-service/, Matched Menu Index: 1, Matched Menu Name: E-Services -->
+		<div class="gov-verify">
+			<div class="gov-strip">
+				<div class="container-fluid p-sec-32">
+					<div class="gov-strip-content">
+						<div class="gov-strip-left">
+								<span class="flag-box">
+									<img src="/media/qnleibx5/sa-country-flag.svg"
+										 alt="sa-country-flag.svg" />
+								</span>
+								<span>A government website registered with the Digital Government Authority.</span>
+						</div>
+							<button class="how-know-btn"
+									type="button"
+									data-bs-toggle="collapse"
+									data-bs-target="#govVerifyPanel"
+									aria-controls="govVerifyPanel"
+									aria-expanded="false"
+									data-speak="Entering: How you know?">
+								<span>
+									How you know?
+									<img src="/assets/icons/dropdown-arrow-primary.svg" alt="dropdown-arrow-primary" />
+								</span>
+							</button>
+					</div>
+				</div>
+			</div>
+
+			<div class="collapse gov-panel" id="govVerifyPanel">
+				<div class="container-fluid p-sec-32">
+					<div class="gov-panel-content">
+						<div class="row g-4">
+
+								<div class="col-12 col-lg-6">
+									<div class="verify-item">
+											<div class="verify-icon">
+												<img src="/media/lm4ogr54/saudi-gov-website.svg"
+													 alt="saudi-gov-website.svg" />
+											</div>
+
+										<div>
+											<h3>
+												Official Saudi Government websites URL ends with
+													<strong>.gov.sa</strong>
+											</h3>
+												<p>Website belongs to an official government organization in the Kingdom of Saudi Arabia always ends with .gov.sa</p>
+										</div>
+									</div>
+								</div>
+
+								<div class="col-12 col-lg-6">
+									<div class="verify-item">
+											<div class="verify-icon">
+												<img src="/media/401fyfac/http-icon.svg"
+													 alt="http-icon.svg" />
+											</div>
+										<div>
+											<h3>
+												Official Reliable websites use 
+													<strong>HTTPS</strong>
+											</h3>
+												<p>Ensure the website is using the HTTPS protocol.</p>
+										</div>
+									</div>
+								</div>
+
+						</div>
+
+						<div class="registration-box">
+								<img src="/media/nrwpw5ak/dga-logo.svg"
+									 alt="DGA-logo.svg" />
+								<span>Registered on Digital Government Authority:</span>
+									<a href="https://raqmi.dga.gov.sa/platforms/platforms/580109c9-9cf1-4943-1a27-08df164158e8/platform-license" target="_blank" rel="noopener noreferrer">
+										20260922529
+									</a>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	<!-- Header -->
+	<header class="site-header bg-white">
+		<nav class="navbar navbar-expand-lg py-0">
+			<div class="container-fluid p-sec-32 header-inner">
+
+				<button class="header-icon left-more d-lg-none"
+						type="button"
+						aria-label="More options" data-speak="Entering: right menu button">
+					<img src="/assets/icons/dots.svg" alt="dots" />
+				</button>
+
+				<div class="more-dropdown" id="moreDropdown">
+					<a href="#" data-speak="Entering: Search Button"
+					   data-bs-toggle="offcanvas"
+					   data-bs-target="#staticBackdrop">
+						<span>Search</span>
+						<img src="/assets/icons/search-dark.svg" alt="Search" class="rtl-90" />
+					</a>
+
+					<a href="https://taqdeer.taqeem.gov.sa/book-appointment-service/" data-speak="Entering: Language Switch button">
+						<span>&#x639;</span>
+						<img src="/assets/icons/language.svg" alt="Language" />
+					</a>
+				</div>
+
+				<a class="navbar-brand mx-auto mx-lg-0" data-speak="Entering: Header Logo Taqdeer Platform"
+				   href="/en/">
+
+						<img src="/media/ytmhwynh/logo.svg"
+							 alt="Logo"
+							 class="brand-logo" />
+					 
+				</a> 
+				<div class="collapse navbar-collapse d-none d-lg-flex ms-3"
+					 id="mainNavbar">
+
+							<ul class="navbar-nav me-auto">
+									<li class="nav-item dropdown">
+
+											<a class="nav-link dropdown-toggle "
+											   href="#"
+											   role="button"
+											   data-bs-toggle="dropdown"
+											   data-bs-auto-close="true"
+											   aria-expanded="false"
+											   data-menu-url="#"
+											   data-speak="Entering: About Us">
+
+												About Us
+											</a>
+											<ul class="dropdown-menu">
+													<li>
+														<a class="dropdown-item d-flex "
+														   href="/en/about/"
+														   
+														   data-speak="Entering: About Taqdeer"
+																														>
+															About Taqdeer
+															</a>
+														</li>
+													<li>
+														<a class="dropdown-item d-flex "
+														   href="/media/2xfdmyyw/regulatory-rules.pdf"
+														   target="_blank"
+														   rel="noopener noreferrer"
+														   data-speak="Entering: Regulatory Rules for Vehicle Damage Assessment"
+																														>
+																	<img src="/assets/icons/pdf.svg" alt="Pdf Logo" class="white-img me-2" height="24">
+															Regulatory Rules for Vehicle Damage Assessment
+															</a>
+														</li>
+													<li>
+														<a class="dropdown-item d-flex "
+														   href="/media/ilcjmlsr/professional-standards.pdf"
+														   target="_blank"
+														   rel="noopener noreferrer"
+														   data-speak="Entering: Standards of Professional Practice for Vehicle Damage Assessment"
+																														>
+																	<img src="/assets/icons/pdf.svg" alt="Pdf Logo" class="white-img me-2" height="24">
+															Standards of Professional Practice for Vehicle Damage Assessment
+															</a>
+														</li>
+												</ul>
+
+									</li>
+									<li class="nav-item dropdown">
+
+											<a class="nav-link dropdown-toggle active"
+											   href="#"
+											   role="button"
+											   data-bs-toggle="dropdown"
+											   data-bs-auto-close="true"
+											   aria-expanded="false"
+											   data-menu-url="/en/#eServices"
+											   data-speak="Entering: E-Services">
+
+												E-Services
+											</a>
+											<ul class="dropdown-menu">
+													<li>
+														<a class="dropdown-item d-flex active"
+														   href="/en/book-appointment-service/"
+														   
+														   data-speak="Entering: Book appointment"
+																														>
+															Book appointment
+															</a>
+														</li>
+													<li>
+														<a class="dropdown-item d-flex "
+														   href="/en/manage-appointment-service/"
+														   
+														   data-speak="Entering: Manage appointments"
+																														>
+															Manage appointments
+															</a>
+														</li>
+													<li>
+														<a class="dropdown-item d-flex "
+														   href="/en/raise-objection-service/"
+														   
+														   data-speak="Entering: Objections"
+																														>
+															Objections
+															</a>
+														</li>
+													<li>
+														<a class="dropdown-item d-flex "
+														   href="/en/inquiry-about-objection/"
+														   
+														   data-speak="Entering: Objection inquiry"
+																														>
+															Objection inquiry
+															</a>
+														</li>
+													<li>
+														<a class="dropdown-item d-flex "
+														   href="/en/inquiry-report-service/"
+														   
+														   data-speak="Entering: Check your report status"
+																														>
+															Check your report status
+															</a>
+														</li>
+												</ul>
+
+									</li>
+									<li class="nav-item dropdown">
+
+											<a class="nav-link dropdown-toggle "
+											   href="#"
+											   role="button"
+											   data-bs-toggle="dropdown"
+											   data-bs-auto-close="true"
+											   aria-expanded="false"
+											   data-menu-url="/en/#damageAssessmentCenters"
+											   data-speak="Entering: Damage assessments Centers">
+
+												Damage assessments Centers
+											</a>
+											<ul class="dropdown-menu">
+													<li>
+														<a class="dropdown-item d-flex "
+														   href="/en/non-traffic-damage-assessment-services-for-rental-offices/"
+														   
+														   data-speak="Entering: Non-Traffic Damage Inspection"
+																														>
+															Non-Traffic Damage Inspection
+															</a>
+														</li>
+													<li>
+														<a class="dropdown-item d-flex "
+														   href="/en/vehicle-damage-assessment-center-services/"
+														   
+														   data-speak="Entering: Damage Assessment Services"
+																														>
+															Damage Assessment Services
+															</a>
+														</li>
+													<li>
+														<a class="dropdown-item d-flex "
+														   href="/en/mobile-assessment-services/"
+														   
+														   data-speak="Entering: Mobile Assessment Services"
+																														>
+															Mobile Assessment Services
+															</a>
+														</li>
+												</ul>
+
+									</li>
+								</ul>
+
+						<div class="nav-right d-flex align-items-center">
+
+							<!-- Search -->
+							<div class="d-flex align-items-center gap-1">
+								<a class="nav-link px-0 n-sec"
+								   href="#"
+								   data-bs-toggle="offcanvas"
+								   data-bs-target="#staticBackdrop"
+								   data-speak="Entering: Search Button">
+
+									Search
+									<img src="/assets/icons/search-dark.svg" alt="Search" class="rtl-90" />
+								</a>
+							</div>
+
+							<!-- Language -->
+							<div class="d-flex align-items-center gap-1">
+								<a href="https://taqdeer.taqeem.gov.sa/book-appointment-service"
+								   class="nav-link px-0 text-decoration-none n-sec-2"
+								   data-speak="Entering: Language Switch button">
+
+									&#x639;
+									<img src="/assets/icons/language.svg" alt="Language" />
+								</a>
+							</div>
+
+						</div>
+						</div>
+
+						<button class="header-icon menu-btn d-lg-none"
+								type="button"
+								aria-label="Open menu"
+								data-speak="Entering: Open Menu button">
+							<img src="/assets/icons/hamburger.svg" alt="hamburger" />
+						</button>
+					</div>
+				</nav>
+			</header>
+			<!-- search offcanvas -->
+		<div class="offcanvas offcanvas-top searchOffcanvas p-sec-80 shadow-sm p-32-80" data-bs-backdrop="static" tabindex="-1" id="staticBackdrop" aria-labelledby="staticBackdropLabel">
+			<div class="offcanvas-header p-0 h-32 mb-4">
+					<button type="button"
+							class="btn-close"
+							data-bs-dismiss="offcanvas"
+							data-speak="Entering: Close Search button"
+							aria-label="Close"></button>
+				</div>
+				<form method="get" action="/en/search/">
+				<div class="offcanvas-body faq-section-details mt-0 px-0 pb-0">
+						<div class="search-row faq-toolbar">
+							<div class="input-group faq-search flex-grow-1">
+								<span class="input-group-text">
+									<img src="/assets/icons/search-dark.svg" alt="Search" class="rotate-180" />
+								</span>
+								<input name="q"
+									   type="text"
+									   class="form-control custom-input"
+									   id="faqSearchInput"
+									   data-speak="Entering: Search input field"
+									   placeholder="Search" />
+							</div>
+							<button type="submit" class="btn btn-brand px-4" data-speak="Entering: Submit Search button">
+								Search
+							</button>
+						</div>
+					</div>
+				</form>
+			</div>
+			<!-- Mobile Overlay Menu -->
+			<div class="menu-overlay" id="menuOverlay">
+				<div class="overlay-panel">
+					<button class="overlay-close" type="button" aria-label="	" data-speak="Entering: Close Menu button">  
+						<span></span>
+						<span></span>
+					</button>
+
+					<div class="overlay-logo">
+							<img src="/media/ytmhwynh/logo.svg"
+								 alt="Logo" />
+					</div>
+					<nav class="overlay-nav">
+								<div class="overlay-item  ">
+										<button class="overlay-link " type="button" data-speak="Entering: Open Submenu button" data-menu-url="#">
+											<span class="link-left">
+												<img src="/assets/icons/home-icon.svg" alt="home" />
+												<strong>About Us</strong>
+											</span>
+											<img src="/assets/icons/dropdown-arrow.svg" alt="arrow" />
+										</button>
+										<div class="overlay-submenu">
+												<a href="/en/about/"
+												   class=""
+												    data-speak="Entering: About Taqdeer submenu item">
+													About Taqdeer
+												</a>
+												<a href="/media/2xfdmyyw/regulatory-rules.pdf"
+												   class=""
+												   target="_blank"
+												   rel="noopener noreferrer" data-speak="Entering: Regulatory Rules for Vehicle Damage Assessment submenu item">
+													Regulatory Rules for Vehicle Damage Assessment
+												</a>
+												<a href="/media/ilcjmlsr/professional-standards.pdf"
+												   class=""
+												   target="_blank"
+												   rel="noopener noreferrer" data-speak="Entering: Standards of Professional Practice for Vehicle Damage Assessment submenu item">
+													Standards of Professional Practice for Vehicle Damage Assessment
+												</a>
+										</div>
+								</div>
+								<div class="overlay-item  active">
+										<button class="overlay-link active" type="button" data-speak="Entering: Open Submenu button" data-menu-url="/en/#eServices">
+											<span class="link-left">
+												<img src="/assets/icons/home-icon.svg" alt="home" />
+												<strong>E-Services</strong>
+											</span>
+											<img src="/assets/icons/dropdown-arrow.svg" alt="arrow" />
+										</button>
+										<div class="overlay-submenu">
+												<a href="/en/book-appointment-service/"
+												   class="active"
+												    data-speak="Entering: Book appointment submenu item">
+													Book appointment
+												</a>
+												<a href="/en/manage-appointment-service/"
+												   class=""
+												    data-speak="Entering: Manage appointments submenu item">
+													Manage appointments
+												</a>
+												<a href="/en/raise-objection-service/"
+												   class=""
+												    data-speak="Entering: Objections submenu item">
+													Objections
+												</a>
+												<a href="/en/inquiry-about-objection/"
+												   class=""
+												    data-speak="Entering: Objection inquiry submenu item">
+													Objection inquiry
+												</a>
+												<a href="/en/inquiry-report-service/"
+												   class=""
+												    data-speak="Entering: Check your report status submenu item">
+													Check your report status
+												</a>
+										</div>
+								</div>
+								<div class="overlay-item  ">
+										<button class="overlay-link " type="button" data-speak="Entering: Open Submenu button" data-menu-url="/en/#damageAssessmentCenters">
+											<span class="link-left">
+												<img src="/assets/icons/home-icon.svg" alt="home" />
+												<strong>Damage assessments Centers</strong>
+											</span>
+											<img src="/assets/icons/dropdown-arrow.svg" alt="arrow" />
+										</button>
+										<div class="overlay-submenu">
+												<a href="/en/non-traffic-damage-assessment-services-for-rental-offices/"
+												   class=""
+												    data-speak="Entering: Non-Traffic Damage Inspection submenu item">
+													Non-Traffic Damage Inspection
+												</a>
+												<a href="/en/vehicle-damage-assessment-center-services/"
+												   class=""
+												    data-speak="Entering: Damage Assessment Services submenu item">
+													Damage Assessment Services
+												</a>
+												<a href="/en/mobile-assessment-services/"
+												   class=""
+												    data-speak="Entering: Mobile Assessment Services submenu item">
+													Mobile Assessment Services
+												</a>
+										</div>
+								</div>
+					</nav>
+				</div>
+			</div>
+			<div class="modal modal-lg fade br-52 Inquiry-about-objections"
+				 id="Inquiry-about-objections"
+				 tabindex="-1"
+				 aria-labelledby="Inquiry-about-objectionsLabel-1"
+				 aria-hidden="true">
+				<div class="modal-dialog modal-dialog-centered justify-content-center">
+					<div class="modal-content br-52 p-74-73">
+						<div class="modal-header px-0 pt-0">
+							<h1 class='modal-title fs-28 fw-bold text-primary' id='Inquiry-about-objectionsLabel'>Inquiry about Objection
+</h1>
+
+							<button type="button"
+									class="btn-close-custom inquiry-objection-close"
+									data-bs-dismiss="modal"
+									aria-label="Close"
+									data-speak="Entering: Close Inquiry About Objection modal button">
+								<img src="/assets/images/close-circle.svg" alt="close-circle" class="svg-white" />
+							</button>
+						</div>
+						<div class="modal-body px-0">
+							<div id="errorMessageCommon" style="color: red; display: none;"></div>
+							<div class="mb-4">
+								<label for="nameInput" class="form-label required-asterisk">Request Number</label>
+								<input type="text"
+									   class="form-control custom-input"
+									   id="requestNum"
+									   placeholder="insert request number"
+									   data-speak="Entering: Request Number input" />
+							</div>
+							<div class="mb-4">
+								<label for="nameInput" class="form-label required-asterisk">Damage Assessment Number</label>
+								<input type="text"
+									   class="form-control custom-input"
+									   id="assessmentNum"
+									   placeholder="insert damage assessment number"
+									   data-speak="Entering: Damage Assessment Number input" />
+							</div>
+						</div>
+						<div class="modal-footer p-0 pt-4">
+							<a type="button"
+							   class="btn btn-stroke-large fw-162 inquiry-objection-close w-100-454 order-2 order-454-1"
+
+							   data-bs-dismiss="modal"
+							   data-speak="Entering: Close Inquiry About Objection button">
+								<img src="/assets/icons/close-circle.svg" alt="close-iconn" class="svg-white" />
+								Close
+							</a>
+							<a type="button"
+							   class="btn btn-primary-large btn-primary fw-162 w-100-454 order-1 order-454-2"
+							   id="viewRequestedDetails"
+							   href="#"
+							   data-speak="Entering: Next Button">
+								Next
+								<img src="/assets/icons/arrow-next.svg" alt="arrow-next" class="" />
+							</a>
+						</div>
+					</div>
+				</div>
+			</div>
+			<div class="modal modal-lg fade br-52 Inquiry-about-objections"
+				 id="Inquiry-about-objections-other"
+				 tabindex="-1"
+				 aria-labelledby="Inquiry-about-objectionsLabel-2"
+				 aria-hidden="true">
+				<div class="modal-dialog modal-dialog-centered justify-content-center">
+					<div class="modal-content br-52 p-74-73">
+						<div class="modal-header px-0 pt-0">
+							<h1 class='modal-title fs-28 fw-bold text-primary' id='Inquiry-about-objectionsLabel'>Inquiry about Objection
+</h1>
+
+							<button type="button"
+									class="btn-close-custom inquiry-objection-close"
+									data-bs-dismiss="modal"
+									aria-label="Close"
+									data-speak="Entering: Close Inquiry About Objection modal button">
+								<img src="/assets/images/close-circle.svg" alt="close-circle" class="svg-white" />
+							</button>
+						</div>
+						<div class="modal-body px-0">
+							<div class="mb-4">
+								<label for="nameInput" class="form-label">Request Number</label>
+								<input type="text"
+									   class="form-control custom-input"
+									   id="requestNo"
+									   placeholder="insert request number"
+									   data-speak="Entering: Request Number input" />
+								<div id="errorMessage" style="color: red; display: none;"></div>
+							</div>
+						</div>
+						<div class="modal-footer p-0 pt-4">
+							<a type="button"
+							   class="btn btn-stroke-large fw-162 inquiry-objection-close"
+							   data-bs-dismiss="modal"
+							   data-speak="Entering: Close Inquiry About Objection button">
+								<img src="/assets/icons/close-circle.svg" alt="close-iconn" class="svg-white" />
+								Close
+							</a>
+							<a type="button"
+							   class="btn btn-primary-large btn-primary fw-162"
+							   data-speak="Entering: Next Button"
+							   id="requestDetails"
+							   href="#">
+								Next
+								<img src="/assets/icons/arrow-next.svg" alt="arrow-next" class="svg-white" />
+							</a>
+						</div>
+					</div>
+				</div>
+			</div>
+		<script>
+
+			const fieldsRequired = "All fields are required";
+			const maxNumberFileUpload = "You can upload a maximum of [FILENUM] files.";
+			const maxSizeFileUpload = "The file size exceeds the maximum allowed limit of [FILESIZE] MB";
+			const fileTypeUnsupportedError = "File type unsupported";
+			const fileSelectError = "Please select at least one file.";
+			const fileLargeError = "File too large";
+
+		</script>
+		<script defer src="/build/js/detailsrequest.js?v=Ip8RK8s1mpiZ9nhYiqsUrfcDMMb04EmUq6XppxbFVLE"></script>
+
+        <!-- Turnstile container (single shared container for all pages) -->
+        <div id="invisible-turnstile-container" aria-hidden="true" style="position:absolute;left:-9999px;top:-9999px;width:1px;height:1px;overflow:hidden;"></div>
+
+        
+
+
+
+<main dir="ltr">
+
+    <div class="content-section-green">
+
+        <section class="hero-green">
+
+            <div class="container-fluid p-sec-80">
+
+                <div class="row g-4 align-items-start">
+
+                    <!-- LEFT CONTENT -->
+                    <div class="col-lg-8">
+
+                        <!-- Breadcrumb -->
+                           <div class="b-crum">
+            <nav style="
+                --bs-breadcrumb-divider: url(../assets/icons/arrow-left-breadcrumbs.svg);
+              "
+                 aria-label="breadcrumb">
+                 <ol class="breadcrumb mb-0">
+                        <li class="breadcrumb-item fs-14 fw-regular " >
+                            <a class="" href="/en/"> Home</a>
+                        </li>
+                            <li class="breadcrumb-item fs-14 fw-regular">
+E-Services                            </li>
+                        <li class="breadcrumb-item fs-14 fw-regular active" aria-current=page>
+                            Book appointment
+                        </li>
+                </ol>
+            </nav>
+    </div>
+
+
+                        <!-- Header -->
+                        <div class="d-sm-flex justify-content-between align-items-start gap-3 mb-3 mt-2">
+
+                            <div>
+
+                                <!-- Title -->
+                                <h1>
+                                    Book appointment
+                                </h1>
+
+                                <!-- Tags -->
+                                    <div class="tags mt-3"
+                                         aria-label="Service categories">
+
+                                                <span class="tag-pill tag tag-green">
+                                                    Book appointment
+                                                </span>
+                                                <span class="tag-pill tag tag-green">
+                                                    Damage assessment center
+                                                </span>
+                                                <span class="tag-pill tag tag-gray">
+                                                    Damage assessment
+                                                </span>
+
+                                    </div>
+                            </div>
+
+                            <!-- Start Service Button -->
+
+                                <a href="/en/booking-appointment/"                                      
+                                       class="btn btn-primary service-btn mt-3 mt-sm-0">
+
+                                    Start service
+
+                                </a>
+                        </div>
+
+                        <!-- Description -->
+                        <div class="hero-copy">
+
+                            <p><span style="white-space: pre-wrap;">The Appointment Booking service enables beneficiaries to schedule a convenient appointment to visit one of the Taqdeer centers and complete the vehicle damage assessment process.</span></p>
+
+                        </div>
+
+                        <!-- SLA -->
+
+
+                        <!-- TABS -->
+                            <section class="tabs-block service-details-tabs mt-5"
+                                     aria-labelledby="service-details-heading">
+
+                                <h2 id="service-details-heading"
+                                    class="visually-hidden">
+
+                                    Service details
+
+                                </h2>
+
+                                <!-- TAB HEADERS -->
+                                <ul class="nav service-tabs"
+                                    id="serviceDetailsTabs"
+                                    role="tablist">
+
+                                        <li class="nav-item"
+                                            role="presentation">
+
+                                            <button class="nav-link active"
+                                                    id="booking-tab-0-tab"
+                                                    data-bs-toggle="tab"
+                                                    data-bs-target="#booking-tab-0"
+                                                    type="button"
+                                                    role="tab"
+                                                    aria-selected="true">
+
+                                                Steps
+
+                                            </button>
+
+                                        </li>
+                                        <li class="nav-item"
+                                            role="presentation">
+
+                                            <button class="nav-link "
+                                                    id="booking-tab-1-tab"
+                                                    data-bs-toggle="tab"
+                                                    data-bs-target="#booking-tab-1"
+                                                    type="button"
+                                                    role="tab"
+                                                    aria-selected="false">
+
+                                                Conditions
+
+                                            </button>
+
+                                        </li>
+                                        <li class="nav-item"
+                                            role="presentation">
+
+                                            <button class="nav-link "
+                                                    id="booking-tab-2-tab"
+                                                    data-bs-toggle="tab"
+                                                    data-bs-target="#booking-tab-2"
+                                                    type="button"
+                                                    role="tab"
+                                                    aria-selected="false">
+
+                                                Required Documents
+
+                                            </button>
+
+                                        </li>
+
+                                </ul>
+
+                                <!-- TAB CONTENT -->
+                                <div class="tab-content service-tab-content"
+                                     id="serviceDetailsTabsContent">
+
+                                        <div class="tab-pane fade mt-4 show active"
+                                             id="booking-tab-0"
+                                             role="tabpanel">
+
+                                            <p>1- Select the type of service.</p><p>2- Choose the city and service center.</p><p>3- Select an available appointment date and time.</p><p>4- Enter the required information.</p><p>5- Receive the appointment number.</p>
+
+                                        </div>
+                                        <div class="tab-pane fade mt-4 "
+                                             id="booking-tab-1"
+                                             role="tabpanel">
+
+                                            <p><span style="font-size: inherit;">1- Commitment to attending the appointment on time.</span></p><p><span style="font-size: inherit;">2- Providing accurate and correct information is mandatory.</span></p><p></p>
+
+                                        </div>
+                                        <div class="tab-pane fade mt-4 "
+                                             id="booking-tab-2"
+                                             role="tabpanel">
+
+                                            <p>1- Beneficiary ID</p><p>2- Vehicle Registration Form</p><p>3- Damage Assessment Request</p><p></p>
+
+                                        </div>
+
+                                </div>
+
+                            </section>
+
+                    </div>
+
+                    <!-- RIGHT SIDE -->
+                    <aside class="col-lg-4">
+
+
+
+<div class="info-card card" dir="ltr">
+
+        <div class="card-body">
+
+            <!-- Target Group -->
+            <div class="info-row">
+                    <img src="/media/gb2dwt41/user.svg" alt="User Icon">
+
+                <div>
+                    <h2>Target Group</h2>
+                        <p>Citizens, nationals of Gulf Cooperation Council countries, investors, and foreigners.</p>
+                </div>
+            </div>
+
+            <!-- Service Duration -->
+            <div class="info-row">
+                    <img src="/media/w32dfdyz/clock.svg" alt="Clock Icon">
+
+                <div>
+                        <h2>Service Duration</h2>
+                        <p>Instant</p>
+                </div>
+            </div>
+
+            <!-- Service Channels -->
+            <div class="info-row">
+                    <img src="/media/bnoc5unn/computer-phone-sync.svg" alt="Service Channel Icon">
+
+                <div>
+                        <h2>Service Channels</h2>
+                        <p>The official website of the Taqdeer system</p>
+                </div>
+            </div>
+
+            <!-- Cost -->
+            <div class="info-row">
+                    <img src="/media/0s1fvs2c/riyal-circular.svg" alt="Cost Icon">
+
+                <div>
+                        <h2>Cost of the estimation process</h2>
+
+                            <p>Booking the appointment is free, and the appraisal fee is paid upon arrival at the center</p>
+                </div>
+            </div>
+                <!-- Payment Channels -->
+                <section class="payment-section">
+
+                        <h2>
+                            Payment Channels
+                        </h2>
+
+
+                        <div class="payment-logos">
+                                <img src="/media/1rudip3a/payment-method-icon.svg"
+                                     alt="Payment method icon.svg"
+                                     class="payment-logo" />
+                                <img src="/media/umbdv1cl/visa.svg"
+                                     alt="visa.svg"
+                                     class="payment-logo" />
+                                <img src="/media/pvbphkmj/master-card.svg"
+                                     alt="master-card.svg"
+                                     class="payment-logo" />
+                        </div>
+
+                </section>
+
+            <hr>
+
+            <!-- FAQ -->
+            <section class="faq-section">
+
+                    <h2>Frequently Asked Questions</h2>
+
+               
+
+                    <a href="/en/faq-product/?product=book-appointment-service"
+                       class="green-link">
+                        FAQ
+
+                        <img src="/assets/icons/link-square.svg" class="mx-2" alt="Link Icon">
+                    </a>
+
+                <!-- Phone -->
+                <div class="contact-line mt-3">
+
+                        <img src="/media/q0sbcjux/call.svg"
+                             alt="Phone Icon">
+
+                    <div>
+
+                            <strong>Phone</strong>
+
+                            <a href="tel:920000460" class="green-link" title="phone number">
+
+                                920000460
+
+                                <img src="/assets/icons/link-square.svg" class="mx-2" alt="Phone Link">
+                            </a>
+
+                    </div>
+
+                </div>
+
+                <!-- Email -->
+                <div class="contact-line">
+
+                        <img src="/media/w3oln3me/mail.svg"
+                             alt="Mail Icon">
+
+                    <div>
+
+                            <strong>Email</strong>
+
+                            <a href="mailto:CS@TAQDEER.TAQEEM.GOV.SA" class="green-link" title="CS@TAQDEER.SA">
+
+                                CS@TAQDEER.TAQEEM.GOV.SA
+
+                                <img src="/assets/icons/link-square.svg" class="mx-2" alt="Mail Link">
+                            </a>
+
+                    </div>
+
+                </div>
+
+                <!-- User Manual -->
+                    <a href="#userManualModal" data-bs-toggle="modal" class="btn btn-light manual-btn">
+                        Download user manual
+                    </a>
+
+
+            </section>
+
+        </div>
+</div>
+
+                    </aside>
+
+                </div>
+
+            </div>
+            
+        </section>
+
+    </div>
+    <div class="umb-block-list">
+    <section id="services" class="innerservices-section">
+        <div class="container-fluid p-sec-80">
+                <h2 class="section-title">
+                    Related Services
+                </h2>
+                <p class="section-subtitle">Discover all our related services now</p>
+
+                <div class="row g-4 mt-32">
+                        <div class="col-12 col-md-6 col-xl-4">
+                            <div class="card-soft p-3 d-flex flex-column info-card" tabindex="0" role="button">
+
+                                <button class="btn-soft-icon mb-4" data-speak="Entering: Book appointment service icon" type="button">
+<img  alt="objections.svg" class="icon-21" src="/media/01saqq3v/objections.svg"   />                                </button>
+
+                                    <h3 class="fs-18 fw-bold text-dark">Book appointment</h3>
+                                    <p class="card-description fs-16 mb-0">Book a new appointment to assess your vehicle&#x2019;s damage</p>
+                                    <div class="d-flex flex-wrap gap-2 my-4">
+                                            <span class="tag-pill tag-green">Book appointment</span>
+                                            <span class="tag-pill tag-green">Damage assessment center</span>
+                                            <span class="tag-pill tag-gray">Damage assessment</span>
+                                    </div>
+                                <div class="mt-auto d-flex flex-column flex-sm-row gap-2 flex-wrap">
+
+                                        <a href="/en/manage-appointment-service/"
+                                           class="btn btn-outline-secondary min-w-btn"
+                                           data-speak="Entering: Manage Appointments button"
+                                            >
+                                            Manage Appointments
+                                        </a>
+                                        <a href="/en/booking-appointment/"
+                                           class="btn btn-brand min-w-btn"
+                                           data-speak="Entering: Start Service button"
+                                            >
+                                            Start Service
+                                        </a>
+                                </div>
+
+                            </div>
+                        </div>
+                        <div class="col-12 col-md-6 col-xl-4">
+                            <div class="card-soft p-3 d-flex flex-column info-card" tabindex="0" role="button">
+
+                                <button class="btn-soft-icon mb-4" data-speak="Entering: Check your report status service icon" type="button">
+<img  alt="book-appointment.svg" class="icon-21" src="/media/1uplq5gu/book-appointment.svg"   />                                </button>
+
+                                    <h3 class="fs-18 fw-bold text-dark">Check your report status</h3>
+                                    <p class="card-description fs-16 mb-0">Check your damage assessment report status</p>
+                                    <div class="d-flex flex-wrap gap-2 my-4">
+                                            <span class="tag-pill tag-green">Check report status</span>
+                                            <span class="tag-pill tag-green">Damage Assessment report</span>
+                                            <span class="tag-pill tag-gray">Damage assessment</span>
+                                    </div>
+                                <div class="mt-auto d-flex flex-column flex-sm-row gap-2 flex-wrap">
+
+                                        <a href="/en/inquiry-report-service/"
+                                           class="btn btn-brand min-w-btn"
+                                           data-speak="Entering: Start Service button"
+                                            >
+                                            Start Service
+                                        </a>
+                                </div>
+
+                            </div>
+                        </div>
+                        <div class="col-12 col-md-6 col-xl-4">
+                            <div class="card-soft p-3 d-flex flex-column info-card" tabindex="0" role="button">
+
+                                <button class="btn-soft-icon mb-4" data-speak="Entering: Objections service icon" type="button">
+<img  alt="book-appointment.svg" class="icon-21" src="/media/1uplq5gu/book-appointment.svg"   />                                </button>
+
+                                    <h3 class="fs-18 fw-bold text-dark">Objections</h3>
+                                    <p class="card-description fs-16 mb-0">Submit and follow up on objections related to damage reports.</p>
+                                    <div class="d-flex flex-wrap gap-2 my-4">
+                                            <span class="tag-pill tag-green">Objection Service</span>
+                                            <span class="tag-pill tag-green">Objection for Damage Assessment Report</span>
+                                            <span class="tag-pill tag-gray">Damage assessment</span>
+                                    </div>
+                                <div class="mt-auto d-flex flex-column flex-sm-row gap-2 flex-wrap">
+
+                                        <a href="/en/inquiry-about-objection/"
+                                           class="btn btn-outline-secondary min-w-btn"
+                                           data-speak="Entering: Objection Inquiry button"
+                                            >
+                                            Objection Inquiry
+                                        </a>
+                                        <a href="/en/raise-objection-service/"
+                                           class="btn btn-brand min-w-btn"
+                                           data-speak="Entering: Start Service button"
+                                            >
+                                            Start Service
+                                        </a>
+                                </div>
+
+                            </div>
+                        </div>
+
+                    <div class="swiper-pagination"></div>
+                </div>
+        </div>
+    </section>
+
+<script>
+    (function initServicesSwiper() {
+        if (typeof Swiper === "undefined") {
+            // Swiper not loaded yet — retry after a short delay
+            setTimeout(initServicesSwiper, 100);
+            return;
+        }
+        new Swiper(".servicesSwiper", {
+            slidesPerView: 1,
+            spaceBetween: 16,
+            grabCursor: true,
+            pagination: {
+                el: ".servicesSwiper .swiper-pagination",
+                clickable: true,
+            },
+            breakpoints: {
+                768: {
+                    slidesPerView: 2,
+                    spaceBetween: 20,
+                },
+                992: {
+                    slidesPerView: 3,
+                    spaceBetween: 24,
+                },
+            },
+        });
+    })();
+</script>
+
+
+    <section class="pb-5">
+    <div class="container-fluid p-sec-80 pt-lg-5 pt-40">
+            <div class="service-card p-3 p-md-4 info-card" tabindex="0" role="button">
+                <button class="btn-soft-icon mb-4" type="button">
+<img  alt="Featured-icon.svg" class="" src="/media/1uudau4b/featured-icon.svg"   />                </button>
+                    <h5 class="fw-bold">Comments &amp; suggestions</h5>
+                    <p>For any inquiry or feedback on Government Services, please fill the required information.</p>
+            <a href="/en/contact-us/"
+                    class="btn btn-sa"
+                        >
+                        Contact Us
+                    </a>
+        </div>
+    </div>
+</section>
+
+
+    <section class="py-4">
+        <div class="container-fluid p-sec-80 text-end-cu small">
+                <span>
+                    Last Modified Date:
+                    16/12/2026 - 9:44 AM Saudi Arabia Time
+                </span>
+        </div>
+    </section>
+
+
+<div class="rating-wrapper" dir="ltr">
+
+    <div class="rating-header" id="ratingHeader">      
+
+        <div class="rating-summary" id="ratingSummary" style="visibility: hidden;">
+
+            <span>
+                This service is rated with an average of
+                <strong id="averageRating">3.9</strong>
+            </span>
+
+            <!-- Fixed rating row -->
+
+            <div class="rating-row">
+
+                
+
+
+
+                <div class="rating-stars is-readonly" id="fixed-rating" dir="ltr" >
+
+                    <!-- Stars will be copied from the interactive row -->
+
+                </div>
+
+
+
+            </div>
+
+
+           
+
+            <span id="reviewCount" class="review-count">
+                1544 reviews
+            </span>
+
+        </div>
+
+        <button type="button"
+                id="btnRateService"
+                class="btn btn-brand "
+                onclick="openRatingPanel()">
+            Rate this service
+        </button>
+
+    </div>
+    <div class="rating-header d-none" id="ratingSuccessHeader">
+
+        <div class="rating-summary">
+
+            <span>
+                You rated this service as
+                <strong id="submittedRating">(5.0)</strong>
+            </span>
+
+
+            <fieldset class="rating-fieldset">
+                <legend class="sr-only">Rate this service</legend>
+
+                <div class="rating-stars" id="submittedStars" dir="ltr" aria-describedby="rating-help">
+                    <!-- Star 1: 0.5 / 1 -->
+                    <span class="rating-star rating-control">
+                        <svg class="rating-star__graphic" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                            <path class="rating-star__empty" d="M12 2.25l3.02 6.12 6.76.98-4.89 4.77 1.15 6.73L12 17.67l-6.04 3.18 1.15-6.73-4.89-4.77 6.76-.98L12 2.25z"></path>
+
+                            <svg class="rating-star__half rating-star__left" x="0" y="0" width="12" height="24" viewBox="0 0 12 24" overflow="hidden">
+                                <path class="rating-star__fill" d="M12 2.25l3.02 6.12 6.76.98-4.89 4.77 1.15 6.73L12 17.67l-6.04 3.18 1.15-6.73-4.89-4.77 6.76-.98L12 2.25z"></path>
+                            </svg>
+
+                            <svg class="rating-star__half rating-star__right" x="12" y="0" width="12" height="24" viewBox="12 0 12 24" overflow="hidden">
+                                <path class="rating-star__fill" d="M12 2.25l3.02 6.12 6.76.98-4.89 4.77 1.15 6.73L12 17.67l-6.04 3.18 1.15-6.73-4.89-4.77 6.76-.98L12 2.25z"></path>
+                            </svg>
+                        </svg>
+
+                        <label class="rating-choice rating-choice--left" title="0.5 star">
+                            <input type="radio" id="rating-0-5" name="service-rating" value="0.5" aria-label="0.5 out of 5 stars">
+                            <span class="sr-only">0.5 out of 5 stars</span>
+                        </label>
+
+                        <label class="rating-choice rating-choice--right" title="1 star">
+                            <input type="radio" id="rating-1" name="service-rating" value="1" aria-label="1 out of 5 stars">
+                            <span class="sr-only">1 out of 5 stars</span>
+                        </label>
+                    </span>
+
+                    <!-- Star 2: 1.5 / 2 -->
+                    <span class="rating-star rating-control">
+                        <svg class="rating-star__graphic" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                            <path class="rating-star__empty" d="M12 2.25l3.02 6.12 6.76.98-4.89 4.77 1.15 6.73L12 17.67l-6.04 3.18 1.15-6.73-4.89-4.77 6.76-.98L12 2.25z"></path>
+
+                            <svg class="rating-star__half rating-star__left" x="0" y="0" width="12" height="24" viewBox="0 0 12 24" overflow="hidden">
+                                <path class="rating-star__fill" d="M12 2.25l3.02 6.12 6.76.98-4.89 4.77 1.15 6.73L12 17.67l-6.04 3.18 1.15-6.73-4.89-4.77 6.76-.98L12 2.25z"></path>
+                            </svg>
+
+                            <svg class="rating-star__half rating-star__right" x="12" y="0" width="12" height="24" viewBox="12 0 12 24" overflow="hidden">
+                                <path class="rating-star__fill" d="M12 2.25l3.02 6.12 6.76.98-4.89 4.77 1.15 6.73L12 17.67l-6.04 3.18 1.15-6.73-4.89-4.77 6.76-.98L12 2.25z"></path>
+                            </svg>
+                        </svg>
+
+                        <label class="rating-choice rating-choice--left" title="1.5 stars">
+                            <input type="radio" id="rating-1-5" name="service-rating" value="1.5" aria-label="1.5 out of 5 stars">
+                            <span class="sr-only">1.5 out of 5 stars</span>
+                        </label>
+
+                        <label class="rating-choice rating-choice--right" title="2 stars">
+                            <input type="radio" id="rating-2" name="service-rating" value="2" aria-label="2 out of 5 stars">
+                            <span class="sr-only">2 out of 5 stars</span>
+                        </label>
+                    </span>
+
+                    <!-- Star 3: 2.5 / 3 -->
+                    <span class="rating-star rating-control">
+                        <svg class="rating-star__graphic" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                            <path class="rating-star__empty" d="M12 2.25l3.02 6.12 6.76.98-4.89 4.77 1.15 6.73L12 17.67l-6.04 3.18 1.15-6.73-4.89-4.77 6.76-.98L12 2.25z"></path>
+
+                            <svg class="rating-star__half rating-star__left" x="0" y="0" width="12" height="24" viewBox="0 0 12 24" overflow="hidden">
+                                <path class="rating-star__fill" d="M12 2.25l3.02 6.12 6.76.98-4.89 4.77 1.15 6.73L12 17.67l-6.04 3.18 1.15-6.73-4.89-4.77 6.76-.98L12 2.25z"></path>
+                            </svg>
+
+                            <svg class="rating-star__half rating-star__right" x="12" y="0" width="12" height="24" viewBox="12 0 12 24" overflow="hidden">
+                                <path class="rating-star__fill" d="M12 2.25l3.02 6.12 6.76.98-4.89 4.77 1.15 6.73L12 17.67l-6.04 3.18 1.15-6.73-4.89-4.77 6.76-.98L12 2.25z"></path>
+                            </svg>
+                        </svg>
+
+                        <label class="rating-choice rating-choice--left" title="2.5 stars">
+                            <input type="radio" id="rating-2-5" name="service-rating" value="2.5" aria-label="2.5 out of 5 stars">
+                            <span class="sr-only">2.5 out of 5 stars</span>
+                        </label>
+
+                        <label class="rating-choice rating-choice--right" title="3 stars">
+                            <input type="radio" id="rating-3" name="service-rating" value="3" aria-label="3 out of 5 stars">
+                            <span class="sr-only">3 out of 5 stars</span>
+                        </label>
+                    </span>
+
+                    <!-- Star 4: 3.5 / 4 -->
+                    <span class="rating-star rating-control">
+                        <svg class="rating-star__graphic" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                            <path class="rating-star__empty" d="M12 2.25l3.02 6.12 6.76.98-4.89 4.77 1.15 6.73L12 17.67l-6.04 3.18 1.15-6.73-4.89-4.77 6.76-.98L12 2.25z"></path>
+
+                            <svg class="rating-star__half rating-star__left" x="0" y="0" width="12" height="24" viewBox="0 0 12 24" overflow="hidden">
+                                <path class="rating-star__fill" d="M12 2.25l3.02 6.12 6.76.98-4.89 4.77 1.15 6.73L12 17.67l-6.04 3.18 1.15-6.73-4.89-4.77 6.76-.98L12 2.25z"></path>
+                            </svg>
+
+                            <svg class="rating-star__half rating-star__right" x="12" y="0" width="12" height="24" viewBox="12 0 12 24" overflow="hidden">
+                                <path class="rating-star__fill" d="M12 2.25l3.02 6.12 6.76.98-4.89 4.77 1.15 6.73L12 17.67l-6.04 3.18 1.15-6.73-4.89-4.77 6.76-.98L12 2.25z"></path>
+                            </svg>
+                        </svg>
+
+                        <label class="rating-choice rating-choice--left" title="3.5 stars">
+                            <input type="radio" id="rating-3-5" name="service-rating" value="3.5" aria-label="3.5 out of 5 stars">
+                            <span class="sr-only">3.5 out of 5 stars</span>
+                        </label>
+
+                        <label class="rating-choice rating-choice--right" title="4 stars">
+                            <input type="radio" id="rating-4" name="service-rating" value="4" aria-label="4 out of 5 stars">
+                            <span class="sr-only">4 out of 5 stars</span>
+                        </label>
+                    </span>
+
+                    <!-- Star 5: 4.5 / 5 -->
+                    <span class="rating-star rating-control">
+                        <svg class="rating-star__graphic" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                            <path class="rating-star__empty" d="M12 2.25l3.02 6.12 6.76.98-4.89 4.77 1.15 6.73L12 17.67l-6.04 3.18 1.15-6.73-4.89-4.77 6.76-.98L12 2.25z"></path>
+
+                            <svg class="rating-star__half rating-star__left" x="0" y="0" width="12" height="24" viewBox="0 0 12 24" overflow="hidden">
+                                <path class="rating-star__fill" d="M12 2.25l3.02 6.12 6.76.98-4.89 4.77 1.15 6.73L12 17.67l-6.04 3.18 1.15-6.73-4.89-4.77 6.76-.98L12 2.25z"></path>
+                            </svg>
+
+                            <svg class="rating-star__half rating-star__right" x="12" y="0" width="12" height="24" viewBox="12 0 12 24" overflow="hidden">
+                                <path class="rating-star__fill" d="M12 2.25l3.02 6.12 6.76.98-4.89 4.77 1.15 6.73L12 17.67l-6.04 3.18 1.15-6.73-4.89-4.77 6.76-.98L12 2.25z"></path>
+                            </svg>
+                        </svg>
+
+                        <label class="rating-choice rating-choice--left" title="4.5 stars">
+                            <input type="radio" id="rating-4-5" name="service-rating" value="4.5" aria-label="4.5 out of 5 stars">
+                            <span class="sr-only">4.5 out of 5 stars</span>
+                        </label>
+
+                        <label class="rating-choice rating-choice--right" title="5 stars">
+                            <input type="radio" id="rating-5" name="service-rating" value="5" aria-label="5 out of 5 stars">
+                            <span class="sr-only">5 out of 5 stars</span>
+                        </label>
+                    </span>
+                </div>
+            </fieldset>
+
+
+        </div>
+
+        <div class="d-flex gap-3 align-items-center">
+            <img src="/assets/icons/feedback-submmited.svg" alt="Success" />
+
+            <span>
+                Your feedback is submitted!
+            </span>
+        </div>
+
+    </div>
+    <section id="ratingPanel" class="rating-panel">
+        <input type="hidden" id="ratingServiceId" value="1" />
+        <input type="hidden" id="ratingPageId" value="1" />
+        <input type="hidden" id="ratingCultureId" value="2" />
+        <div class="rating-panel-inner">
+
+           
+
+            <form id="ratingForm">
+                <div class="d-flex justify-content-between mb-4 gap-2 flex-xxl-row flex-md-row flex-column align-items-xxl-center align-items-md-center">
+                    <div class="order-2 order-md-1">
+                        <div class="panel-title">Tell us what you think of this service</div>
+                        <p class="panel-note">Please don&#x2019;t include personal or financial information. Your review will be submitted and recorded to improve services. </p>
+                    </div>
+                    <div class="close-wrap mb-0 order-1 order-md-2">
+                        <button type="button" class="close-panel" onclick="closeRatingPanel()">
+                            Close<img src="/assets/icons/cancel-circle.svg" alt="close">
+                        </button>
+                    </div>
+                </div>
+
+                
+
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="rating-question">How would you rate this service?</div>
+
+                        <div class="rating-help">
+                            Rate your experience from (1) poor to (5) excellent
+                        </div>
+
+                        <fieldset class="rating-fieldset">
+                            <legend class="sr-only">Rate this service</legend>
+
+                            <div class="rating-stars" id="service-rating" dir="ltr" aria-describedby="rating-help">
+                                <!-- Star 1: 0.5 / 1 -->
+                                <span class="rating-star rating-control">
+                                    <svg class="rating-star__graphic" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                                        <path class="rating-star__empty" d="M12 2.25l3.02 6.12 6.76.98-4.89 4.77 1.15 6.73L12 17.67l-6.04 3.18 1.15-6.73-4.89-4.77 6.76-.98L12 2.25z"></path>
+
+                                        <svg class="rating-star__half rating-star__left" x="0" y="0" width="12" height="24" viewBox="0 0 12 24" overflow="hidden">
+                                            <path class="rating-star__fill" d="M12 2.25l3.02 6.12 6.76.98-4.89 4.77 1.15 6.73L12 17.67l-6.04 3.18 1.15-6.73-4.89-4.77 6.76-.98L12 2.25z"></path>
+                                        </svg>
+
+                                        <svg class="rating-star__half rating-star__right" x="12" y="0" width="12" height="24" viewBox="12 0 12 24" overflow="hidden">
+                                            <path class="rating-star__fill" d="M12 2.25l3.02 6.12 6.76.98-4.89 4.77 1.15 6.73L12 17.67l-6.04 3.18 1.15-6.73-4.89-4.77 6.76-.98L12 2.25z"></path>
+                                        </svg>
+                                    </svg>
+
+                                    <label class="rating-choice rating-choice--left" title="0.5 star">
+                                        <input type="radio" id="rating-0-5" name="service-rating" value="0.5" aria-label="0.5 out of 5 stars">
+                                        <span class="sr-only">0.5 out of 5 stars</span>
+                                    </label>
+
+                                    <label class="rating-choice rating-choice--right" title="1 star">
+                                        <input type="radio" id="rating-1" name="service-rating" value="1" aria-label="1 out of 5 stars">
+                                        <span class="sr-only">1 out of 5 stars</span>
+                                    </label>
+                                </span>
+
+                                <!-- Star 2: 1.5 / 2 -->
+                                <span class="rating-star rating-control">
+                                    <svg class="rating-star__graphic" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                                        <path class="rating-star__empty" d="M12 2.25l3.02 6.12 6.76.98-4.89 4.77 1.15 6.73L12 17.67l-6.04 3.18 1.15-6.73-4.89-4.77 6.76-.98L12 2.25z"></path>
+
+                                        <svg class="rating-star__half rating-star__left" x="0" y="0" width="12" height="24" viewBox="0 0 12 24" overflow="hidden">
+                                            <path class="rating-star__fill" d="M12 2.25l3.02 6.12 6.76.98-4.89 4.77 1.15 6.73L12 17.67l-6.04 3.18 1.15-6.73-4.89-4.77 6.76-.98L12 2.25z"></path>
+                                        </svg>
+
+                                        <svg class="rating-star__half rating-star__right" x="12" y="0" width="12" height="24" viewBox="12 0 12 24" overflow="hidden">
+                                            <path class="rating-star__fill" d="M12 2.25l3.02 6.12 6.76.98-4.89 4.77 1.15 6.73L12 17.67l-6.04 3.18 1.15-6.73-4.89-4.77 6.76-.98L12 2.25z"></path>
+                                        </svg>
+                                    </svg>
+
+                                    <label class="rating-choice rating-choice--left" title="1.5 stars">
+                                        <input type="radio" id="rating-1-5" name="service-rating" value="1.5" aria-label="1.5 out of 5 stars">
+                                        <span class="sr-only">1.5 out of 5 stars</span>
+                                    </label>
+
+                                    <label class="rating-choice rating-choice--right" title="2 stars">
+                                        <input type="radio" id="rating-2" name="service-rating" value="2" aria-label="2 out of 5 stars">
+                                        <span class="sr-only">2 out of 5 stars</span>
+                                    </label>
+                                </span>
+
+                                <!-- Star 3: 2.5 / 3 -->
+                                <span class="rating-star rating-control">
+                                    <svg class="rating-star__graphic" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                                        <path class="rating-star__empty" d="M12 2.25l3.02 6.12 6.76.98-4.89 4.77 1.15 6.73L12 17.67l-6.04 3.18 1.15-6.73-4.89-4.77 6.76-.98L12 2.25z"></path>
+
+                                        <svg class="rating-star__half rating-star__left" x="0" y="0" width="12" height="24" viewBox="0 0 12 24" overflow="hidden">
+                                            <path class="rating-star__fill" d="M12 2.25l3.02 6.12 6.76.98-4.89 4.77 1.15 6.73L12 17.67l-6.04 3.18 1.15-6.73-4.89-4.77 6.76-.98L12 2.25z"></path>
+                                        </svg>
+
+                                        <svg class="rating-star__half rating-star__right" x="12" y="0" width="12" height="24" viewBox="12 0 12 24" overflow="hidden">
+                                            <path class="rating-star__fill" d="M12 2.25l3.02 6.12 6.76.98-4.89 4.77 1.15 6.73L12 17.67l-6.04 3.18 1.15-6.73-4.89-4.77 6.76-.98L12 2.25z"></path>
+                                        </svg>
+                                    </svg>
+
+                                    <label class="rating-choice rating-choice--left" title="2.5 stars">
+                                        <input type="radio" id="rating-2-5" name="service-rating" value="2.5" aria-label="2.5 out of 5 stars">
+                                        <span class="sr-only">2.5 out of 5 stars</span>
+                                    </label>
+
+                                    <label class="rating-choice rating-choice--right" title="3 stars">
+                                        <input type="radio" id="rating-3" name="service-rating" value="3" aria-label="3 out of 5 stars">
+                                        <span class="sr-only">3 out of 5 stars</span>
+                                    </label>
+                                </span>
+
+                                <!-- Star 4: 3.5 / 4 -->
+                                <span class="rating-star rating-control">
+                                    <svg class="rating-star__graphic" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                                        <path class="rating-star__empty" d="M12 2.25l3.02 6.12 6.76.98-4.89 4.77 1.15 6.73L12 17.67l-6.04 3.18 1.15-6.73-4.89-4.77 6.76-.98L12 2.25z"></path>
+
+                                        <svg class="rating-star__half rating-star__left" x="0" y="0" width="12" height="24" viewBox="0 0 12 24" overflow="hidden">
+                                            <path class="rating-star__fill" d="M12 2.25l3.02 6.12 6.76.98-4.89 4.77 1.15 6.73L12 17.67l-6.04 3.18 1.15-6.73-4.89-4.77 6.76-.98L12 2.25z"></path>
+                                        </svg>
+
+                                        <svg class="rating-star__half rating-star__right" x="12" y="0" width="12" height="24" viewBox="12 0 12 24" overflow="hidden">
+                                            <path class="rating-star__fill" d="M12 2.25l3.02 6.12 6.76.98-4.89 4.77 1.15 6.73L12 17.67l-6.04 3.18 1.15-6.73-4.89-4.77 6.76-.98L12 2.25z"></path>
+                                        </svg>
+                                    </svg>
+
+                                    <label class="rating-choice rating-choice--left" title="3.5 stars">
+                                        <input type="radio" id="rating-3-5" name="service-rating" value="3.5" aria-label="3.5 out of 5 stars">
+                                        <span class="sr-only">3.5 out of 5 stars</span>
+                                    </label>
+
+                                    <label class="rating-choice rating-choice--right" title="4 stars">
+                                        <input type="radio" id="rating-4" name="service-rating" value="4" aria-label="4 out of 5 stars">
+                                        <span class="sr-only">4 out of 5 stars</span>
+                                    </label>
+                                </span>
+
+                                <!-- Star 5: 4.5 / 5 -->
+                                <span class="rating-star rating-control">
+                                    <svg class="rating-star__graphic" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                                        <path class="rating-star__empty" d="M12 2.25l3.02 6.12 6.76.98-4.89 4.77 1.15 6.73L12 17.67l-6.04 3.18 1.15-6.73-4.89-4.77 6.76-.98L12 2.25z"></path>
+
+                                        <svg class="rating-star__half rating-star__left" x="0" y="0" width="12" height="24" viewBox="0 0 12 24" overflow="hidden">
+                                            <path class="rating-star__fill" d="M12 2.25l3.02 6.12 6.76.98-4.89 4.77 1.15 6.73L12 17.67l-6.04 3.18 1.15-6.73-4.89-4.77 6.76-.98L12 2.25z"></path>
+                                        </svg>
+
+                                        <svg class="rating-star__half rating-star__right" x="12" y="0" width="12" height="24" viewBox="12 0 12 24" overflow="hidden">
+                                            <path class="rating-star__fill" d="M12 2.25l3.02 6.12 6.76.98-4.89 4.77 1.15 6.73L12 17.67l-6.04 3.18 1.15-6.73-4.89-4.77 6.76-.98L12 2.25z"></path>
+                                        </svg>
+                                    </svg>
+
+                                    <label class="rating-choice rating-choice--left" title="4.5 stars">
+                                        <input type="radio" id="rating-4-5" name="service-rating" value="4.5" aria-label="4.5 out of 5 stars">
+                                        <span class="sr-only">4.5 out of 5 stars</span>
+                                    </label>
+
+                                    <label class="rating-choice rating-choice--right" title="5 stars">
+                                        <input type="radio" id="rating-5" name="service-rating" value="5" aria-label="5 out of 5 stars">
+                                        <span class="sr-only">5 out of 5 stars</span>
+                                    </label>
+                                </span>
+                            </div>
+                        </fieldset>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="feedback-label">Feedback</label>
+                        <textarea class="feedback-textarea" id="ratingFeedbackText" maxlength="1000" placeholder="Entered text"></textarea>
+                    </div>
+                </div>
+
+                <div class="footer-row">
+                    <p class="info-text">
+                        For more information you may review
+                        <a href="https://my.gov.sa/en/content/e-participation#section-1"
+                           target="_blank"
+                           rel="noopener noreferrer">e-participation statement</a>
+                        and
+                        <a href="https://my.gov.sa/en/content/subscribe#section-1"
+                           target="_blank"
+                           rel="noopener noreferrer">rules of engagement.</a>
+                    </p>
+
+                    <button type="submit" id="submitRating" class="btn btn-brand">Submit</button>
+                </div>
+            </form>
+
+        </div>
+    </section>
+
+
+</div>
+<script>
+
+    // function openRatingPanel() {
+    //        document.getElementById("ratingHeader").classList.add("d-none");
+           
+    //        const panel = document.getElementById("ratingPanel");
+    //        panel.classList.remove("d-none");
+    //        panel.classList.add("show");
+    // }
+       function openRatingPanel() {
+
+        document.getElementById("ratingHeader").classList.add("d-none");
+
+        const panel = document.getElementById("ratingPanel");
+        panel.classList.remove("d-none");
+        panel.classList.add("show");
+    }
+
+
+    // function closeRatingPanel() {
+        
+    //     const panel = document.getElementById("ratingPanel");
+    //     panel.classList.remove("show");
+    //     panel.classList.add("d-none");        
+    //     document.getElementById("ratingHeader").classList.remove("d-none");
+
+    // }
+
+        function closeRatingPanel() {
+
+        const panel = document.getElementById("ratingPanel");
+        panel.classList.remove("show");
+        panel.classList.add("d-none");
+
+        document.getElementById("ratingHeader").classList.remove("d-none");
+    }
+
+    
+    function getBrowserFingerprint() {
+                const userAgent = navigator.userAgent;
+                if (userAgent.includes("Edg"))
+                return "Microsoft Edge";
+                if (userAgent.includes("Chrome"))
+                return "Google Chrome";
+                if (userAgent.includes("Firefox"))
+                return "Mozilla Firefox";
+                if (userAgent.includes("Safari"))
+                return "Safari";
+                return "Unknown Browser";
+    }
+    
+    function getUserIdentifier() {
+        let userId = localStorage.getItem("twa-user-id");
+        if (!userId) {
+            userId = crypto.randomUUID();
+            localStorage.setItem("twa-user-id", userId);
+        }
+        return userId;
+    } 
+    
+     const RATING_COOLDOWN_HOURS = 0.083333;
+     
+     function saveRatingCookie(serviceId, rating) {
+         
+         const value = JSON.stringify({
+            rating: rating,
+            submitted: true
+        });
+
+        setCookieInHours(
+            `twa_rating_${serviceId}`,
+            value,
+            RATING_COOLDOWN_HOURS
+        );
+     }
+
+    
+               
+               
+              
+               
+
+            
+            async function loadPageRating() {
+                try {
+                        const pageId = document.getElementById('ratingPageId').value;
+                        const serviceId = document.getElementById('ratingServiceId').value;
+                        const cultureId = document.getElementById('ratingCultureId').value;
+                        const response = await fetch(`/umbraco/surface/DamageAssesment/GetTWAPageFeedbackRating?pageId=${encodeURIComponent(pageId)}&serviceId=${encodeURIComponent(serviceId)}&cultureId=${encodeURIComponent(cultureId)}`);
+                    const result = await response.json();
+                    const ratingElement = document.getElementById('averageRating'); 
+                    const reviewElement = document.getElementById('reviewCount');
+                    if (result.isSuccess && result.data) {
+                        ratingElement.innerText = Number(result.data.averageRating).toFixed(1);
+                        
+                        reviewElement.innerHTML =`${result.data.ratingsCount}  reviews`;
+                        renderStars(result.data.averageRating);
+                    }                    
+                }
+                   catch (error) {
+                       console.error('Rating Load Error', error);
+                   }
+                   finally {
+                       // 22-11-2026 Anas Mohammed: Reveal the rating summary once the real values are loaded (or the call fails)
+                       const ratingSummary = document.getElementById('ratingSummary');
+                       if (ratingSummary) {
+                           ratingSummary.style.visibility = '';
+                       }
+                   }
+            }                
+                  
+                 
+               
+
+
+            document.addEventListener('DOMContentLoaded', function () {
+                loadPageRating();
+                const serviceId = document.getElementById("ratingServiceId").value;
+                const cookie = getCookie(`twa_rating_${serviceId}`);
+                if (cookie) {
+                    try {
+                        const data = JSON.parse(cookie);
+                        document.getElementById("ratingHeader").classList.add("d-none");
+                        document.getElementById("ratingSuccessHeader").classList.remove("d-none");
+                        document.getElementById("submittedRating").innerText = "(" + data.rating + ")";
+                        renderSubmittedStars(Number(data.rating));
+                    }
+                    catch {
+                        console.warn("Invalid rating cookie");
+                    }
+                    
+                }
+
+                // const halfStarLabel = document.getElementById("rate-0-5-label");
+                // if (halfStarLabel) {
+                //     halfStarLabel.addEventListener("click", function (e) {
+                //         e.preventDefault();
+                //         document.getElementById("rate-1").checked = true;
+                //     });
+                // }
+                const ratingForm = document.getElementById('ratingForm');
+                if (!ratingForm) return;
+                ratingForm.addEventListener('submit', async function (e) {
+                    e.preventDefault();
+                    const submitBtn = document.getElementById('submitRating');
+                    if (submitBtn.disabled)
+                    return;
+                    submitBtn.disabled = true;
+                    const serviceId = document.getElementById('ratingServiceId').value;
+                                          
+                    let selectedRating = document.querySelector('#ratingPanel input[name="service-rating"]:checked');
+                    if (selectedRating && selectedRating.value === "0.5") {
+                        document.getElementById("rating-1").checked = true;
+selectedRating = document.getElementById("rating-1");
+                    }
+                    
+                    if (!selectedRating) {
+                        alert('Please select a rating');
+                        submitBtn.disabled = false;
+                        return;
+                    }
+                    
+                    const loader = document.getElementById("loader");
+                    if (loader)
+                    loader.style.display = "block";
+                    const payload = {
+                        Id: 0,
+                        ServiceId: parseInt(document.getElementById('ratingServiceId').value),
+                        PageUrl: window.location.href,
+                        Rating: selectedRating ? parseFloat(selectedRating.value) : 0,
+                        FeedbackText: document.getElementById('ratingFeedbackText').value,
+                        UserIdentifier: getUserIdentifier(),
+                        UserIpAddress: '',
+                        BrowserFingerprint: getBrowserFingerprint(),
+                        CultureId: parseInt( document.getElementById('ratingCultureId').value)
+                    };
+                    try {
+                        const response = await fetch('/umbraco/surface/DamageAssesment/SubmitTWAPageRating',
+                        {
+                            method: 'POST',
+                            headers: {
+                                'Content-Type': 'application/json'
+                            },
+                            body: JSON.stringify(payload)
+                        });
+                        const result = await response.json();
+                        if (result.isSuccess || result.IsSuccess) {
+                            saveRatingCookie (serviceId, Number(selectedRating.value).toFixed(1));
+                            // closeRatingPanel();
+                            // document.getElementById("ratingHeader").classList.add("d-none");
+                            // document.getElementById("ratingSuccessHeader").classList.remove("d-none");
+                                
+                            const panel = document.getElementById("ratingPanel");
+                            panel.classList.remove("show");
+                            panel.classList.add("d-none");
+                            document.getElementById("ratingHeader").classList.add("d-none");
+                            document.getElementById("ratingSuccessHeader").classList.remove("d-none");
+                            document.getElementById("submittedRating").innerText ="(" + Number(selectedRating.value).toFixed(1) + ")";
+                            renderSubmittedStars(Number(selectedRating.value));
+                            ratingForm.reset();
+                            await loadPageRating();
+                        }
+                        else {
+                            alert(result.message || 'Something went wrong');
+                        }
+                        
+                    }
+                    catch (error) {
+                        console.error(error);
+                        alert('Something went wrong');
+                    }
+                    finally {
+                        if (loader)
+                        loader.style.display = "none";
+                        if (submitBtn)
+                        submitBtn.disabled = false;
+                    }
+                    
+                });
+                
+            });
+            function renderStars(rating) {
+
+        const stars = document.querySelectorAll("#fixed-rating .rating-star");
+
+    if (!stars.length) return;
+
+    const fullStars = Math.floor(rating);
+    const hasHalfStar = (rating % 1) >= 0.5;
+
+    stars.forEach((star, index) => {
+
+        star.classList.remove("is-full", "is-half");
+
+        if (index < fullStars) {
+            star.classList.add("is-full");
+        }
+        else if (index === fullStars && hasHalfStar) {
+            star.classList.add("is-half");
+        }
+
+    });
+
+}
+
+    (function () {
+
+        const submitted = document.getElementById("submittedStars");
+
+        if (!submitted)
+            return;
+
+        submitted.querySelectorAll(".rating-choice").forEach(function (x) {
+            x.remove();
+        });
+
+    })();
+
+    function renderSubmittedStars(rating) {
+
+        const stars = document.querySelectorAll("#submittedStars .rating-star");
+
+        if (!stars.length) return;
+
+        const fullStars = Math.floor(rating);
+        const hasHalfStar = (rating % 1) >= 0.5;
+
+        stars.forEach((star, index) => {
+
+            star.classList.remove("is-full", "is-half");
+
+            if (index < fullStars) {
+                star.classList.add("is-full");
+            }
+            else if (index === fullStars && hasHalfStar) {
+                star.classList.add("is-half");
+            }
+
+        });
+
+    }
+
+              
+
+            (function () {
+            "use strict";
+
+            var ratingRoot = document.querySelector("#ratingPanel #service-rating");
+
+if (!ratingRoot)
+    return;
+           // var result = document.getElementById("rating-result");
+            var stars = ratingRoot.getElementsByClassName("rating-star");
+            var choices = ratingRoot.getElementsByClassName("rating-choice");
+            var inputs = ratingRoot.getElementsByTagName("input");
+            var selectedRating = 0;
+            var canHover = false;
+
+            if (window.matchMedia) {
+                canHover = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+            }
+
+            function hasClass(element, className) {
+                return (" " + element.className + " ").indexOf(" " + className + " ") !== -1;
+            }
+
+            function addClass(element, className) {
+                if (!hasClass(element, className)) {
+                    element.className += element.className ? " " + className : className;
+                }
+            }
+
+            function removeClass(element, className) {
+                var expression = new RegExp("(^|\\s)" + className + "(?=\\s|$)", "g");
+
+                element.className = element.className
+                    .replace(expression, "")
+                    .replace(/^\s+|\s+$/g, "")
+                    .replace(/\s+/g, " ");
+            }
+
+               function renderRating(value, preview) {
+
+        var numericValue = parseFloat(value);
+
+        if (isNaN(numericValue)) {
+            numericValue = 0;
+        }
+
+        if (preview) {
+            addClass(ratingRoot, "is-preview");
+        } else {
+            removeClass(ratingRoot, "is-preview");
+        }
+
+        for (var index = 0; index < stars.length; index++) {
+
+            removeClass(stars[index], "is-half");
+            removeClass(stars[index], "is-full");
+
+            var amount = numericValue - index;
+
+            if (amount >= 1) {
+                addClass(stars[index], "is-full");
+            }
+            else if (amount >= 0.5) {
+                addClass(stars[index], "is-half");
+            }
+        }
+    }
+
+            function formatRating(value) {
+                return value % 1 === 0 ? value.toFixed(0) : value.toFixed(1);
+            }
+
+            function updateResult(value) {
+                var starWord = value === 1 ? "star" : "stars";
+
+                result.textContent = "Selected rating: " + formatRating(value) + " " + starWord;
+            }
+
+            function getInputFromChoice(choice) {
+                return choice.getElementsByTagName("input")[0];
+            }
+
+            for (var choiceIndex = 0; choiceIndex < choices.length; choiceIndex++) {
+                         choices[choiceIndex].onmouseenter = function () {
+
+        if (!canHover) {
+            return;
+        }
+
+        var input = getInputFromChoice(this);
+
+        renderRating(input.value, true);
+    };
+            }
+
+            for (var inputIndex = 0; inputIndex < inputs.length; inputIndex++) {
+                       inputs[inputIndex].onchange = function () {
+
+        if (this.value === "0.5") {
+            document.getElementById("rating-1").checked = true;
+            selectedRating = 1;
+            renderRating(1, false);
+            return;
+        }
+
+        selectedRating = parseFloat(this.value);
+
+        renderRating(selectedRating, false);
+    };
+
+                // inputs[inputIndex].onfocus = function () {
+                //     addClass(this.parentNode.parentNode, "is-focused");
+                // };
+
+                   inputs[inputIndex].onblur = function () {
+                       renderRating(selectedRating, false);
+                   };
+            }
+
+                ratingRoot.onmouseleave = function () {
+        renderRating(selectedRating, false);
+    };
+
+            /* Initial state: no default selection. */
+            renderRating(0, false);
+        }());
+
+            (function () {
+        "use strict";
+
+       var interactiveRating = document.querySelector("#ratingPanel #service-rating");
+        var fixedRating = document.getElementById("fixed-rating");
+             var submitted = document.getElementById("submittedStars");
+
+           if (interactiveRating) {
+        interactiveRating.setAttribute("dir", "ltr");
+    }
+
+    if (fixedRating) {
+        fixedRating.setAttribute("dir", "ltr");
+    }
+
+    if (submitted) {
+        submitted.setAttribute("dir", "ltr");
+    }
+
+        /*
+         * Copy the existing star graphics so you do not need
+         * to write the SVG code a second time.
+         */
+        fixedRating.innerHTML = interactiveRating.innerHTML;
+            fixedRating.style.direction = "ltr";
+    fixedRating.style.display = "inline-flex";
+    fixedRating.style.flexDirection = "row";
+    fixedRating.style.unicodeBidi = "normal";
+
+        /* Remove all clickable labels from the fixed rating. */
+        var fixedChoices = fixedRating.querySelectorAll(".rating-choice");
+
+        for (var i = 0; i < fixedChoices.length; i++) {
+            fixedChoices[i].parentNode.removeChild(fixedChoices[i]);
+        }
+
+        /* Display constant 3.5 rating. */
+        var fixedStars = fixedRating.getElementsByClassName("rating-star");
+            var fixedValue = parseFloat(
+        document.getElementById("averageRating").textContent
+    );
+
+        for (var index = 0; index < fixedStars.length; index++) {
+            var amount = fixedValue - index;
+
+            fixedStars[index].classList.remove("is-half", "is-full");
+
+            if (amount >= 1) {
+                fixedStars[index].classList.add("is-full");
+            } else if (amount >= 0.5) {
+                fixedStars[index].classList.add("is-half");
+            }
+        }
+    }());
+
+</script>
+
+    <div class="contact-us-Bottom">
+        <section class="rating-section mb-4 ">
+            <div class="container-fluid">
+                <div class="feedback-header">
+                    <div class="feedback-question">
+                        <span>Was this page useful?</span>
+                        <button id="feedbackYes" class="btn btn-brand service-btn" data-speak="Entering: Yes button" type="button">Yes</button>
+                        <button id="feedbackNo" class="btn btn-brand service-btn" data-speak="Entering: No button" type="button">No</button>
+                        <div id="feedbackSuccess" class="d-flex align-items-center gap-2 d-none">
+                            <img src="/assets/icons/feedback-submmited.svg" />
+                            <span>Your feedback is submitted!</span>
+                        </div>
+                    </div>
+                    <div class="feedback-status">
+                        <div id="feedbackStats" class="text-end small"></div>
+                        <div class="close-wrap">
+                            <button id="closeFeedbackForm" class="close-panel d-none" type="button" data-speak="Entering: Close button">
+                                Close
+                                <img src="/assets/icons/cancel-circle.svg" alt="close">
+                            </button>
+                        </div>
+                        <input type="hidden" id="feedbackTemplate" value="{0}% of users said Yes from {1} Feedbacks" />
+                    </div>
+
+                    <script id="feedbackScriptConfig" defer src="/build/js/userfeedback.js?v=TL8fbmiqeJ8qZ9ImFOfPE9zJYz63MpCIxjteaxJ3mMI" data-feedback-cooldown-hours="0.083333" data-feedback-already-submitted-message="You have already submitted feedback.">
+                    </script>
+                </div>
+
+                <div id="pageFeedbackForm" class="page-feedback-form mt-4 d-none px-3 ltr">
+
+                    <div class="row feedback-grid align-items-start px-1">
+                        <!-- Textarea Column -->
+                        <div class="col-lg-6 feedback-col-left order-1 order-lg-2">
+                            <div class="feedback-comment">
+                                <div class="mb-2">
+                                    <label class="form-label">
+                                        Feedback
+                                    </label>
+                                </div>
+                                <textarea id="feedbackComment" class="form-control feedback-textarea"
+                                          rows="4" maxlength="1000" style="resize: none; overflow-y: auto; height: 120px;"
+                                          placeholder="Enter your comment"></textarea>
+                            </div>
+                        </div>
+
+                        <!-- Options Column -->
+                        <div class="col-lg-6 feedback-col-right order-2 order-lg-1 mt-4 mt-lg-0">
+                            <div class="feedback-reasons">
+                                <div id="feedbackValidation"
+                                     class="alert alert-danger d-none mb-3">
+                                </div>
+                                <div class="panel-title">
+                                    <strong>
+                                        Please tell us why
+                                    </strong>
+
+                                    <span class="text-muted fw-normal fs-14">
+                                        (you can select multiple options)
+                                    </span>
+                                </div>
+
+                                <form id="feedbackOptionsForm" class="mt-3">
+                                    <div id="feedbackReasonsContainer"></div>
+
+                                    <span id="reasonValidationMessage" class="text-danger formErrorMessage d-none">
+                                        <img class="me-2" src="/assets/icons/validation-error.svg">
+                                        Please select at least one reason.
+                                    </span>
+
+                                    <div class="mt-4 gender-section d-flex align-items-center gap-4">
+
+                                        <div class="form-label fw-bold mb-0 fs-16">
+                                            I&#x27;m
+                                        </div>
+
+                                        <div class="d-flex gap-4">
+
+                                            <!-- Male -->
+                                            <div class="radio-option">
+                                                <div class="radio-control">
+                                                    <input class="custom-radio" type="radio" name="gender" id="genderMale" value="1">
+                                                    <label for="genderMale"></label>
+                                                </div>
+
+                                                <span class="radio-text">
+                                                    Male
+                                                </span>
+                                            </div>
+
+                                            <!-- Female -->
+                                            <div class="radio-option">
+                                                <div class="radio-control">
+                                                    <input class="custom-radio" type="radio" name="gender" id="genderFemale" value="2">
+                                                    <label for="genderFemale"></label>
+                                                </div>
+
+                                                <span class="radio-text">
+                                                    Female
+                                                </span>
+                                            </div>
+
+                                            <!-- I prefer not to say -->
+                                            <div class="radio-option">
+                                                <div class="radio-control">
+                                                    <input class="custom-radio" type="radio" name="gender" id="genderIpreferNotToSay" value="3">
+                                                    <label for="genderIpreferNotToSay"></label>
+                                                </div>
+
+                                                <span class="radio-text">
+                                                    I prefer not to say
+                                                </span>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <span id="genderValidationMessage" class="text-danger formErrorMessage d-none">
+                                        <img class="me-2" src="/assets/icons/validation-error.svg">
+                                        Please select your gender.
+                                    </span>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                    <input type="hidden" id="feedbackIsUseful" value="" />
+                    <input type="hidden" id="feedbackPageId" value="1" />
+                    <input type="hidden" id="feedbackServiceId" value="1" />
+                    <input type="hidden" id="feedbackPageUrl" value="" />
+                    <input type="hidden" id="feedbackCultureId" value="2" />
+                    <div class="mt-4 pt-3 d-flex flex-column-reverse flex-md-row justify-content-between align-items-md-center gap-3">
+                        <p class="small text-muted mb-0">
+                            For more information, you may review the <a href='https://my.gov.sa/en/content/e-participation#section-1' target='_blank'>e-participation statement</a> and <a href='https://my.gov.sa/en/content/subscribe#section-1' target='_blank'>rules of engagement</a>.
+                        </p>
+                        <button id="submitFeedback" class="btn btn-brand feedback-submit px-5 py-2" data-speak="Entering: Submit Feedback button">
+                            Submit
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+</div>
+
+    <!-- Electronic Services Start -->
+    
+    <!-- Electronic Services End -->    
+    <!--Comment Section-->
+   
+   
+</main>
+
+        	<footer class="footer-section">
+		<div class="container-fluid p-sec-80">
+
+			<div class="row g-4 footer-top pb-4">
+
+				<div class="col-12 col-sm-6 col-xl-3">
+					<div class="footer-title">
+						Overview
+					</div>
+						<ul class="list-unstyled d-grid gap-2 mb-0 px-0">
+								<li>
+									<a href="/en/about/" >About Taqdeer</a>
+								</li>
+								<li>
+									<a href="/en/faq-product/" >FAQs</a>
+								</li>
+								<li>
+									<a href="/en/news/" >News &amp; Events</a>
+								</li>
+						</ul>
+				</div>
+
+                    <div class="col-12 col-sm-6 col-xl-3">
+                        <div class="footer-title">
+                            Important Links
+                        </div>
+                        <ul class="list-unstyled d-grid gap-2 mb-0 px-0">
+                                <li>
+                                    <a href="https://www.taqeem.gov.sa/en" target="_blank" rel="noopener noreferrer">
+                                        Saudi Authority for Accredited Valuers<img src="/assets/icons/link-square-02.svg" alt="Link" class="ms-2 white-img" />
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="https://www.ia.gov.sa" target="_blank" rel="noopener noreferrer">
+                                        Insurance Authority<img src="/assets/icons/link-square-02.svg" alt="Link" class="ms-2 white-img" />
+                                    </a>
+                                </li>
+                        </ul>
+                    </div>
+
+				<div class="col-12 col-sm-6 col-xl-3">
+					<div class="footer-title">
+						Contact &amp; support
+					</div>
+						<ul class="list-unstyled d-grid gap-2 mb-0 px-0">
+								<li>
+									<a href="/en/contact-us/" >Contact Us</a>
+								</li>
+								<li>
+									<a href="/en/filing-complaint/" >Submit complaint</a>
+								</li>
+								<li>
+									<a href="https://taqeem.gov.sa/en/new/complaint?create_complaint=true" target="_blank" rel="noopener noreferrer">Report corruption</a>
+								</li>
+						</ul>
+				</div>
+
+				<div class="col-12 col-sm-6 col-xl-3">
+
+						<div class="footer-title">
+							Social Media
+						</div>
+						<div class="mb-4">
+								<a href="https://x.com/taqdeer_sa" target="_blank" rel="noopener noreferrer" aria-label="Twitter">
+									<button class="footer-outline-btn" type="button" data-speak="Entering: Twitter Social Media Button">
+										<img src="/assets/icons/twitter.svg" alt="Twitter" class="icon-24" />
+									</button>
+								</a>
+						</div>
+
+					<div class="footer-title">
+						Accessibility Tools
+					</div>
+
+					<div class="d-flex gap-2 flex-wrap flex-row">
+
+
+						<button aria-label="Zoom page"
+								class="footer-outline-btn"
+								id="zoomToggleBtn"
+								type="button"
+								data-speak="Entering: Zoom Page Button">
+							<img alt="Zoom icon" class="icon-24" src="/assets/icons/zoom.svg" />
+						</button>
+
+						<button class="footer-outline-btn"
+								id="themeToggleBtn"
+								type="button"
+								aria-label="Toggle theme"
+								data-speak="Entering: Toggle Theme Button">
+							<img class="icon-24" src="/assets/icons/eye.svg" alt="Theme icon" />
+						</button>
+
+					</div>
+
+				</div>
+
+			</div>
+
+			<div class="footer-bottom">
+				<div class="d-flex flex-column flex-lg-row justify-content-between align-items-start align-items-lg-end gap-4">
+
+					<div>
+							<a class="sitemap-link" href="/en/site-map/" >
+								Site Map
+							</a>
+
+<p class='copyright mb-0'>All rights reserved to Najm Insurance Services Company © 2026
+</p>
+							<div class="d-flex align-items-center gap-3 flex-wrap b-cwt mt-2">
+									<a href="/en/terms-of-use/" >Terms of Use</a>
+									<a href="/en/privacy-policy/" >Privacy Policy</a>
+							</div>
+					</div>
+
+					<div class="d-flex align-items-center gap-3 flex-wrap">
+							<img src="/media/vnrnwaru/ai-logo.svg"
+								 alt="ai-logo.svg"
+								 class="brand-logo ltr-img" />
+
+                        
+							<img src="/media/hasjuabx/taqdeer-logo.svg"
+								 alt="taqdeer-logo.svg"
+								 class="brand-logo ltr-img" />
+					</div>
+
+				</div>
+			</div>
+
+		</div>
+	</footer>
+
+        
+    </div>
+    
+
+    <!-- Shared scripts -->
+    <script defer src="/build/js/bootstrap5-3.bundle.min.js?v=6zfk2L8R3wCgRbZzpkEi7UYC2bc6fYGIgFfNeqyOWnQ"></script>
+    <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
+    <script defer src="/build/js/common.js?v=1Jz7iuPWHxKfV938POYBjfZv4lp3Ufbrhom3-5JHOeE"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script defer src="/build/js/gesture.js?v=9eIfomaJViFfgzYe7Or9fMnRMmeGAqvrTWKlBD7FTYc"></script>
+    
+
+    <script>
+            const zoomBtn = document.getElementById("zoomToggleBtn");
+            let zoomLevel = 1;
+
+            if (zoomBtn) {
+                zoomBtn.addEventListener("click", function (event) {
+                    event.preventDefault();
+                    event.stopPropagation();
+
+                    zoomLevel += 0.1;
+                    if (zoomLevel > 1.5) zoomLevel = 1;
+
+                    document.body.style.zoom = zoomLevel;
+                });
+            }
+    </script>
+
+    <script>
+            document.addEventListener("DOMContentLoaded", function () {
+                const mainImage = document.getElementById("mainImage");
+                const thumbnails = document.querySelectorAll(".thumbnail-img");
+                const prevBtn = document.getElementById("prevBtn");
+                const nextBtn = document.getElementById("nextBtn");
+
+                let currentIndex = 0;
+
+                function updateSlider(index) {
+                    if (!mainImage || thumbnails.length === 0) return;
+
+                    currentIndex = index;
+
+                    mainImage.src = thumbnails[currentIndex].src;
+
+                    thumbnails.forEach(function (thumb) {
+                        thumb.classList.remove("active");
+                    });
+
+                    thumbnails[currentIndex].classList.add("active");
+                }
+
+                thumbnails.forEach(function (thumb, index) {
+                    thumb.addEventListener("click", function () {
+                        updateSlider(index);
+                    });
+                });
+
+                if (nextBtn) {
+                    nextBtn.addEventListener("click", function (e) {
+                        e.preventDefault();
+
+                        let nextIndex = currentIndex + 1;
+
+                        if (nextIndex >= thumbnails.length) {
+                            nextIndex = 0;
+                        }
+
+                        updateSlider(nextIndex);
+                    });
+                }
+
+                if (prevBtn) {
+                    prevBtn.addEventListener("click", function (e) {
+                        e.preventDefault();
+
+                        let prevIndex = currentIndex - 1;
+
+                        if (prevIndex < 0) {
+                            prevIndex = thumbnails.length - 1;
+                        }
+
+                        updateSlider(prevIndex);
+                    });
+                }
+            });
+    </script>
+
+    <script>
+            var currentLang = 'en-US';
+            var currentLangNumber = currentLang == "en-US" ? 2 : 1;
+            const allowedDomainsEn = ["/en", "/en/details-for-request-number/"];
+            const allowedDomainsAr = ["/", "/details-for-request-number/"];
+            // const hostname = window.location.hostname;
+            const allowedMainDomains = ["https://taqdeer.taqeem.gov.sa"];
+            var homePageUrl = '/en/';
+            var requiredMessage = "This field is required";
+            var validationRequestLimitMessage = "You have reached the maximum number of verification code requests، please try again later"
+            var verificationExpiryTitle = "The code will expire in 60 seconds";
+            var validFieldMessage = "Please enter valid input.";
+            var noSlotSelected = "Please select a time slot before proceeding.";
+            var enableTurnstile = "True" == "True" ? 1 : 0;
+            var turnstileSiteKey = "0x4AAAAAADnIqUR9HIeWwzIw";
+            var visibleturnstileSiteKey = "0x4AAAAAAGGg8tAwZnJ987mF";
+            var bookingProductPageUrl = '/en/book-appointment-service/';
+            var manageBookingProductPageUrl = '/en/manage-appointment-service/';
+    </script>
+
+    <script>
+            function getBrowserInfo() {
+                const ua = navigator.userAgent;
+                let browserName = "Unknown";
+                let browserVersion = "Unknown";
+                let match;
+
+                if ((match = ua.match(/samsungbrowser\/([\d.]+)/i))) {
+                    browserName = "Samsung Internet";
+                    browserVersion = match[1];
+                } else if ((match = ua.match(/edgios\/([\d.]+)/i)) || (match = ua.match(/edga\/([\d.]+)/i)) || (match = ua.match(/edg\/([\d.]+)/i))) {
+                    browserName = "Edge";
+                    browserVersion = match[1];
+                } else if ((match = ua.match(/opios\/([\d.]+)/i)) || (match = ua.match(/opr\/([\d.]+)/i)) || (match = ua.match(/opera\/([\d.]+)/i))) {
+                    browserName = "Opera";
+                    browserVersion = match[1];
+                } else if ((match = ua.match(/vivaldi\/([\d.]+)/i))) {
+                    browserName = "Vivaldi";
+                    browserVersion = match[1];
+                } else if ((match = ua.match(/yabrowser\/([\d.]+)/i))) {
+                    browserName = "Yandex Browser";
+                    browserVersion = match[1];
+                } else if ((match = ua.match(/ucbrowser\/([\d.]+)/i))) {
+                    browserName = "UC Browser";
+                    browserVersion = match[1];
+                } else if ((match = ua.match(/brave\/([\d.]+)/i))) {
+                    browserName = "Brave";
+                    browserVersion = match[1];
+                } else if ((match = ua.match(/crios\/([\d.]+)/i)) || (match = ua.match(/chrome\/([\d.]+)/i))) {
+                    browserName = "Chrome";
+                    browserVersion = match[1];
+                } else if ((match = ua.match(/fxios\/([\d.]+)/i)) || (match = ua.match(/firefox\/([\d.]+)/i))) {
+                    browserName = "Firefox";
+                    browserVersion = match[1];
+                } else if ((match = ua.match(/version\/([\d.]+).*safari/i))) {
+                    browserName = "Safari";
+                    browserVersion = match[1];
+                } else if ((match = ua.match(/msie\s([\d.]+)/i)) || (match = ua.match(/trident\/.*rv:([\d.]+)/i))) {
+                    browserName = "Internet Explorer";
+                    browserVersion = match[1];
+                }
+
+                return { browserName, browserVersion, userAgent: ua };
+            }
+
+            const initializeFingerprint = () => {
+                import('https://openfpcdn.io/fingerprintjs/v5')
+                    .then(FingerprintJS => FingerprintJS.load())
+                    .then(fp => fp.get())
+                    .then(result => {
+                        const browser = getBrowserInfo();
+                        const fingerprintPayload = {
+                            visitorId: result?.visitorId || null,
+                            requestId: result?.requestId || null,
+                            confidenceScore: result?.confidence?.score ?? null,
+                            browserName: browser.browserName,
+                            browserVersion: browser.browserVersion,
+                            userAgent: browser.userAgent
+                        };
+
+                        window.fingerprintPayloadJson = JSON.stringify(fingerprintPayload);
+                    })
+                    .catch(() => {
+                    });
+            };
+
+            if ('requestIdleCallback' in window) {
+                requestIdleCallback(initializeFingerprint, { timeout: 3000 });
+            } else {
+                setTimeout(initializeFingerprint, 1500);
+            }
+    </script>
+
+    <div class="modal fade" id="userManualModal" tabindex="-1" aria-labelledby="userManualModalLabel">
+        <div class="modal-dialog modal-lg user-manual-pop-up modal-dialog-centered">
+            <div class="modal-content sla-modal">
+                <button type="button" class="btn-close sla-top-close" data-bs-dismiss="modal" aria-label="Close"></button>
+
+                <div class="modal-body sla-body">
+                    <div class="sla-icon">
+                        <img src="/assets/icons/information-circle.svg" alt="information-circle">
+                    </div>
+
+                    <h1 class="sla-title">
+                        User manual
+                    </h1>
+                    <p class="hero-copy fs-14">
+                        The User manual for this service is currently being prepared and will be available soon.
+                    </p>
+                    <div class="sla-footer mt-2">
+                        <button type="button" class="btn sla-close-btn" data-bs-dismiss="modal">
+                            <img src="/assets/icons/close.svg" alt="close">
+                            Close
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="attachments-images-preview" tabindex="-1"
+         aria-labelledby="attachments-images-previewLabel"
+         aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered attachments-preview-dialog">
+            <div class="modal-content sla-modal attachments-preview-content">
+                <button type="button" class="btn-close sla-top-close" data-bs-dismiss="modal" aria-label="Close"></button>
+
+                <div class="modal-body sla-body attachments-preview-body">
+                    <div class="sla-icon">
+                        <img src="/assets/icons/information-circle.svg" alt="information-circle">
+                    </div>
+
+                    <section class="attachments-preview-section">
+                        <h5 id="modalImageDocName"></h5>
+                        <div id="imageDocMainBody">
+                        </div>
+                    </section>
+
+                    <div class="sla-footer mt-2 attachments-preview-footer">
+                        <button type="button" class="btn sla-close-btn" data-bs-dismiss="modal">
+                            <img src="/assets/icons/close.svg" alt="close">
+                            Close
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,1332 @@
+
+<!DOCTYPE html>
+<html lang="en-US">
+
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Site Map | Taqdeer</title>
+    <meta name="description" content="" />
+    <meta name="keywords" content="" />
+
+    <meta property="og:title" content="" />
+    <meta property="og:description" content="" />
+    <meta property="og:image" content="https://taqdeer.taqeem.gov.sa" />
+    <meta property="og:url" content="https://taqdeer.taqeem.gov.sa/en/site-map/" />
+
+        <link rel="canonical" href="https://taqdeer.taqeem.gov.sa/en/site-map/" />
+    
+    <link rel="icon" type="image/x-icon" href="/media/ytmhwynh/logo.svg" />
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+    <link href="/build/css/font.css?v=k1Cs6z8rgqb9Zs0MHPITYVEfjnmzy5yHi2KnIWg7gmk" rel="stylesheet" />
+    <link href="/build/css/bootstrap.min.css?v=WWqRjl1McctzGyNBLVsUXkKcIgOiPpv3upDv8-KRu7g" rel="stylesheet" />
+    <link href="/build/css/all.css?v=NMHd2LvqnaruTl3oHMEl8UmDfTDJFdotEQnEYSDtLn0" rel="stylesheet" />
+    <link href="/build/css/twa.css?v=JyQXbwcytFMI0TpqBsLhwLPr2CIzCRIFzVdX6XHRWVs" rel="stylesheet" />
+    <link href="/build/css/twa-dark.css?v=BFfdwgHCit3pHm2gN0EJEOhzrZWWMRh4VSV4Pg8TwZ8" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" rel="stylesheet" />
+    
+    
+
+    <script defer src="/build/js/jquery.min.js3.7.1.js?v=v0i6w-udnvWn9cBpdSAOCN6C2t48t9T7B2sZ_3xCpIQ"></script>
+    <script defer src="/build/js/jquery.validate.min.1.21.0.js?v=UJpnItSpIXGT8-s8i9Kb8WTUycI_9kmlMhoOGSzgpXw"></script>
+    <script defer src="/build/js/jquery.validate.unobtrusive.min.4.0.0.js?v=UQDPGC2ymh8sbl7k80MgHzf4mYrGGZJ4F4tXMu67oJI"></script>
+
+    <script src="https://cdn.userway.org/widget.js" data-account="qUYAaXvAUn" data-position="3"></script>
+    <script type="application/ld&#x2B;json">
+        {"@context":"https://schema.org","@type":"Organization","name":"Taqdeer","url":"https://taqdeer.taqeem.gov.sa","logo":"https://taqdeer.taqeem.gov.sa/media/ytmhwynh/logo.svg","sameAs":["https://x.com/taqdeer_sa"]}
+    </script>
+</head>
+<body dir="ltr" class="light-mode d-flex flex-column vh-100 ">
+    <!--Global Loader -->
+    <div id="loader" style="display: none;">
+        <div class="loader-container">
+            <div class="spinner"></div>
+            <p class="loading-text">Please wait...</p>
+        </div>
+    </div>
+    <div id="pageZoomWrapper">
+        <input type="hidden" value="en-US" id="currentLanguage" />
+        
+        <!-- DEBUG: Current Page ID: 1461, Current URL: /en/site-map/, Matched Menu Index: -1, Matched Menu Name: NONE -->
+		<div class="gov-verify">
+			<div class="gov-strip">
+				<div class="container-fluid p-sec-32">
+					<div class="gov-strip-content">
+						<div class="gov-strip-left">
+								<span class="flag-box">
+									<img src="/media/qnleibx5/sa-country-flag.svg"
+										 alt="sa-country-flag.svg" />
+								</span>
+								<span>A government website registered with the Digital Government Authority.</span>
+						</div>
+							<button class="how-know-btn"
+									type="button"
+									data-bs-toggle="collapse"
+									data-bs-target="#govVerifyPanel"
+									aria-controls="govVerifyPanel"
+									aria-expanded="false"
+									data-speak="Entering: How you know?">
+								<span>
+									How you know?
+									<img src="/assets/icons/dropdown-arrow-primary.svg" alt="dropdown-arrow-primary" />
+								</span>
+							</button>
+					</div>
+				</div>
+			</div>
+
+			<div class="collapse gov-panel" id="govVerifyPanel">
+				<div class="container-fluid p-sec-32">
+					<div class="gov-panel-content">
+						<div class="row g-4">
+
+								<div class="col-12 col-lg-6">
+									<div class="verify-item">
+											<div class="verify-icon">
+												<img src="/media/lm4ogr54/saudi-gov-website.svg"
+													 alt="saudi-gov-website.svg" />
+											</div>
+
+										<div>
+											<h3>
+												Official Saudi Government websites URL ends with
+													<strong>.gov.sa</strong>
+											</h3>
+												<p>Website belongs to an official government organization in the Kingdom of Saudi Arabia always ends with .gov.sa</p>
+										</div>
+									</div>
+								</div>
+
+								<div class="col-12 col-lg-6">
+									<div class="verify-item">
+											<div class="verify-icon">
+												<img src="/media/401fyfac/http-icon.svg"
+													 alt="http-icon.svg" />
+											</div>
+										<div>
+											<h3>
+												Official Reliable websites use 
+													<strong>HTTPS</strong>
+											</h3>
+												<p>Ensure the website is using the HTTPS protocol.</p>
+										</div>
+									</div>
+								</div>
+
+						</div>
+
+						<div class="registration-box">
+								<img src="/media/nrwpw5ak/dga-logo.svg"
+									 alt="DGA-logo.svg" />
+								<span>Registered on Digital Government Authority:</span>
+									<a href="https://raqmi.dga.gov.sa/platforms/platforms/580109c9-9cf1-4943-1a27-08df164158e8/platform-license" target="_blank" rel="noopener noreferrer">
+										20260922529
+									</a>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	<!-- Header -->
+	<header class="site-header bg-white">
+		<nav class="navbar navbar-expand-lg py-0">
+			<div class="container-fluid p-sec-32 header-inner">
+
+				<button class="header-icon left-more d-lg-none"
+						type="button"
+						aria-label="More options" data-speak="Entering: right menu button">
+					<img src="/assets/icons/dots.svg" alt="dots" />
+				</button>
+
+				<div class="more-dropdown" id="moreDropdown">
+					<a href="#" data-speak="Entering: Search Button"
+					   data-bs-toggle="offcanvas"
+					   data-bs-target="#staticBackdrop">
+						<span>Search</span>
+						<img src="/assets/icons/search-dark.svg" alt="Search" class="rtl-90" />
+					</a>
+
+					<a href="https://taqdeer.taqeem.gov.sa/site-map/" data-speak="Entering: Language Switch button">
+						<span>&#x639;</span>
+						<img src="/assets/icons/language.svg" alt="Language" />
+					</a>
+				</div>
+
+				<a class="navbar-brand mx-auto mx-lg-0" data-speak="Entering: Header Logo Taqdeer Platform"
+				   href="/en/">
+
+						<img src="/media/ytmhwynh/logo.svg"
+							 alt="Logo"
+							 class="brand-logo" />
+					 
+				</a> 
+				<div class="collapse navbar-collapse d-none d-lg-flex ms-3"
+					 id="mainNavbar">
+
+							<ul class="navbar-nav me-auto">
+									<li class="nav-item dropdown">
+
+											<a class="nav-link dropdown-toggle "
+											   href="#"
+											   role="button"
+											   data-bs-toggle="dropdown"
+											   data-bs-auto-close="true"
+											   aria-expanded="false"
+											   data-menu-url="#"
+											   data-speak="Entering: About Us">
+
+												About Us
+											</a>
+											<ul class="dropdown-menu">
+													<li>
+														<a class="dropdown-item d-flex "
+														   href="/en/about/"
+														   
+														   data-speak="Entering: About Taqdeer"
+																														>
+															About Taqdeer
+															</a>
+														</li>
+													<li>
+														<a class="dropdown-item d-flex "
+														   href="/media/2xfdmyyw/regulatory-rules.pdf"
+														   target="_blank"
+														   rel="noopener noreferrer"
+														   data-speak="Entering: Regulatory Rules for Vehicle Damage Assessment"
+																														>
+																	<img src="/assets/icons/pdf.svg" alt="Pdf Logo" class="white-img me-2" height="24">
+															Regulatory Rules for Vehicle Damage Assessment
+															</a>
+														</li>
+													<li>
+														<a class="dropdown-item d-flex "
+														   href="/media/ilcjmlsr/professional-standards.pdf"
+														   target="_blank"
+														   rel="noopener noreferrer"
+														   data-speak="Entering: Standards of Professional Practice for Vehicle Damage Assessment"
+																														>
+																	<img src="/assets/icons/pdf.svg" alt="Pdf Logo" class="white-img me-2" height="24">
+															Standards of Professional Practice for Vehicle Damage Assessment
+															</a>
+														</li>
+												</ul>
+
+									</li>
+									<li class="nav-item dropdown">
+
+											<a class="nav-link dropdown-toggle "
+											   href="#"
+											   role="button"
+											   data-bs-toggle="dropdown"
+											   data-bs-auto-close="true"
+											   aria-expanded="false"
+											   data-menu-url="/en/#eServices"
+											   data-speak="Entering: E-Services">
+
+												E-Services
+											</a>
+											<ul class="dropdown-menu">
+													<li>
+														<a class="dropdown-item d-flex "
+														   href="/en/book-appointment-service/"
+														   
+														   data-speak="Entering: Book appointment"
+																														>
+															Book appointment
+															</a>
+														</li>
+													<li>
+														<a class="dropdown-item d-flex "
+														   href="/en/manage-appointment-service/"
+														   
+														   data-speak="Entering: Manage appointments"
+																														>
+															Manage appointments
+															</a>
+														</li>
+													<li>
+														<a class="dropdown-item d-flex "
+														   href="/en/raise-objection-service/"
+														   
+														   data-speak="Entering: Objections"
+																														>
+															Objections
+															</a>
+														</li>
+													<li>
+														<a class="dropdown-item d-flex "
+														   href="/en/inquiry-about-objection/"
+														   
+														   data-speak="Entering: Objection inquiry"
+																														>
+															Objection inquiry
+															</a>
+														</li>
+													<li>
+														<a class="dropdown-item d-flex "
+														   href="/en/inquiry-report-service/"
+														   
+														   data-speak="Entering: Check your report status"
+																														>
+															Check your report status
+															</a>
+														</li>
+												</ul>
+
+									</li>
+									<li class="nav-item dropdown">
+
+											<a class="nav-link dropdown-toggle "
+											   href="#"
+											   role="button"
+											   data-bs-toggle="dropdown"
+											   data-bs-auto-close="true"
+											   aria-expanded="false"
+											   data-menu-url="/en/#damageAssessmentCenters"
+											   data-speak="Entering: Damage assessments Centers">
+
+												Damage assessments Centers
+											</a>
+											<ul class="dropdown-menu">
+													<li>
+														<a class="dropdown-item d-flex "
+														   href="/en/non-traffic-damage-assessment-services-for-rental-offices/"
+														   
+														   data-speak="Entering: Non-Traffic Damage Inspection"
+																														>
+															Non-Traffic Damage Inspection
+															</a>
+														</li>
+													<li>
+														<a class="dropdown-item d-flex "
+														   href="/en/vehicle-damage-assessment-center-services/"
+														   
+														   data-speak="Entering: Damage Assessment Services"
+																														>
+															Damage Assessment Services
+															</a>
+														</li>
+													<li>
+														<a class="dropdown-item d-flex "
+														   href="/en/mobile-assessment-services/"
+														   
+														   data-speak="Entering: Mobile Assessment Services"
+																														>
+															Mobile Assessment Services
+															</a>
+														</li>
+												</ul>
+
+									</li>
+								</ul>
+
+						<div class="nav-right d-flex align-items-center">
+
+							<!-- Search -->
+							<div class="d-flex align-items-center gap-1">
+								<a class="nav-link px-0 n-sec"
+								   href="#"
+								   data-bs-toggle="offcanvas"
+								   data-bs-target="#staticBackdrop"
+								   data-speak="Entering: Search Button">
+
+									Search
+									<img src="/assets/icons/search-dark.svg" alt="Search" class="rtl-90" />
+								</a>
+							</div>
+
+							<!-- Language -->
+							<div class="d-flex align-items-center gap-1">
+								<a href="https://taqdeer.taqeem.gov.sa/site-map"
+								   class="nav-link px-0 text-decoration-none n-sec-2"
+								   data-speak="Entering: Language Switch button">
+
+									&#x639;
+									<img src="/assets/icons/language.svg" alt="Language" />
+								</a>
+							</div>
+
+						</div>
+						</div>
+
+						<button class="header-icon menu-btn d-lg-none"
+								type="button"
+								aria-label="Open menu"
+								data-speak="Entering: Open Menu button">
+							<img src="/assets/icons/hamburger.svg" alt="hamburger" />
+						</button>
+					</div>
+				</nav>
+			</header>
+			<!-- search offcanvas -->
+		<div class="offcanvas offcanvas-top searchOffcanvas p-sec-80 shadow-sm p-32-80" data-bs-backdrop="static" tabindex="-1" id="staticBackdrop" aria-labelledby="staticBackdropLabel">
+			<div class="offcanvas-header p-0 h-32 mb-4">
+					<button type="button"
+							class="btn-close"
+							data-bs-dismiss="offcanvas"
+							data-speak="Entering: Close Search button"
+							aria-label="Close"></button>
+				</div>
+				<form method="get" action="/en/search/">
+				<div class="offcanvas-body faq-section-details mt-0 px-0 pb-0">
+						<div class="search-row faq-toolbar">
+							<div class="input-group faq-search flex-grow-1">
+								<span class="input-group-text">
+									<img src="/assets/icons/search-dark.svg" alt="Search" class="rotate-180" />
+								</span>
+								<input name="q"
+									   type="text"
+									   class="form-control custom-input"
+									   id="faqSearchInput"
+									   data-speak="Entering: Search input field"
+									   placeholder="Search" />
+							</div>
+							<button type="submit" class="btn btn-brand px-4" data-speak="Entering: Submit Search button">
+								Search
+							</button>
+						</div>
+					</div>
+				</form>
+			</div>
+			<!-- Mobile Overlay Menu -->
+			<div class="menu-overlay" id="menuOverlay">
+				<div class="overlay-panel">
+					<button class="overlay-close" type="button" aria-label="	" data-speak="Entering: Close Menu button">  
+						<span></span>
+						<span></span>
+					</button>
+
+					<div class="overlay-logo">
+							<img src="/media/ytmhwynh/logo.svg"
+								 alt="Logo" />
+					</div>
+					<nav class="overlay-nav">
+								<div class="overlay-item  ">
+										<button class="overlay-link " type="button" data-speak="Entering: Open Submenu button" data-menu-url="#">
+											<span class="link-left">
+												<img src="/assets/icons/home-icon.svg" alt="home" />
+												<strong>About Us</strong>
+											</span>
+											<img src="/assets/icons/dropdown-arrow.svg" alt="arrow" />
+										</button>
+										<div class="overlay-submenu">
+												<a href="/en/about/"
+												   class=""
+												    data-speak="Entering: About Taqdeer submenu item">
+													About Taqdeer
+												</a>
+												<a href="/media/2xfdmyyw/regulatory-rules.pdf"
+												   class=""
+												   target="_blank"
+												   rel="noopener noreferrer" data-speak="Entering: Regulatory Rules for Vehicle Damage Assessment submenu item">
+													Regulatory Rules for Vehicle Damage Assessment
+												</a>
+												<a href="/media/ilcjmlsr/professional-standards.pdf"
+												   class=""
+												   target="_blank"
+												   rel="noopener noreferrer" data-speak="Entering: Standards of Professional Practice for Vehicle Damage Assessment submenu item">
+													Standards of Professional Practice for Vehicle Damage Assessment
+												</a>
+										</div>
+								</div>
+								<div class="overlay-item  ">
+										<button class="overlay-link " type="button" data-speak="Entering: Open Submenu button" data-menu-url="/en/#eServices">
+											<span class="link-left">
+												<img src="/assets/icons/home-icon.svg" alt="home" />
+												<strong>E-Services</strong>
+											</span>
+											<img src="/assets/icons/dropdown-arrow.svg" alt="arrow" />
+										</button>
+										<div class="overlay-submenu">
+												<a href="/en/book-appointment-service/"
+												   class=""
+												    data-speak="Entering: Book appointment submenu item">
+													Book appointment
+												</a>
+												<a href="/en/manage-appointment-service/"
+												   class=""
+												    data-speak="Entering: Manage appointments submenu item">
+													Manage appointments
+												</a>
+												<a href="/en/raise-objection-service/"
+												   class=""
+												    data-speak="Entering: Objections submenu item">
+													Objections
+												</a>
+												<a href="/en/inquiry-about-objection/"
+												   class=""
+												    data-speak="Entering: Objection inquiry submenu item">
+													Objection inquiry
+												</a>
+												<a href="/en/inquiry-report-service/"
+												   class=""
+												    data-speak="Entering: Check your report status submenu item">
+													Check your report status
+												</a>
+										</div>
+								</div>
+								<div class="overlay-item  ">
+										<button class="overlay-link " type="button" data-speak="Entering: Open Submenu button" data-menu-url="/en/#damageAssessmentCenters">
+											<span class="link-left">
+												<img src="/assets/icons/home-icon.svg" alt="home" />
+												<strong>Damage assessments Centers</strong>
+											</span>
+											<img src="/assets/icons/dropdown-arrow.svg" alt="arrow" />
+										</button>
+										<div class="overlay-submenu">
+												<a href="/en/non-traffic-damage-assessment-services-for-rental-offices/"
+												   class=""
+												    data-speak="Entering: Non-Traffic Damage Inspection submenu item">
+													Non-Traffic Damage Inspection
+												</a>
+												<a href="/en/vehicle-damage-assessment-center-services/"
+												   class=""
+												    data-speak="Entering: Damage Assessment Services submenu item">
+													Damage Assessment Services
+												</a>
+												<a href="/en/mobile-assessment-services/"
+												   class=""
+												    data-speak="Entering: Mobile Assessment Services submenu item">
+													Mobile Assessment Services
+												</a>
+										</div>
+								</div>
+					</nav>
+				</div>
+			</div>
+			<div class="modal modal-lg fade br-52 Inquiry-about-objections"
+				 id="Inquiry-about-objections"
+				 tabindex="-1"
+				 aria-labelledby="Inquiry-about-objectionsLabel-1"
+				 aria-hidden="true">
+				<div class="modal-dialog modal-dialog-centered justify-content-center">
+					<div class="modal-content br-52 p-74-73">
+						<div class="modal-header px-0 pt-0">
+							<h1 class='modal-title fs-28 fw-bold text-primary' id='Inquiry-about-objectionsLabel'>Inquiry about Objection
+</h1>
+
+							<button type="button"
+									class="btn-close-custom inquiry-objection-close"
+									data-bs-dismiss="modal"
+									aria-label="Close"
+									data-speak="Entering: Close Inquiry About Objection modal button">
+								<img src="/assets/images/close-circle.svg" alt="close-circle" class="svg-white" />
+							</button>
+						</div>
+						<div class="modal-body px-0">
+							<div id="errorMessageCommon" style="color: red; display: none;"></div>
+							<div class="mb-4">
+								<label for="nameInput" class="form-label required-asterisk">Request Number</label>
+								<input type="text"
+									   class="form-control custom-input"
+									   id="requestNum"
+									   placeholder="insert request number"
+									   data-speak="Entering: Request Number input" />
+							</div>
+							<div class="mb-4">
+								<label for="nameInput" class="form-label required-asterisk">Damage Assessment Number</label>
+								<input type="text"
+									   class="form-control custom-input"
+									   id="assessmentNum"
+									   placeholder="insert damage assessment number"
+									   data-speak="Entering: Damage Assessment Number input" />
+							</div>
+						</div>
+						<div class="modal-footer p-0 pt-4">
+							<a type="button"
+							   class="btn btn-stroke-large fw-162 inquiry-objection-close w-100-454 order-2 order-454-1"
+
+							   data-bs-dismiss="modal"
+							   data-speak="Entering: Close Inquiry About Objection button">
+								<img src="/assets/icons/close-circle.svg" alt="close-iconn" class="svg-white" />
+								Close
+							</a>
+							<a type="button"
+							   class="btn btn-primary-large btn-primary fw-162 w-100-454 order-1 order-454-2"
+							   id="viewRequestedDetails"
+							   href="#"
+							   data-speak="Entering: Next Button">
+								Next
+								<img src="/assets/icons/arrow-next.svg" alt="arrow-next" class="" />
+							</a>
+						</div>
+					</div>
+				</div>
+			</div>
+			<div class="modal modal-lg fade br-52 Inquiry-about-objections"
+				 id="Inquiry-about-objections-other"
+				 tabindex="-1"
+				 aria-labelledby="Inquiry-about-objectionsLabel-2"
+				 aria-hidden="true">
+				<div class="modal-dialog modal-dialog-centered justify-content-center">
+					<div class="modal-content br-52 p-74-73">
+						<div class="modal-header px-0 pt-0">
+							<h1 class='modal-title fs-28 fw-bold text-primary' id='Inquiry-about-objectionsLabel'>Inquiry about Objection
+</h1>
+
+							<button type="button"
+									class="btn-close-custom inquiry-objection-close"
+									data-bs-dismiss="modal"
+									aria-label="Close"
+									data-speak="Entering: Close Inquiry About Objection modal button">
+								<img src="/assets/images/close-circle.svg" alt="close-circle" class="svg-white" />
+							</button>
+						</div>
+						<div class="modal-body px-0">
+							<div class="mb-4">
+								<label for="nameInput" class="form-label">Request Number</label>
+								<input type="text"
+									   class="form-control custom-input"
+									   id="requestNo"
+									   placeholder="insert request number"
+									   data-speak="Entering: Request Number input" />
+								<div id="errorMessage" style="color: red; display: none;"></div>
+							</div>
+						</div>
+						<div class="modal-footer p-0 pt-4">
+							<a type="button"
+							   class="btn btn-stroke-large fw-162 inquiry-objection-close"
+							   data-bs-dismiss="modal"
+							   data-speak="Entering: Close Inquiry About Objection button">
+								<img src="/assets/icons/close-circle.svg" alt="close-iconn" class="svg-white" />
+								Close
+							</a>
+							<a type="button"
+							   class="btn btn-primary-large btn-primary fw-162"
+							   data-speak="Entering: Next Button"
+							   id="requestDetails"
+							   href="#">
+								Next
+								<img src="/assets/icons/arrow-next.svg" alt="arrow-next" class="svg-white" />
+							</a>
+						</div>
+					</div>
+				</div>
+			</div>
+		<script>
+
+			const fieldsRequired = "All fields are required";
+			const maxNumberFileUpload = "You can upload a maximum of [FILENUM] files.";
+			const maxSizeFileUpload = "The file size exceeds the maximum allowed limit of [FILESIZE] MB";
+			const fileTypeUnsupportedError = "File type unsupported";
+			const fileSelectError = "Please select at least one file.";
+			const fileLargeError = "File too large";
+
+		</script>
+		<script defer src="/build/js/detailsrequest.js?v=Ip8RK8s1mpiZ9nhYiqsUrfcDMMb04EmUq6XppxbFVLE"></script>
+
+        <!-- Turnstile container (single shared container for all pages) -->
+        <div id="invisible-turnstile-container" aria-hidden="true" style="position:absolute;left:-9999px;top:-9999px;width:1px;height:1px;overflow:hidden;"></div>
+
+        
+<style>
+    .sitemap-list {
+        list-style-type: none;
+        padding-inline-start: 25px;
+    }
+
+        .sitemap-list li {
+            margin-bottom: 12px;
+            position: relative;
+        }
+
+            .sitemap-list li::before {
+                content: "\2022";
+                color: #00a28a;
+                font-weight: bold;
+                display: inline-block;
+                width: 1em;
+                margin-inline-start: -1em;
+            }
+
+        .sitemap-list a,
+        .sitemap-list .sitemap-label {
+            text-decoration: none;
+            color: #00a28a;
+            font-size: 16px;
+        }
+
+            .sitemap-list a:hover {
+                text-decoration: underline;
+            }
+
+    .sitemap-root > li > a,
+    .sitemap-root > li > .sitemap-label {
+        font-weight: bold;
+        font-size: 18px;
+    }
+</style>
+
+<main dir="ltr">
+    <div class="content-section-green">
+        <section class="hero-green">
+            <div class="container-fluid p-sec-80">
+                <div class="row g-4 align-items-start">
+                    <div class="col-12">
+                            <div class="b-crum">
+            <nav style="
+                --bs-breadcrumb-divider: url(../assets/icons/arrow-left-breadcrumbs.svg);
+              "
+                 aria-label="breadcrumb">
+                 <ol class="breadcrumb mb-0">
+                        <li class="breadcrumb-item fs-14 fw-regular " >
+                            <a class="" href="/en/"> Home</a>
+                        </li>
+                        <li class="breadcrumb-item fs-14 fw-regular active" aria-current=page>
+                            Site Map
+                        </li>
+                </ol>
+            </nav>
+    </div>
+
+                        <div class="d-sm-flex justify-content-between align-items-start gap-3 mb-3">
+                            <h1>Site Map</h1>
+                        </div>
+                        <div class="container-fluid my-5 pt-3">
+                            <div class="row">
+                                <div class="col-12">
+                                    <div class="sitemap-container">
+                                        <ul class="sitemap-list sitemap-root">
+                                                <li>
+                                                    <a href="/en/">Home</a>
+                                                </li>
+
+                                                            <li>
+                                                                    <span class="sitemap-label">About Us</span>
+                                                                    <ul class="sitemap-list">
+                                                                                    <li>
+                                                                                            <a href="/en/about/">
+                                                                                                About Taqdeer
+                                                                                            </a>
+                                                                                    </li>
+                                                                                    <li>
+                                                                                            <a href="/media/2xfdmyyw/regulatory-rules.pdf" target="_blank">
+                                                                                                Regulatory Rules for Vehicle Damage Assessment
+                                                                                            </a>
+                                                                                    </li>
+                                                                                    <li>
+                                                                                            <a href="/media/ilcjmlsr/professional-standards.pdf" target="_blank">
+                                                                                                Standards of Professional Practice for Vehicle Damage Assessment
+                                                                                            </a>
+                                                                                    </li>
+                                                                    </ul>
+                                                            </li>
+                                                            <li>
+                                                                    <span class="sitemap-label">E-Services</span>
+                                                                    <ul class="sitemap-list">
+                                                                                    <li>
+                                                                                            <a href="/en/book-appointment-service/">
+                                                                                                Book appointment
+                                                                                            </a>
+                                                                                    </li>
+                                                                                    <li>
+                                                                                            <a href="/en/manage-appointment-service/">
+                                                                                                Manage appointments
+                                                                                            </a>
+                                                                                    </li>
+                                                                                    <li>
+                                                                                            <a href="/en/raise-objection-service/">
+                                                                                                Objections
+                                                                                            </a>
+                                                                                    </li>
+                                                                                    <li>
+                                                                                            <a href="/en/inquiry-about-objection/">
+                                                                                                Objection inquiry
+                                                                                            </a>
+                                                                                    </li>
+                                                                                    <li>
+                                                                                            <a href="/en/inquiry-report-service/">
+                                                                                                Check your report status
+                                                                                            </a>
+                                                                                    </li>
+                                                                    </ul>
+                                                            </li>
+                                                            <li>
+                                                                    <span class="sitemap-label">Damage assessments Centers</span>
+                                                                    <ul class="sitemap-list">
+                                                                                    <li>
+                                                                                            <a href="/en/non-traffic-damage-assessment-services-for-rental-offices/">
+                                                                                                Non-Traffic Damage Inspection
+                                                                                            </a>
+                                                                                    </li>
+                                                                                    <li>
+                                                                                            <a href="/en/vehicle-damage-assessment-center-services/">
+                                                                                                Damage Assessment Services
+                                                                                            </a>
+                                                                                    </li>
+                                                                                    <li>
+                                                                                            <a href="/en/mobile-assessment-services/">
+                                                                                                Mobile Assessment Services
+                                                                                            </a>
+                                                                                    </li>
+                                                                    </ul>
+                                                            </li>
+
+
+                                                            <li>
+                                                                    <a href="/en/faq-product/">FAQs</a>
+                                                            </li>
+                                                            <li>
+                                                                    <a href="/en/news/">News &amp; Events</a>
+                                                            </li>
+                                                            <li>
+                                                                    <a href="https://www.taqeem.gov.sa/en" target="_blank">Saudi Authority for Accredited Valuers</a>
+                                                            </li>
+                                                            <li>
+                                                                    <a href="https://www.ia.gov.sa" target="_blank">Insurance Authority</a>
+                                                            </li>
+                                                            <li>
+                                                                    <a href="/en/contact-us/">Contact Us</a>
+                                                            </li>
+                                                            <li>
+                                                                    <a href="/en/filing-complaint/">Submit complaint</a>
+                                                            </li>
+                                                            <li>
+                                                                    <a href="https://taqeem.gov.sa/en/new/complaint?create_complaint=true" target="_blank">Report corruption</a>
+                                                            </li>
+
+                                                            <li>
+                                                                    <a href="/en/terms-of-use/">Terms of Use</a>
+                                                            </li>
+                                                            <li>
+                                                                    <a href="/en/privacy-policy/">Privacy Policy</a>
+                                                            </li>
+                                        </ul>
+                                    </div>
+                                    <div class="umb-block-list">
+
+
+    <section class="py-4">
+        <div class="container-fluid p-sec-80 text-end-cu small">
+                <span>
+                    Last Modified Date:
+                    16/12/2026 - 9:44 AM Saudi Arabia Time
+                </span>
+        </div>
+    </section>
+
+
+    <div class="contact-us-Bottom">
+        <section class="rating-section mb-4 ">
+            <div class="container-fluid">
+                <div class="feedback-header">
+                    <div class="feedback-question">
+                        <span>Was this page useful?</span>
+                        <button id="feedbackYes" class="btn btn-brand service-btn" data-speak="Entering: Yes button" type="button">Yes</button>
+                        <button id="feedbackNo" class="btn btn-brand service-btn" data-speak="Entering: No button" type="button">No</button>
+                        <div id="feedbackSuccess" class="d-flex align-items-center gap-2 d-none">
+                            <img src="/assets/icons/feedback-submmited.svg" />
+                            <span>Your feedback is submitted!</span>
+                        </div>
+                    </div>
+                    <div class="feedback-status">
+                        <div id="feedbackStats" class="text-end small"></div>
+                        <div class="close-wrap">
+                            <button id="closeFeedbackForm" class="close-panel d-none" type="button" data-speak="Entering: Close button">
+                                Close
+                                <img src="/assets/icons/cancel-circle.svg" alt="close">
+                            </button>
+                        </div>
+                        <input type="hidden" id="feedbackTemplate" value="{0}% of users said Yes from {1} Feedbacks" />
+                    </div>
+
+                    <script id="feedbackScriptConfig" defer src="/build/js/userfeedback.js?v=TL8fbmiqeJ8qZ9ImFOfPE9zJYz63MpCIxjteaxJ3mMI" data-feedback-cooldown-hours="0.083333" data-feedback-already-submitted-message="You have already submitted feedback.">
+                    </script>
+                </div>
+
+                <div id="pageFeedbackForm" class="page-feedback-form mt-4 d-none px-3 ltr">
+
+                    <div class="row feedback-grid align-items-start px-1">
+                        <!-- Textarea Column -->
+                        <div class="col-lg-6 feedback-col-left order-1 order-lg-2">
+                            <div class="feedback-comment">
+                                <div class="mb-2">
+                                    <label class="form-label">
+                                        Feedback
+                                    </label>
+                                </div>
+                                <textarea id="feedbackComment" class="form-control feedback-textarea"
+                                          rows="4" maxlength="1000" style="resize: none; overflow-y: auto; height: 120px;"
+                                          placeholder="Enter your comment"></textarea>
+                            </div>
+                        </div>
+
+                        <!-- Options Column -->
+                        <div class="col-lg-6 feedback-col-right order-2 order-lg-1 mt-4 mt-lg-0">
+                            <div class="feedback-reasons">
+                                <div id="feedbackValidation"
+                                     class="alert alert-danger d-none mb-3">
+                                </div>
+                                <div class="panel-title">
+                                    <strong>
+                                        Please tell us why
+                                    </strong>
+
+                                    <span class="text-muted fw-normal fs-14">
+                                        (you can select multiple options)
+                                    </span>
+                                </div>
+
+                                <form id="feedbackOptionsForm" class="mt-3">
+                                    <div id="feedbackReasonsContainer"></div>
+
+                                    <span id="reasonValidationMessage" class="text-danger formErrorMessage d-none">
+                                        <img class="me-2" src="/assets/icons/validation-error.svg">
+                                        Please select at least one reason.
+                                    </span>
+
+                                    <div class="mt-4 gender-section d-flex align-items-center gap-4">
+
+                                        <div class="form-label fw-bold mb-0 fs-16">
+                                            I&#x27;m
+                                        </div>
+
+                                        <div class="d-flex gap-4">
+
+                                            <!-- Male -->
+                                            <div class="radio-option">
+                                                <div class="radio-control">
+                                                    <input class="custom-radio" type="radio" name="gender" id="genderMale" value="1">
+                                                    <label for="genderMale"></label>
+                                                </div>
+
+                                                <span class="radio-text">
+                                                    Male
+                                                </span>
+                                            </div>
+
+                                            <!-- Female -->
+                                            <div class="radio-option">
+                                                <div class="radio-control">
+                                                    <input class="custom-radio" type="radio" name="gender" id="genderFemale" value="2">
+                                                    <label for="genderFemale"></label>
+                                                </div>
+
+                                                <span class="radio-text">
+                                                    Female
+                                                </span>
+                                            </div>
+
+                                            <!-- I prefer not to say -->
+                                            <div class="radio-option">
+                                                <div class="radio-control">
+                                                    <input class="custom-radio" type="radio" name="gender" id="genderIpreferNotToSay" value="3">
+                                                    <label for="genderIpreferNotToSay"></label>
+                                                </div>
+
+                                                <span class="radio-text">
+                                                    I prefer not to say
+                                                </span>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <span id="genderValidationMessage" class="text-danger formErrorMessage d-none">
+                                        <img class="me-2" src="/assets/icons/validation-error.svg">
+                                        Please select your gender.
+                                    </span>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                    <input type="hidden" id="feedbackIsUseful" value="" />
+                    <input type="hidden" id="feedbackPageId" value="22" />
+                    <input type="hidden" id="feedbackServiceId" value="0" />
+                    <input type="hidden" id="feedbackPageUrl" value="" />
+                    <input type="hidden" id="feedbackCultureId" value="2" />
+                    <div class="mt-4 pt-3 d-flex flex-column-reverse flex-md-row justify-content-between align-items-md-center gap-3">
+                        <p class="small text-muted mb-0">
+                            For more information, you may review the <a href='https://my.gov.sa/en/content/e-participation#section-1' target='_blank'>e-participation statement</a> and <a href='https://my.gov.sa/en/content/subscribe#section-1' target='_blank'>rules of engagement</a>.
+                        </p>
+                        <button id="submitFeedback" class="btn btn-brand feedback-submit px-5 py-2" data-speak="Entering: Submit Feedback button">
+                            Submit
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+</div>
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+</main>
+
+
+        	<footer class="footer-section">
+		<div class="container-fluid p-sec-80">
+
+			<div class="row g-4 footer-top pb-4">
+
+				<div class="col-12 col-sm-6 col-xl-3">
+					<div class="footer-title">
+						Overview
+					</div>
+						<ul class="list-unstyled d-grid gap-2 mb-0 px-0">
+								<li>
+									<a href="/en/about/" >About Taqdeer</a>
+								</li>
+								<li>
+									<a href="/en/faq-product/" >FAQs</a>
+								</li>
+								<li>
+									<a href="/en/news/" >News &amp; Events</a>
+								</li>
+						</ul>
+				</div>
+
+                    <div class="col-12 col-sm-6 col-xl-3">
+                        <div class="footer-title">
+                            Important Links
+                        </div>
+                        <ul class="list-unstyled d-grid gap-2 mb-0 px-0">
+                                <li>
+                                    <a href="https://www.taqeem.gov.sa/en" target="_blank" rel="noopener noreferrer">
+                                        Saudi Authority for Accredited Valuers<img src="/assets/icons/link-square-02.svg" alt="Link" class="ms-2 white-img" />
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="https://www.ia.gov.sa" target="_blank" rel="noopener noreferrer">
+                                        Insurance Authority<img src="/assets/icons/link-square-02.svg" alt="Link" class="ms-2 white-img" />
+                                    </a>
+                                </li>
+                        </ul>
+                    </div>
+
+				<div class="col-12 col-sm-6 col-xl-3">
+					<div class="footer-title">
+						Contact &amp; support
+					</div>
+						<ul class="list-unstyled d-grid gap-2 mb-0 px-0">
+								<li>
+									<a href="/en/contact-us/" >Contact Us</a>
+								</li>
+								<li>
+									<a href="/en/filing-complaint/" >Submit complaint</a>
+								</li>
+								<li>
+									<a href="https://taqeem.gov.sa/en/new/complaint?create_complaint=true" target="_blank" rel="noopener noreferrer">Report corruption</a>
+								</li>
+						</ul>
+				</div>
+
+				<div class="col-12 col-sm-6 col-xl-3">
+
+						<div class="footer-title">
+							Social Media
+						</div>
+						<div class="mb-4">
+								<a href="https://x.com/taqdeer_sa" target="_blank" rel="noopener noreferrer" aria-label="Twitter">
+									<button class="footer-outline-btn" type="button" data-speak="Entering: Twitter Social Media Button">
+										<img src="/assets/icons/twitter.svg" alt="Twitter" class="icon-24" />
+									</button>
+								</a>
+						</div>
+
+					<div class="footer-title">
+						Accessibility Tools
+					</div>
+
+					<div class="d-flex gap-2 flex-wrap flex-row">
+
+
+						<button aria-label="Zoom page"
+								class="footer-outline-btn"
+								id="zoomToggleBtn"
+								type="button"
+								data-speak="Entering: Zoom Page Button">
+							<img alt="Zoom icon" class="icon-24" src="/assets/icons/zoom.svg" />
+						</button>
+
+						<button class="footer-outline-btn"
+								id="themeToggleBtn"
+								type="button"
+								aria-label="Toggle theme"
+								data-speak="Entering: Toggle Theme Button">
+							<img class="icon-24" src="/assets/icons/eye.svg" alt="Theme icon" />
+						</button>
+
+					</div>
+
+				</div>
+
+			</div>
+
+			<div class="footer-bottom">
+				<div class="d-flex flex-column flex-lg-row justify-content-between align-items-start align-items-lg-end gap-4">
+
+					<div>
+							<a class="sitemap-link" href="/en/site-map/" >
+								Site Map
+							</a>
+
+<p class='copyright mb-0'>All rights reserved to Najm Insurance Services Company © 2026
+</p>
+							<div class="d-flex align-items-center gap-3 flex-wrap b-cwt mt-2">
+									<a href="/en/terms-of-use/" >Terms of Use</a>
+									<a href="/en/privacy-policy/" >Privacy Policy</a>
+							</div>
+					</div>
+
+					<div class="d-flex align-items-center gap-3 flex-wrap">
+							<img src="/media/vnrnwaru/ai-logo.svg"
+								 alt="ai-logo.svg"
+								 class="brand-logo ltr-img" />
+
+                        
+							<img src="/media/hasjuabx/taqdeer-logo.svg"
+								 alt="taqdeer-logo.svg"
+								 class="brand-logo ltr-img" />
+					</div>
+
+				</div>
+			</div>
+
+		</div>
+	</footer>
+
+        
+    </div>
+    
+
+    <!-- Shared scripts -->
+    <script defer src="/build/js/bootstrap5-3.bundle.min.js?v=6zfk2L8R3wCgRbZzpkEi7UYC2bc6fYGIgFfNeqyOWnQ"></script>
+    <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
+    <script defer src="/build/js/common.js?v=1Jz7iuPWHxKfV938POYBjfZv4lp3Ufbrhom3-5JHOeE"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script defer src="/build/js/gesture.js?v=9eIfomaJViFfgzYe7Or9fMnRMmeGAqvrTWKlBD7FTYc"></script>
+    
+
+    <script>
+            const zoomBtn = document.getElementById("zoomToggleBtn");
+            let zoomLevel = 1;
+
+            if (zoomBtn) {
+                zoomBtn.addEventListener("click", function (event) {
+                    event.preventDefault();
+                    event.stopPropagation();
+
+                    zoomLevel += 0.1;
+                    if (zoomLevel > 1.5) zoomLevel = 1;
+
+                    document.body.style.zoom = zoomLevel;
+                });
+            }
+    </script>
+
+    <script>
+            document.addEventListener("DOMContentLoaded", function () {
+                const mainImage = document.getElementById("mainImage");
+                const thumbnails = document.querySelectorAll(".thumbnail-img");
+                const prevBtn = document.getElementById("prevBtn");
+                const nextBtn = document.getElementById("nextBtn");
+
+                let currentIndex = 0;
+
+                function updateSlider(index) {
+                    if (!mainImage || thumbnails.length === 0) return;
+
+                    currentIndex = index;
+
+                    mainImage.src = thumbnails[currentIndex].src;
+
+                    thumbnails.forEach(function (thumb) {
+                        thumb.classList.remove("active");
+                    });
+
+                    thumbnails[currentIndex].classList.add("active");
+                }
+
+                thumbnails.forEach(function (thumb, index) {
+                    thumb.addEventListener("click", function () {
+                        updateSlider(index);
+                    });
+                });
+
+                if (nextBtn) {
+                    nextBtn.addEventListener("click", function (e) {
+                        e.preventDefault();
+
+                        let nextIndex = currentIndex + 1;
+
+                        if (nextIndex >= thumbnails.length) {
+                            nextIndex = 0;
+                        }
+
+                        updateSlider(nextIndex);
+                    });
+                }
+
+                if (prevBtn) {
+                    prevBtn.addEventListener("click", function (e) {
+                        e.preventDefault();
+
+                        let prevIndex = currentIndex - 1;
+
+                        if (prevIndex < 0) {
+                            prevIndex = thumbnails.length - 1;
+                        }
+
+                        updateSlider(prevIndex);
+                    });
+                }
+            });
+    </script>
+
+    <script>
+            var currentLang = 'en-US';
+            var currentLangNumber = currentLang == "en-US" ? 2 : 1;
+            const allowedDomainsEn = ["/en", "/en/details-for-request-number/"];
+            const allowedDomainsAr = ["/", "/details-for-request-number/"];
+            // const hostname = window.location.hostname;
+            const allowedMainDomains = ["https://taqdeer.taqeem.gov.sa"];
+            var homePageUrl = '/en/';
+            var requiredMessage = "This field is required";
+            var validationRequestLimitMessage = "You have reached the maximum number of verification code requests، please try again later"
+            var verificationExpiryTitle = "The code will expire in 60 seconds";
+            var validFieldMessage = "Please enter valid input.";
+            var noSlotSelected = "Please select a time slot before proceeding.";
+            var enableTurnstile = "True" == "True" ? 1 : 0;
+            var turnstileSiteKey = "0x4AAAAAADnIqUR9HIeWwzIw";
+            var visibleturnstileSiteKey = "0x4AAAAAAGGg8tAwZnJ987mF";
+            var bookingProductPageUrl = '/en/book-appointment-service/';
+            var manageBookingProductPageUrl = '/en/manage-appointment-service/';
+    </script>
+
+    <script>
+            function getBrowserInfo() {
+                const ua = navigator.userAgent;
+                let browserName = "Unknown";
+                let browserVersion = "Unknown";
+                let match;
+
+                if ((match = ua.match(/samsungbrowser\/([\d.]+)/i))) {
+                    browserName = "Samsung Internet";
+                    browserVersion = match[1];
+                } else if ((match = ua.match(/edgios\/([\d.]+)/i)) || (match = ua.match(/edga\/([\d.]+)/i)) || (match = ua.match(/edg\/([\d.]+)/i))) {
+                    browserName = "Edge";
+                    browserVersion = match[1];
+                } else if ((match = ua.match(/opios\/([\d.]+)/i)) || (match = ua.match(/opr\/([\d.]+)/i)) || (match = ua.match(/opera\/([\d.]+)/i))) {
+                    browserName = "Opera";
+                    browserVersion = match[1];
+                } else if ((match = ua.match(/vivaldi\/([\d.]+)/i))) {
+                    browserName = "Vivaldi";
+                    browserVersion = match[1];
+                } else if ((match = ua.match(/yabrowser\/([\d.]+)/i))) {
+                    browserName = "Yandex Browser";
+                    browserVersion = match[1];
+                } else if ((match = ua.match(/ucbrowser\/([\d.]+)/i))) {
+                    browserName = "UC Browser";
+                    browserVersion = match[1];
+                } else if ((match = ua.match(/brave\/([\d.]+)/i))) {
+                    browserName = "Brave";
+                    browserVersion = match[1];
+                } else if ((match = ua.match(/crios\/([\d.]+)/i)) || (match = ua.match(/chrome\/([\d.]+)/i))) {
+                    browserName = "Chrome";
+                    browserVersion = match[1];
+                } else if ((match = ua.match(/fxios\/([\d.]+)/i)) || (match = ua.match(/firefox\/([\d.]+)/i))) {
+                    browserName = "Firefox";
+                    browserVersion = match[1];
+                } else if ((match = ua.match(/version\/([\d.]+).*safari/i))) {
+                    browserName = "Safari";
+                    browserVersion = match[1];
+                } else if ((match = ua.match(/msie\s([\d.]+)/i)) || (match = ua.match(/trident\/.*rv:([\d.]+)/i))) {
+                    browserName = "Internet Explorer";
+                    browserVersion = match[1];
+                }
+
+                return { browserName, browserVersion, userAgent: ua };
+            }
+
+            const initializeFingerprint = () => {
+                import('https://openfpcdn.io/fingerprintjs/v5')
+                    .then(FingerprintJS => FingerprintJS.load())
+                    .then(fp => fp.get())
+                    .then(result => {
+                        const browser = getBrowserInfo();
+                        const fingerprintPayload = {
+                            visitorId: result?.visitorId || null,
+                            requestId: result?.requestId || null,
+                            confidenceScore: result?.confidence?.score ?? null,
+                            browserName: browser.browserName,
+                            browserVersion: browser.browserVersion,
+                            userAgent: browser.userAgent
+                        };
+
+                        window.fingerprintPayloadJson = JSON.stringify(fingerprintPayload);
+                    })
+                    .catch(() => {
+                    });
+            };
+
+            if ('requestIdleCallback' in window) {
+                requestIdleCallback(initializeFingerprint, { timeout: 3000 });
+            } else {
+                setTimeout(initializeFingerprint, 1500);
+            }
+    </script>
+
+    <div class="modal fade" id="userManualModal" tabindex="-1" aria-labelledby="userManualModalLabel">
+        <div class="modal-dialog modal-lg user-manual-pop-up modal-dialog-centered">
+            <div class="modal-content sla-modal">
+                <button type="button" class="btn-close sla-top-close" data-bs-dismiss="modal" aria-label="Close"></button>
+
+                <div class="modal-body sla-body">
+                    <div class="sla-icon">
+                        <img src="/assets/icons/information-circle.svg" alt="information-circle">
+                    </div>
+
+                    <h1 class="sla-title">
+                        User manual
+                    </h1>
+                    <p class="hero-copy fs-14">
+                        The User manual for this service is currently being prepared and will be available soon.
+                    </p>
+                    <div class="sla-footer mt-2">
+                        <button type="button" class="btn sla-close-btn" data-bs-dismiss="modal">
+                            <img src="/assets/icons/close.svg" alt="close">
+                            Close
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="attachments-images-preview" tabindex="-1"
+         aria-labelledby="attachments-images-previewLabel"
+         aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered attachments-preview-dialog">
+            <div class="modal-content sla-modal attachments-preview-content">
+                <button type="button" class="btn-close sla-top-close" data-bs-dismiss="modal" aria-label="Close"></button>
+
+                <div class="modal-body sla-body attachments-preview-body">
+                    <div class="sla-icon">
+                        <img src="/assets/icons/information-circle.svg" alt="information-circle">
+                    </div>
+
+                    <section class="attachments-preview-section">
+                        <h5 id="modalImageDocName"></h5>
+                        <div id="imageDocMainBody">
+                        </div>
+                    </section>
+
+                    <div class="sla-footer mt-2 attachments-preview-footer">
+                        <button type="button" class="btn sla-close-btn" data-bs-dismiss="modal">
+                            <img src="/assets/icons/close.svg" alt="close">
+                            Close
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
