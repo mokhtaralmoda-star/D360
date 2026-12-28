@@ -103,7 +103,21 @@
         var date = normalizeDate(body.Date);
         var byCenter = L.slotsByCenterAndDate && L.slotsByCenterAndDate[branchId];
         var slots = null;
-        if (byCenter) {
+        // تحقق صريح من صحة التاريخ المطلوب (DD/MM/YYYY صالح فقط)
+        var rp = date.split("/");
+        var reqDate =
+          rp.length === 3
+            ? new Date(Number(rp[2]), Number(rp[1]) - 1, Number(rp[0]))
+            : new Date(NaN);
+        var dateValid =
+          !isNaN(reqDate.getTime()) &&
+          reqDate.getDate() === Number(rp[0]) &&
+          reqDate.getMonth() === Number(rp[1]) - 1 &&
+          reqDate.getFullYear() === Number(rp[2]);
+        var today = new Date();
+        today.setHours(0, 0, 0, 0);
+        var isToday = dateValid && reqDate.getTime() === today.getTime();
+        if (byCenter && dateValid) {
           slots = byCenter[date] || null;
           if (!slots) {
             // إزاحة ديناميكية: البيانات الرسمية محفوظة لتواريخ ماضية (11/2026)،
@@ -122,16 +136,11 @@
                   new Date(Number(pb[2]), Number(pb[1]) - 1, Number(pb[0]))
                 );
               });
-            var rp = date.split("/");
-            var reqDate = new Date(Number(rp[2]), Number(rp[1]) - 1, Number(rp[0]));
-            var today = new Date();
-            today.setHours(0, 0, 0, 0);
             var offset = Math.round((reqDate - today) / 86400000);
-            if (sortedDates.length) {
-              // تاريخ سابق (offset سالب) أو اليوم → أول تاريخ صالح متاح.
-              // مستقبلي → الإزاحة مع تدوير لآخر تاريخ عند نفاد القائمة.
-              var idx = offset <= 0 ? 0 : offset < sortedDates.length ? offset : sortedDates.length - 1;
-              slots = byCenter[sortedDates[idx]];
+            // نطاق صارم: اليوم أو مستقبل قريب ضمن عدد التواريخ المتاحة فقط.
+            // التواريخ السابقة أو البعيدة خارج النطاق → قائمة فارغة (No slots available).
+            if (offset >= 0 && offset < sortedDates.length) {
+              slots = byCenter[sortedDates[offset]];
             }
           }
         }
@@ -139,31 +148,25 @@
           slots = { isSuccess: true, message: "No slots available", data: [], status: 0 };
         }
         // إخفاء الفترات التي مضى وقتها إذا كان التاريخ المطلوب هو اليوم
-        if (Array.isArray(slots.data) && slots.data.length) {
-          var dp = date.split("/");
-          var slotDay = new Date(Number(dp[2]), Number(dp[1]) - 1, Number(dp[0]));
-          var todayMid = new Date();
-          todayMid.setHours(0, 0, 0, 0);
-          if (slotDay.getTime() === todayMid.getTime()) {
-            var nowMinutes = new Date().getHours() * 60 + new Date().getMinutes();
-            var filtered = slots.data.map(function (s) {
-              var start = String(s.slotTime || "").split(" - ")[0].split(".")[0];
-              var hm = start.split(":");
-              var mins = Number(hm[0]) * 60 + Number(hm[1]);
-              var copy = {};
-              for (var k in s) {
-                if (Object.prototype.hasOwnProperty.call(s, k)) copy[k] = s[k];
-              }
-              if (!isNaN(mins) && mins <= nowMinutes) copy.isAvailableSlot = false;
-              return copy;
-            });
-            slots = {
-              isSuccess: slots.isSuccess,
-              message: slots.message,
-              status: slots.status,
-              data: filtered,
-            };
-          }
+        if (isToday && Array.isArray(slots.data) && slots.data.length) {
+          var nowMinutes = new Date().getHours() * 60 + new Date().getMinutes();
+          var filtered = slots.data.map(function (s) {
+            var start = String(s.slotTime || "").split(" - ")[0].split(".")[0];
+            var hm = start.split(":");
+            var mins = Number(hm[0]) * 60 + Number(hm[1]);
+            var copy = {};
+            for (var k in s) {
+              if (Object.prototype.hasOwnProperty.call(s, k)) copy[k] = s[k];
+            }
+            if (!isNaN(mins) && mins <= nowMinutes) copy.isAvailableSlot = false;
+            return copy;
+          });
+          slots = {
+            isSuccess: slots.isSuccess,
+            message: slots.message,
+            status: slots.status,
+            data: filtered,
+          };
         }
         return makeJson(slots);
       }
