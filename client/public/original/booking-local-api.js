@@ -108,22 +108,29 @@
           if (!slots) {
             // إزاحة ديناميكية: البيانات الرسمية محفوظة لتواريخ ماضية (11/2026)،
             // لذلك نربط تاريخ اليوم بأول تاريخ متاح في البيانات، وهكذا للأيام التالية.
-            var sortedDates = Object.keys(byCenter).sort(function (a, b) {
-              var pa = a.split("/");
-              var pb = b.split("/");
-              return (
-                new Date(Number(pa[2]), Number(pa[1]) - 1, Number(pa[0])) -
-                new Date(Number(pb[2]), Number(pb[1]) - 1, Number(pb[0]))
-              );
-            });
+            // نبني القائمة من المفاتيح الصالحة فقط (data مصفوفة غير فارغة).
+            var sortedDates = Object.keys(byCenter)
+              .filter(function (d) {
+                var v = byCenter[d];
+                return v && typeof v === "object" && Array.isArray(v.data) && v.data.length > 0;
+              })
+              .sort(function (a, b) {
+                var pa = a.split("/");
+                var pb = b.split("/");
+                return (
+                  new Date(Number(pa[2]), Number(pa[1]) - 1, Number(pa[0])) -
+                  new Date(Number(pb[2]), Number(pb[1]) - 1, Number(pb[0]))
+                );
+              });
             var rp = date.split("/");
             var reqDate = new Date(Number(rp[2]), Number(rp[1]) - 1, Number(rp[0]));
             var today = new Date();
             today.setHours(0, 0, 0, 0);
             var offset = Math.round((reqDate - today) / 86400000);
-            if (offset >= 0) {
-              // عند نفاد التواريخ المتاحة للمركز نعيد استخدام آخر تاريخ (تدوير دائري)
-              var idx = offset < sortedDates.length ? offset : sortedDates.length - 1;
+            if (sortedDates.length) {
+              // تاريخ سابق (offset سالب) أو اليوم → أول تاريخ صالح متاح.
+              // مستقبلي → الإزاحة مع تدوير لآخر تاريخ عند نفاد القائمة.
+              var idx = offset <= 0 ? 0 : offset < sortedDates.length ? offset : sortedDates.length - 1;
               slots = byCenter[sortedDates[idx]];
             }
           }
