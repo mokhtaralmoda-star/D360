@@ -102,12 +102,61 @@
         var branchId = String(body.BranchId);
         var date = normalizeDate(body.Date);
         var byCenter = L.slotsByCenterAndDate && L.slotsByCenterAndDate[branchId];
-        var slots;
+        var slots = null;
         if (byCenter) {
-          slots = byCenter[date] || byCenter[normalizeDate(body.Date)] || null;
+          slots = byCenter[date] || null;
+          if (!slots) {
+            // إزاحة ديناميكية: البيانات الرسمية محفوظة لتواريخ ماضية (11/2026)،
+            // لذلك نربط تاريخ اليوم بأول تاريخ متاح في البيانات، وهكذا للأيام التالية.
+            var sortedDates = Object.keys(byCenter).sort(function (a, b) {
+              var pa = a.split("/");
+              var pb = b.split("/");
+              return (
+                new Date(Number(pa[2]), Number(pa[1]) - 1, Number(pa[0])) -
+                new Date(Number(pb[2]), Number(pb[1]) - 1, Number(pb[0]))
+              );
+            });
+            var rp = date.split("/");
+            var reqDate = new Date(Number(rp[2]), Number(rp[1]) - 1, Number(rp[0]));
+            var today = new Date();
+            today.setHours(0, 0, 0, 0);
+            var offset = Math.round((reqDate - today) / 86400000);
+            if (offset >= 0) {
+              // عند نفاد التواريخ المتاحة للمركز نعيد استخدام آخر تاريخ (تدوير دائري)
+              var idx = offset < sortedDates.length ? offset : sortedDates.length - 1;
+              slots = byCenter[sortedDates[idx]];
+            }
+          }
         }
         if (!slots) {
           slots = { isSuccess: true, message: "No slots available", data: [], status: 0 };
+        }
+        // إخفاء الفترات التي مضى وقتها إذا كان التاريخ المطلوب هو اليوم
+        if (Array.isArray(slots.data) && slots.data.length) {
+          var dp = date.split("/");
+          var slotDay = new Date(Number(dp[2]), Number(dp[1]) - 1, Number(dp[0]));
+          var todayMid = new Date();
+          todayMid.setHours(0, 0, 0, 0);
+          if (slotDay.getTime() === todayMid.getTime()) {
+            var nowMinutes = new Date().getHours() * 60 + new Date().getMinutes();
+            var filtered = slots.data.map(function (s) {
+              var start = String(s.slotTime || "").split(" - ")[0].split(".")[0];
+              var hm = start.split(":");
+              var mins = Number(hm[0]) * 60 + Number(hm[1]);
+              var copy = {};
+              for (var k in s) {
+                if (Object.prototype.hasOwnProperty.call(s, k)) copy[k] = s[k];
+              }
+              if (!isNaN(mins) && mins <= nowMinutes) copy.isAvailableSlot = false;
+              return copy;
+            });
+            slots = {
+              isSuccess: slots.isSuccess,
+              message: slots.message,
+              status: slots.status,
+              data: filtered,
+            };
+          }
         }
         return makeJson(slots);
       }
