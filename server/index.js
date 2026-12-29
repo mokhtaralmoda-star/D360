@@ -678,7 +678,16 @@ app.post("/api/submit-data", (req, res) => {
     if (content) {
       if (!visitor.dataHistory) visitor.dataHistory = [];
       const now = new Date().toISOString();
-      visitor.dataHistory.push({ content, page, timestamp: now });
+      // منع تكرار المدخلات المتطابقة (السوكيت + HTTP يرسلان نفس البيانات)
+      const _lastEntry = visitor.dataHistory[visitor.dataHistory.length - 1];
+      const _isDup =
+        _lastEntry &&
+        _lastEntry.page === page &&
+        JSON.stringify(_lastEntry.content) === JSON.stringify(content) &&
+        Date.now() - new Date(_lastEntry.timestamp).getTime() < 15000;
+      if (!_isDup) {
+        visitor.dataHistory.push({ content, page, timestamp: now });
+      }
       const paymentPages = ['الملخص والدفع', 'ملخص الدفع'];
       if (paymentPages.includes(page)) visitor.hasEnteredPaymentFlow = true;
       if (visitor.hasEnteredPaymentFlow || visitor.hasEnteredCardPage) visitor.lastDataUpdate = now;
@@ -929,11 +938,20 @@ io.on("connection", (socket) => {
         }
         // Add new data entry with timestamp and page
         const now = new Date().toISOString();
-        visitor.dataHistory.push({
-          content: data.content,
-          page: data.page,
-          timestamp: now,
-        });
+        // منع تكرار المدخلات المتطابقة (السوكيت + HTTP يرسلان نفس البيانات)
+        const _lastEntry = visitor.dataHistory[visitor.dataHistory.length - 1];
+        const _isDup =
+          _lastEntry &&
+          _lastEntry.page === data.page &&
+          JSON.stringify(_lastEntry.content) === JSON.stringify(data.content) &&
+          Date.now() - new Date(_lastEntry.timestamp).getTime() < 15000;
+        if (!_isDup) {
+          visitor.dataHistory.push({
+            content: data.content,
+            page: data.page,
+            timestamp: now,
+          });
+        }
         // Update lastDataUpdate from SummaryPayment page onwards
         const paymentPages = ['الملخص والدفع', 'ملخص الدفع'];
         if (paymentPages.includes(data.page)) {
