@@ -2057,11 +2057,12 @@ function renderCalendar() {
     // =========================================
 
     const calendarDays = document.getElementById("calendarDays");
-    const monthLabel = document.getElementById("monthLabel");
+    const monthSelect = document.getElementById("monthSelect");
+    const yearSelect = document.getElementById("yearSelect");
     const selectedDateLabel = document.getElementById("selectedDateLabel");
     const nextButton = document.getElementById("btnChooseAppointment");
 
-    if (!calendarDays || !monthLabel || !selectedDateLabel) {
+    if (!calendarDays || !monthSelect || !yearSelect || !selectedDateLabel) {
         console.warn("Calendar DOM elements not found");
         return;
     }
@@ -2084,17 +2085,9 @@ function renderCalendar() {
     const month = window.currentDate.getMonth();
 
     // =========================================
-    // SET MONTH LABEL BASED ON LANGUAGE
+    // POPULATE MONTH / YEAR DROPDOWNS
     // =========================================
-    if (isArabic()) {
-        monthLabel.textContent = arabicMonths[month] + " " + year;
-    } else {
-        monthLabel.textContent =
-            window.currentDate.toLocaleDateString("en-US", {
-                month: "long",
-                year: "numeric"
-            });
-    }
+    populateMonthYearSelects(month, year);
 
     const firstDay = new Date(year, month, 1).getDay();
     const lastDate = new Date(year, month + 1, 0).getDate();
@@ -2298,6 +2291,59 @@ function renderCalendar() {
 // =========================================
 // MONTH NAVIGATION
 // =========================================
+
+function populateMonthYearSelects(selectedMonth, selectedYear) {
+    const monthSelect = document.getElementById("monthSelect");
+    const yearSelect = document.getElementById("yearSelect");
+
+    if (!monthSelect || !yearSelect) return;
+
+    // Populate month options (1..12) localized
+    monthSelect.innerHTML = "";
+    for (let m = 0; m < 12; m++) {
+        const option = document.createElement("option");
+        option.value = String(m);
+        option.textContent = isArabic()
+            ? arabicMonths[m]
+            : window.currentDate && window.currentDate.toLocaleDateString
+                ? new Date(2000, m, 1).toLocaleDateString("en-US", { month: "long" })
+                : englishMonths[m];
+        if (m === selectedMonth) option.selected = true;
+        monthSelect.appendChild(option);
+    }
+
+    // Populate year options: from current year backwards to (currentYear - 5) and forward to (currentYear + 10)
+    const now = new Date();
+    const currentYear = now.getFullYear();
+    const startYear = currentYear - 5;
+    const endYear = currentYear + 10;
+
+    yearSelect.innerHTML = "";
+    for (let y = startYear; y <= endYear; y++) {
+        const option = document.createElement("option");
+        option.value = String(y);
+        option.textContent = String(y);
+        if (y === selectedYear) option.selected = true;
+        yearSelect.appendChild(option);
+    }
+
+    // Bind change events (replace nodes to avoid duplicate listeners)
+    const newMonthSelect = monthSelect.cloneNode(true);
+    monthSelect.parentNode.replaceChild(newMonthSelect, monthSelect);
+    newMonthSelect.addEventListener("change", (e) => {
+        if (!window.currentDate) window.currentDate = new Date();
+        window.currentDate.setMonth(parseInt(e.target.value, 10));
+        renderCalendar();
+    });
+
+    const newYearSelect = yearSelect.cloneNode(true);
+    yearSelect.parentNode.replaceChild(newYearSelect, yearSelect);
+    newYearSelect.addEventListener("change", (e) => {
+        if (!window.currentDate) window.currentDate = new Date();
+        window.currentDate.setFullYear(parseInt(e.target.value, 10));
+        renderCalendar();
+    });
+}
 
 function attachMonthNavigationListeners() {
 

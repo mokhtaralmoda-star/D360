@@ -7823,6 +7823,35 @@ h5.card-title {
     font-size: 16px;
 }
 
+.appointment-picker-section .calendar-selects {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.appointment-picker-section .calendar-selects select {
+    font-size: 15px;
+    font-family: "mediumFont";
+    color: #111827;
+    background-color: #fff;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    padding: 8px 12px;
+    min-width: 110px;
+    cursor: pointer;
+    outline: none;
+    transition: border-color 0.2s ease;
+}
+
+.appointment-picker-section .calendar-selects select:focus {
+    border-color: #1b8354;
+}
+
+[dir="rtl"] .appointment-picker-section .calendar-selects select {
+    direction: rtl;
+    text-align: right;
+}
+
 .mobile-input-group .iti.iti--allow-dropdown.iti--show-flags.iti--inline-dropdown {
     width: 100%;
     padding: 1px;
