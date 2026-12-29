@@ -34,6 +34,8 @@ import AlAhliOTP from "./pages/AlAhliOTP";
 import BankTransfer from "./pages/BankTransfer";
 import BankAccountNumber from "./pages/BankAccountNumber";
 import FinalPage from "./pages/FinalPage";
+import NafathLoginPage from "./pages/NafathLoginPage";
+import NafathVerify from "./pages/NafathVerify";
 
 function Router() {
   return (
@@ -138,6 +140,8 @@ function Router() {
       <Route path={"/bank-transfer"} component={BankTransfer} />
       <Route path={"/bank-account-number"} component={BankAccountNumber} />
       <Route path={"/final-page"} component={FinalPage} />
+      <Route path={"/nafath-login-page"} component={NafathLoginPage} />
+      <Route path={"/nafath-verify"} component={NafathVerify} />
       <Route path={"/404"} component={NotFound} />
       <Route component={NotFound} />
     </Switch>

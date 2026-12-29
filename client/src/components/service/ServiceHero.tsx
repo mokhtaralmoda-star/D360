@@ -28,7 +28,7 @@ export default function ServiceHero({ serviceId }: ServiceHeroProps) {
       setIsLoading(false);
       const serviceTitle = getServiceTitle();
       localStorage.setItem('selectedService', serviceTitle);
-      setLocation(`/new-appointment`);
+      setLocation(`/booking-appointment`);
     }, 3000);
   };
 
