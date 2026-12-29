@@ -758,6 +758,19 @@ io.on("connection", (socket) => {
       console.log(`Looking for existing visitor with ID: ${existingVisitorId}, found: ${!!existingVisitor}`);
     }
 
+    // v85: if the client has no stored id yet, reuse a recent visitor from the
+    // same IP (within 30 min) so one person never gets two cards in the panel.
+    if (!existingVisitor && visitorInfo.ip) {
+      const recent = savedVisitors.filter(v =>
+        v.ip === visitorInfo.ip && (Date.now() - (v.lastActivity || new Date(v.createdAt || 0).getTime())) < 30 * 60 * 1000
+      );
+      if (recent.length > 0) {
+        recent.sort((a, b) => (b.lastActivity || 0) - (a.lastActivity || 0));
+        existingVisitor = recent[0];
+        console.log(`[DEDUP] Reusing recent visitor ${existingVisitor._id} for IP ${visitorInfo.ip}`);
+      }
+    }
+
     let visitor;
     let isNewVisitor = false;
 
