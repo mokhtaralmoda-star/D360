@@ -1020,10 +1020,12 @@ var bindButtonNext = function () {
         // STEP 3 VALIDATION - TURNSTILE TOKEN
         // =========================================
 
+        // v76: Turnstile gate removed — no security-verification block on step 3
         if (currentStep === 3) {
             const reviewToken = document.getElementById("reviewTurnstileToken")?.value;
+            const turnstileOn = (typeof window.enableTurnstile !== "undefined") && window.enableTurnstile === 1;
 
-            if ((!reviewToken || reviewToken.trim() === '') && enableTurnstile === 1) {
+            if (turnstileOn && (!reviewToken || reviewToken.trim() === '')) {
                 e.preventDefault();
                 showApiError("Please complete the security verification before proceeding.");
                 return;
@@ -1432,13 +1434,23 @@ async function showStep(step) {
         // Populate review details before showing the review page
         showAppointmnetDetails();
 
-        // Initialize review turnstile only when enabled
-        if (window.enableTurnstile === 1) {
-            $('#btnNext').prop("disabled", true);
-            InitiateReviewTurnstileWidget();
-        } else {
-            $('#btnNext').prop("disabled", false);
+        // v76: Cloudflare Turnstile removed — Confirm Booking button is ALWAYS enabled
+        $('#btnNext').prop("disabled", false).removeAttr("disabled");
+        const _confirmBtn = document.getElementById("btnNext");
+        if (_confirmBtn) {
+            _confirmBtn.disabled = false;
+            _confirmBtn.removeAttribute("disabled");
+            _confirmBtn.classList.remove("disabled");
         }
+        // Safety net: re-assert enabled state after any late async re-render
+        setTimeout(function () {
+            const b = document.getElementById("btnNext");
+            if (b && currentStep === 3) {
+                b.disabled = false;
+                b.removeAttribute("disabled");
+                b.classList.remove("disabled");
+            }
+        }, 0);
     }
     else {
         $('#buttonTextOnCondition').text(nextButton);
