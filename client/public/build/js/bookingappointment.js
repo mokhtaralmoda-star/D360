@@ -1367,7 +1367,8 @@ async function showStep(step) {
     }
     if (step == 4 && currentActiveStep == 4) {
         InitiateCloudflareWidget();
-        const mobile = document.getElementById("mobileInput").value == '' ? sessionStorage.getItem('form_mobile') : document.getElementById("mobileInput").value;
+        const mobileInputEl = document.getElementById("mobileInput");
+        const mobile = ((mobileInputEl && mobileInputEl.value) || sessionStorage.getItem('form_mobile') || "").toString();
         const masked = (typeof currentCulture !== 'undefined' && currentCulture.startsWith('ar'))
             ? mobile.slice(-4) + mobile.slice(0, -4).replace(/\d/g, "*")
             : mobile.slice(0, -4).replace(/\d/g, "*") + mobile.slice(-4);
