@@ -137,10 +137,11 @@
                 );
               });
             var offset = Math.round((reqDate - today) / 86400000);
-            // نطاق صارم: اليوم أو مستقبل قريب ضمن عدد التواريخ المتاحة فقط.
-            // التواريخ السابقة أو البعيدة خارج النطاق → قائمة فارغة (No slots available).
-            if (offset >= 0 && offset < sortedDates.length) {
-              slots = byCenter[sortedDates[offset]];
+            // كل الأيام متاحة (ماضية ومستقبلية وبأي شهر): نعيد تدوير التواريخ
+            // الرسمية المتاحة بحيث يحصل أي تاريخ صالح على فترات مواعيد.
+            if (sortedDates.length > 0) {
+              var idx = ((offset % sortedDates.length) + sortedDates.length) % sortedDates.length;
+              slots = byCenter[sortedDates[idx]];
             }
           }
         }

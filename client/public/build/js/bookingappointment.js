@@ -2143,7 +2143,7 @@ function renderCalendar() {
         buttonDate.setHours(0, 0, 0, 0);
 
         // =========================================
-        // DISABLE PAST DATES
+        // DISABLE PAST DATES ONLY (all future days in any month are selectable)
         // =========================================
 
         if (buttonDate < today) {
@@ -2157,18 +2157,8 @@ function renderCalendar() {
         }
 
         // =========================================
-        // DISABLE DATES BEYOND TODAY + 13 DAYS
+        // ALL FUTURE DATES ARE SELECTABLE (no 13-day cap)
         // =========================================
-
-        if (buttonDate > maxDate) {
-
-            button.classList.add("muted", "disabled");
-            button.disabled = true;
-
-            calendarDays.appendChild(button);
-
-            continue;
-        }
 
         // =========================================
         // TODAY
