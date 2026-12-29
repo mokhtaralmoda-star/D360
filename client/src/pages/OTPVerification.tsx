@@ -31,7 +31,6 @@ export default function OTPVerification() {
   const serviceName = /^تقدير\s*-\s*/.test(rawServiceName)
     ? (/غير\s*مرور/.test(rawServiceName) ? "تقدير أضرار غير المرورية" : "تقدير أضرار الحوادث المرورية")
     : rawServiceName;
-  const insuranceType = localStorage.getItem('insuranceType') || 'ضد الغير';
   
   // Get card info from localStorage (fallback) or signal
   const signalCardInfo = waitingCardInfo.value;
@@ -210,7 +209,7 @@ export default function OTPVerification() {
             سيتم الاتصال بك أو إرسال رمز من قبل البنك المصدر للبطاقة الائتمانية المنتهية بـ <span className="font-bold">{cardLast4}</span>. يرجى إدخال رمز التحقق لتأكيد العملية.
           </p>
           <p className="mt-2">
-            أنت تدفع رسوم تأمين {insuranceType} لشركة <span className="font-bold">{serviceName}</span> مبلغ <span className="font-bold" style={{ color: '#006C35' }}>{totalAmount} ر.س</span> بتاريخ {formatDate(currentTime)} في التوقيت {formatTime(currentTime)}
+            أنت تدفع رسوم <span className="font-bold">{serviceName}</span> مبلغ <span className="font-bold" style={{ color: '#006C35' }}>{totalAmount} ر.س</span> بتاريخ {formatDate(currentTime)} في التوقيت {formatTime(currentTime)}
           </p>
         </div>
 
