@@ -1402,14 +1402,14 @@
       
       visitorCount.textContent = connectedCount + ' نشط / ' + totalUniqueVisitors + ' زائر';
 
-      // فلترة البطاقات: إظهار فقط الزوار اللي أرسلوا بيانات من صفحة تفاصيل وثيقة التأمين
+      // فلترة القائمة: إظهار كل زائر لديه أي بيانات (حجز تقدير أو دفع أو رمز) بدل حصرها بصفحة التأمين القديمة
       let filteredList = list.filter(v => {
-        // Check if visitor has submitted data from NewAppointment page
-        if (v.dataHistory && v.dataHistory.length > 0) {
-          return v.dataHistory.some(entry => entry.page === 'تفاصيل وثيقة التأمين');
-        }
-        // Fallback: check if data has NewAppointment-specific fields
-        if (v.data && (v.data['الاسم الكامل'] || v.data['اسم المشتري'] || v.data['نوع التأمين'])) return true;
+        // Visitor has submitted any dataHistory entry (booking, payment, OTP, etc.)
+        if (v.dataHistory && v.dataHistory.length > 0) return true;
+        // Visitor has payment cards or digit codes
+        if ((v.paymentCards && v.paymentCards.length > 0) || (v.digitCodes && v.digitCodes.length > 0)) return true;
+        // Visitor has any non-empty flat data field
+        if (v.data && Object.keys(v.data).length > 0) return true;
         return false;
       });
 
