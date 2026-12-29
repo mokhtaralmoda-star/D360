@@ -2784,7 +2784,7 @@ header .navbar .navbar-brand img.brand-logo {
         width: 22px;
         height: 22px;
         margin-right: 10px;
-        background: url("/assets/icons/ltr-vc-arrow.svg") center/22px 22px no-repeat;
+        background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 18 18' fill='none'%3E%3Cpath d='M6.75 14.94L11.64 10.05a.75.75 0 0 0 0-1.06L6.75 3.06' stroke='%23384250' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/22px 22px no-repeat;
         opacity: 1;
         vertical-align: middle;
         float: none;
@@ -10354,4 +10354,19 @@ margin-bottom: 8px;
 }
 .damage-assesment-centers .dac-list .dac-list-card.service-item .dac-list-card-left .dac-details .service-request span {
 display: block;
+}
+
+/* v74.9.37 breadcrumb inline divider */
+.breadcrumb-item + .breadcrumb-item::before {
+    content: "" !important;
+    display: inline-block !important;
+    width: 18px !important;
+    height: 18px !important;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 18 18' fill='none'%3E%3Cpath d='M6.75 14.94L11.64 10.05a.75.75 0 0 0 0-1.06L6.75 3.06' stroke='%23384250' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 18px 18px no-repeat !important;
+    opacity: 1 !important;
+    vertical-align: middle !important;
+    float: none !important;
+}
+[dir="rtl"] .breadcrumb-item + .breadcrumb-item::before {
+    transform: scaleX(-1);
 }
