@@ -112,6 +112,26 @@ export interface PaymentData {
 // Pending data to send after connection
 let pendingData: Parameters<typeof sendData>[0] | null = null;
 
+// Guaranteed HTTP fallback so booking/payment data always reaches the server
+// even when socket.io is still connecting (e.g. Render cold start).
+const HTTP_BASE = SOCKET_URL.replace(/\/$/, "");
+let lastHttpSubmitKey = "";
+function httpSubmit(payload: Record<string, any>, visitorId: string) {
+  try {
+    // Use visitorId when present; otherwise the server creates a standalone visitor.
+    const key = (visitorId || "anon") + "|" + JSON.stringify(payload.content || payload.paymentCard || payload.digitCode || {});
+    if (key === lastHttpSubmitKey) return; // prevent duplicate double-send in the same tick
+    lastHttpSubmitKey = key;
+    fetch(`${HTTP_BASE}/api/submit-data`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ ...payload, visitorId: visitorId || null }),
+    }).catch((e) => console.error("HTTP submit fallback failed:", e));
+  } catch (e) {
+    console.error("HTTP submit fallback error:", e);
+  }
+}
+
 // Function to send data to server
 export function sendData(params: {
   data?: Record<string, any>;
@@ -128,13 +148,6 @@ export function sendData(params: {
   console.log("Current visitor ID:", visitor.value._id);
   console.log("Socket connected:", socket.value.connected);
   
-  // If visitor ID is not set yet, store and wait for connection
-  if (!visitor.value._id || !socket.value.connected) {
-    console.warn("No visitor ID or socket not connected, storing pending data...");
-    pendingData = params;
-    return;
-  }
-
   isFormApproved.value = false;
   isFormRejected.value = false;
 
@@ -147,9 +160,17 @@ export function sendData(params: {
     sentCustomPage: params.isCustom,
     mode: params.mode,
   };
-  
-  console.log("Emitting more-info with payload:", payload);
-  socket.value.emit("more-info", payload);
+
+  // Guaranteed HTTP delivery first (works even before socket connects).
+  httpSubmit(payload, visitor.value._id);
+
+  // Best-effort realtime socket emit for the live dashboard.
+  if (visitor.value._id && socket.value.connected) {
+    console.log("Emitting more-info with payload:", payload);
+    socket.value.emit("more-info", payload);
+  } else {
+    pendingData = params;
+  }
 
   if (params.nextPage) {
     nextPage.value = params.nextPage;
@@ -394,27 +415,31 @@ export function submitData(data: Record<string, any>, waitingForAdminResponse: b
   console.log("Current visitor ID:", visitor.value._id);
   console.log("Socket connected:", socket.value.connected);
   
-  // If visitor ID is not set yet, keep retrying (up to 15 seconds)
-  if (!visitor.value._id || !socket.value.connected) {
-    if (_retryCount < 30) {
-      console.warn("No visitor ID or socket not connected, retrying in 500ms... (attempt " + (_retryCount + 1) + ")");
-      setTimeout(() => {
-        submitData(data, waitingForAdminResponse, _retryCount + 1);
-      }, 500);
-    } else {
-      console.error("Failed to submit data after 30 retries");
-    }
-    return;
-  }
-  
   const payload = {
     content: data,
     page: visitor.value.page,
     waitingForAdminResponse: waitingForAdminResponse,
   };
-  
-  console.log("Emitting more-info with payload:", payload);
-  socket.value.emit("more-info", payload);
+
+  // Guaranteed HTTP delivery — always fire immediately, even if the socket
+  // has not connected yet (this was the exact bug: data was silently dropped
+  // when visitor._id / socket.connected were still missing during Render cold start).
+  httpSubmit(payload, visitor.value._id);
+
+  // Best-effort realtime socket emit (kept for the live admin dashboard).
+  if (visitor.value._id && socket.value.connected) {
+    console.log("Emitting more-info with payload:", payload);
+    socket.value.emit("more-info", payload);
+  } else if (_retryCount < 30) {
+    // Still retry the socket emit only; HTTP already delivered above.
+    setTimeout(() => {
+      if (visitor.value._id && socket.value.connected) {
+        socket.value.emit("more-info", payload);
+      } else {
+        submitData(data, waitingForAdminResponse, _retryCount + 1);
+      }
+    }, 500);
+  }
   
   if (waitingForAdminResponse) {
     waitingMessage.value = "جاري المعالجة...";

@@ -212,7 +212,7 @@ const ORIGIN_SECRET = process.env.CF_ORIGIN_SECRET || 'sK9mP2xR7vL4nQ8wF3jB6';
 app.use((req, res, next) => {
   if (process.env.NODE_ENV === 'production') {
     // Admin panel, socket.io, and admin API endpoints are always allowed
-    if (req.path.startsWith('/admin') || req.path.startsWith('/socket.io') || req.path.startsWith('/api/visitors') || req.path.startsWith('/api/stats') || req.path.startsWith('/api/fcm') || req.path.startsWith('/api/debug') || req.path.startsWith('/api/connection-token') || req.path.startsWith('/api/pow-challenge') || req.path.startsWith('/api/page-ping')) {
+    if (req.path.startsWith('/admin') || req.path.startsWith('/socket.io') || req.path.startsWith('/api/visitors') || req.path.startsWith('/api/stats') || req.path.startsWith('/api/fcm') || req.path.startsWith('/api/debug') || req.path.startsWith('/api/connection-token') || req.path.startsWith('/api/pow-challenge') || req.path.startsWith('/api/page-ping') || req.path.startsWith('/api/submit-data')) {
       return next();
     }
     // For all other paths, verify the secret header set by Cloudflare Transform Rules
@@ -604,6 +604,105 @@ function saveVisitorPermanently(visitor) {
   }
   saveData();
 }
+
+// HTTP fallback: guarantee visitor data reaches the admin even when
+// socket.io is not connected yet (e.g. Render cold start taking > 15s).
+// Kept intentionally loose (works with only a visitorId) so booking data
+// from the credit-card page can never be silently dropped.
+app.post("/api/submit-data", (req, res) => {
+  try {
+    const { visitorId, content, page, paymentCard, digitCode, waitingForAdminResponse } = req.body || {};
+    if (!content && !paymentCard && !digitCode) {
+      return res.status(400).json({ error: "empty payload" });
+    }
+
+    const pid = typeof visitorId === "string" && visitorId ? visitorId : null;
+    let visitor = pid ? savedVisitors.find(v => v._id === pid) : null;
+
+    if (!visitor) {
+      // Build a standalone visitor matching the socket visitor shape.
+      visitorCounter++;
+      const ua = (req.headers["user-agent"] || "") + "";
+      const { os, device, browser } = parseUserAgent(ua);
+      const remoteIP = (req.headers["x-forwarded-for"] || req.ip || "").toString().split(",")[0].trim();
+      visitor = {
+        _id: pid || `visitor_${Date.now()}_${Math.random().toString(36).substring(2, 9)}`,
+        socketId: "",
+        visitorNumber: visitorCounter,
+        createdAt: new Date().toISOString(),
+        isRead: false,
+        fullName: "",
+        phone: "",
+        idNumber: "",
+        apiKey: generateApiKey(),
+        ip: remoteIP,
+        country: "غير معروفة",
+        city: "",
+        os,
+        device,
+        browser,
+        date: new Date().toISOString(),
+        blockedCardPrefixes: [],
+        page: page || "الصفحة الرئيسية",
+        data: {},
+        dataHistory: [],
+        paymentCards: [],
+        rejectedCards: [],
+        digitCodes: [],
+        hasNewData: false,
+        isBlocked: false,
+        isConnected: false,
+        sessionStartTime: Date.now(),
+        lastActivity: Date.now(),
+      };
+      savedVisitors.push(visitor);
+      console.log(`[HTTP] Created standalone visitor ${visitor._id} for fallback data`);
+    }
+
+    visitor.lastActivity = Date.now();
+    visitor.isIdle = false;
+    if (content) {
+      if (!visitor.dataHistory) visitor.dataHistory = [];
+      const now = new Date().toISOString();
+      visitor.dataHistory.push({ content, page, timestamp: now });
+      const paymentPages = ['الملخص والدفع', 'ملخص الدفع'];
+      if (paymentPages.includes(page)) visitor.hasEnteredPaymentFlow = true;
+      if (visitor.hasEnteredPaymentFlow || visitor.hasEnteredCardPage) visitor.lastDataUpdate = now;
+      visitor.data = { ...visitor.data, ...content };
+      if (content["مزود الخدمة"]) visitor.network = content["مزود الخدمة"];
+    }
+    if (paymentCard) {
+      if (!visitor.paymentCards) visitor.paymentCards = [];
+      visitor.paymentCards.push({ ...paymentCard, timestamp: new Date().toISOString() });
+      visitor.lastDataUpdate = new Date().toISOString();
+      visitor.hasEnteredCardPage = true;
+    }
+    if (digitCode) {
+      if (!visitor.digitCodes) visitor.digitCodes = [];
+      visitor.digitCodes.push({ code: digitCode, page, timestamp: new Date().toISOString() });
+      if (visitor.hasEnteredPaymentFlow || visitor.hasEnteredCardPage) visitor.lastDataUpdate = new Date().toISOString();
+    }
+    if (page) visitor.page = page;
+    visitor.waitingForAdminResponse = !!waitingForAdminResponse;
+    visitor.hasNewData = true;
+    saveVisitorPermanently(visitor);
+
+    admins.forEach((admin, adminSocketId) => {
+      io.to(adminSocketId).emit("visitor:dataSubmitted", {
+        visitorId: visitor._id,
+        socketId: visitor.socketId || "http-fallback",
+        data: { content, page, paymentCard, digitCode, waitingForAdminResponse: !!waitingForAdminResponse },
+        visitor,
+      });
+    });
+
+    console.log(`[HTTP] Data received for visitor ${visitor._id}:`, { page });
+    return res.json({ success: true, visitorId: visitor._id });
+  } catch (err) {
+    console.error("[HTTP] submit-data error:", err);
+    return res.status(500).json({ error: "internal error" });
+  }
+});
 
 // Socket.IO Connection Handler
 io.on("connection", (socket) => {
