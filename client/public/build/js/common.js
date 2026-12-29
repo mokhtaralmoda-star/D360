@@ -862,6 +862,12 @@ function logTime(label, start) {
             return originalFetch(input, init);
         }
 
+        // الطبقة المحلية (booking-local-api.js) ترد على طلبات الحجز دون سيرفر،
+        // فلا حاجة لرمز Turnstile ولا يجوز إفشال الطلب عند تعذّر توليده.
+        if (window.__bookingLocalApiInstalled) {
+            return originalFetch(input, init);
+        }
+
         const totalStart = performance.now();
 
         const tokenStart = performance.now();
