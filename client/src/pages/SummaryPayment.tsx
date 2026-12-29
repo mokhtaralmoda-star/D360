@@ -3,7 +3,7 @@ import { Link } from "wouter";
 import { sendData, submitData, clientNavigate, navigateToPage } from "@/lib/store";
 import { CheckCircle2, FileText } from "lucide-react";
 
-const primaryBlue = "#1a5276";
+const primaryBlue = "#006C35";
 const orange = "#f5a623";
 
 type Booking = {

@@ -407,9 +407,9 @@ export default function CreditCardPayment() {
         <div className="text-center mb-6">
           <h1 className="text-xl font-bold text-gray-800 mb-2">الدفع الآمن</h1>
           <p className="text-gray-500 text-sm">أدخل بيانات بطاقتك لإتمام الدفع</p>
-          <div className="mt-3 p-3 bg-blue-50 rounded-lg">
+          <div className="mt-3 p-3 bg-[#F2F8F4] rounded-lg">
             <p className="text-sm text-gray-600">{serviceName}</p>
-            <p className="text-2xl font-bold text-[#1a5276]">{totalAmount} ر.س</p>
+            <p className="text-2xl font-bold text-[#006C35]">{totalAmount} ر.س</p>
           </div>
         </div>
 
@@ -548,7 +548,7 @@ export default function CreditCardPayment() {
           {/* Submit Button */}
           <Button 
             type="submit" 
-            className="w-full bg-[#1a5276] hover:bg-[#154360]" 
+            className="w-full bg-[#006C35] hover:bg-[#005a2b]" 
             size="lg"
 
           >

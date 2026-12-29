@@ -176,10 +176,10 @@ export default function PhoneOTP() {
       <div className="bg-white rounded-2xl shadow-xl p-6">
         {/* Header */}
         <div className="text-center mb-8">
-          <div className="w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4" style={{ backgroundColor: 'rgba(26, 82, 118, 0.1)' }}>
+          <div className="w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4" style={{ backgroundColor: 'rgba(0, 108, 53, 0.1)' }}>
             <svg
               className="w-8 h-8"
-              style={{ color: '#1a5276' }}
+              style={{ color: '#006C35' }}
               fill="none"
               stroke="currentColor"
               viewBox="0 0 24 24"
@@ -229,7 +229,7 @@ export default function PhoneOTP() {
             className="w-full" 
             size="lg"
             disabled={!isValidOtp}
-            style={{ backgroundColor: '#1a5276' }}
+            style={{ backgroundColor: '#006C35' }}
           >
             تأكيد
           </Button>
@@ -240,7 +240,7 @@ export default function PhoneOTP() {
               type="button"
               onClick={handleResend}
               className="text-sm hover:underline"
-              style={{ color: '#1a5276' }}
+              style={{ color: '#006C35' }}
             >
               لم تستلم الرمز؟ إعادة الإرسال
             </button>

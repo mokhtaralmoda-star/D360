@@ -181,7 +181,7 @@ export default function OriginalHtmlPage({
             display: "flex",
             alignItems: "center",
             justifyContent: "center",
-            color: "#1a5276",
+            color: "#006C35",
             fontFamily: "Tajawal, sans-serif",
           }}
         >
