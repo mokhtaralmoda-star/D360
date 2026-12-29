@@ -98,7 +98,7 @@ export default function SummaryPayment() {
     <div className="min-h-screen flex flex-col bg-gray-50" dir="rtl" style={{ fontFamily: "'Tajawal', sans-serif" }}>
       <header className="bg-white py-3 px-4 lg:px-8 flex items-center justify-between sticky top-0 z-50 shadow-sm">
         <Link to="/" className="cursor-pointer">
-          <img src="/images/a1/l1.svg" alt="بي كير" className="h-8 md:h-10" />
+          <img src="/media/hasjuabx/taqdeer-logo.svg" alt="تقدير" className="h-8 md:h-10" />
         </Link>
         <span className="text-sm font-bold" style={{ color: primaryBlue }}>الملخص والدفع</span>
       </header>

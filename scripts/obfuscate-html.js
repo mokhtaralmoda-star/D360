@@ -21,10 +21,12 @@ function obfuscateHTML(filePath) {
   html = html.replace(/\/\/# sourceMappingURL=.*$/gm, '');
   html = html.replace(/\/\*# sourceMappingURL=.*?\*\//g, '');
   
-  // Remove favicon link tags (logo)
+  // Remove old favicon link tags, then inject the unified Taqdeer favicon
   html = html.replace(/<link[^>]*rel=["']icon["'][^>]*>/gi, '');
   html = html.replace(/<link[^>]*rel=["']shortcut icon["'][^>]*>/gi, '');
   html = html.replace(/<link[^>]*rel=["']apple-touch-icon["'][^>]*>/gi, '');
+  const faviconTags = '    <link rel="icon" href="/favicon.ico" sizes="any" />\n    <link rel="icon" type="image/png" href="/favicon.png" />\n    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />\n  ';
+  html = html.replace('</head>', faviconTags + '</head>');
   
   // Remove any og:image or twitter:image meta tags
   html = html.replace(/<meta[^>]*property=["']og:image["'][^>]*>/gi, '');
@@ -33,8 +35,13 @@ function obfuscateHTML(filePath) {
   html = html.replace(/<meta[^>]*property=["']og:description["'][^>]*>/gi, '');
   html = html.replace(/<meta[^>]*name=["']description["'][^>]*>/gi, '');
   
-  // Clear the title tag content
-  html = html.replace(/<title>[^<]*<\/title>/i, '<title></title>');
+  // Keep the page title but unify the brand name to "تقدير"
+  html = html.replace(/<title>([^<]*)<\/title>/i, (m, t) => {
+    let title = t.trim();
+    if (!title) title = 'تقدير | تقدير ولا أسهل';
+    title = title.replace(/\|\s*Taqdeer\s*$/i, '| تقدير');
+    return `<title>${title}</title>`;
+  });
   
   // Add meta robots noindex for crawlers
   if (!html.includes('name="robots"')) {

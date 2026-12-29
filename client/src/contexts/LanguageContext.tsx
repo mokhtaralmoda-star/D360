@@ -19,7 +19,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     document.documentElement.lang = language;
     document.documentElement.dir = dir;
-    document.title = isEnglish ? "Taqdeer — Design Preview" : "تقدير — نسخة تصميمية";
+    document.title = isEnglish ? "Taqdeer | Taqdeer Made Easy" : "تقدير | تقدير ولا أسهل";
   }, [language, dir, isEnglish]);
   const href = (path: string) => {
     if (!path.startsWith("/") || path.startsWith("//")) return path;
