@@ -604,8 +604,6 @@
 		</script>
 		<script defer src="/build/js/detailsrequest.js?v=Ip8RK8s1mpiZ9nhYiqsUrfcDMMb04EmUq6XppxbFVLE"></script>
 
-        <!-- Turnstile container (single shared container for all pages) -->
-        <div id="invisible-turnstile-container" aria-hidden="true" style="position:absolute;left:-9999px;top:-9999px;width:1px;height:1px;overflow:hidden;"></div>
 
         
 
@@ -663,9 +661,6 @@
                                     </li>
                                 </ol>
                             </nav>
-                            <div id="invisible-turnstile-container"
-                                style="display:flex;justify-content:flex-end;margin:0 10px 0  10px;min-height:10px;min-width:300px;">
-                            </div>
                             <form id="wizardForm" class="book-appointment-form" novalidate>
                                 <!-- Form starts here -->
                                 <div id="apiError" class="alert alert-danger d-none mt-4" role="alert"></div>
@@ -1496,10 +1491,6 @@
 	</div>
 </section>
 
-<!-- Cloudflare Turnstile: visible verification for review page -->
-<div class="d-flex justify-content-start mb-3">
-	<div id="review-turnstile-container"></div>
-</div>
 <input type="hidden" name="ReviewTurnstileToken" id="reviewTurnstileToken" />
 
 <!-- Form ends here -->
@@ -1553,10 +1544,6 @@
                     <img src="/assets/icons/recovery-convert.svg" alt="recovery-convert" class="me-2" />
                     &#x625;&#x639;&#x627;&#x62F;&#x629; &#x625;&#x631;&#x633;&#x627;&#x644; &#x627;&#x644;&#x631;&#x645;&#x632;
                 </a>
-            </div>
-            <!-- Cloudflare Turnstile: visible + auto verify -->
-            <div class="d-flex justify-content-start mt-3 mb-3">
-                <div id="visible-turnstile-container"></div>
             </div>
             <input type="hidden" name="TurnstileToken" id="turnstileToken" />
             <div class="review-actions">
@@ -3263,7 +3250,6 @@ if (!ratingRoot)
 
     <!-- Shared scripts -->
     <script defer src="/build/js/bootstrap5-3.bundle.min.js?v=6zfk2L8R3wCgRbZzpkEi7UYC2bc6fYGIgFfNeqyOWnQ"></script>
-    <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
     <script defer src="/build/js/common.js?v=1Jz7iuPWHxKfV938POYBjfZv4lp3Ufbrhom3-5JHOeE"></script>
     <script defer src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
     <script defer src="/build/js/gesture.js?v=9eIfomaJViFfgzYe7Or9fMnRMmeGAqvrTWKlBD7FTYc"></script>
@@ -3360,7 +3346,7 @@ if (!ratingRoot)
             var verificationExpiryTitle = "ستنتهي صلاحية الرمز خلال : 60 ثانية";
             var validFieldMessage = "يرجى إدخال بيانات صحيحة.";
             var noSlotSelected = " الرجاء اختيار وقت لتتمكن من المتابعة";
-            var enableTurnstile = "True" == "True" ? 1 : 0;
+            var enableTurnstile = 0; // Turnstile disabled: Cloudflare widget removed, Confirm Booking button always enabled
             var turnstileSiteKey = "0x4AAAAAADnIqUR9HIeWwzIw";
             var visibleturnstileSiteKey = "0x4AAAAAAGGg8tAwZnJ987mF";
             var bookingProductPageUrl = '/book-appointment-service/';
