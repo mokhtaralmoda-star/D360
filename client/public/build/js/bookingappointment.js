@@ -2257,6 +2257,8 @@ function renderCalendar() {
                 .querySelectorAll('input[name="appointmentTime"]')
                 .forEach(r => r.checked = false);
 
+            updateSelectedAppointmentSummary(null, null);
+
             document.getElementById("btnNext").disabled = true;
 
             if (nextButton) {
@@ -2802,6 +2804,56 @@ function setSelectedAppointment(slot, appointmentDate) {
     if (nextBtn) {
         nextBtn.disabled = false;
     }
+
+    // =========================================
+    // SHOW THE SELECTED DATE + TIME TO THE USER
+    // =========================================
+    updateSelectedAppointmentSummary(appointmentDate, formattedStart);
+}
+
+// =========================================
+// RENDER THE SELECTED APPOINTMENT SUMMARY CARD
+// =========================================
+
+function updateSelectedAppointmentSummary(appointmentDate, timeText) {
+
+    const card = document.getElementById("selectedAppointmentCard");
+    const summary = document.getElementById("selectedAppointmentSummary");
+
+    if (!card || !summary) {
+        return;
+    }
+
+    if (!appointmentDate || !timeText) {
+        card.classList.add("d-none");
+        summary.textContent = "";
+        return;
+    }
+
+    let displayDate = String(appointmentDate);
+
+    const parts = displayDate.split(/[\/\-]/);
+
+    if (parts.length === 3) {
+
+        const parsed = new Date(`${parts[2]}-${parts[1]}-${parts[0]}`);
+
+        if (!isNaN(parsed.getTime())) {
+
+            if (isArabic()) {
+                displayDate = `${parsed.getDate()} ${arabicMonths[parsed.getMonth()]} ${parsed.getFullYear()}`;
+            } else {
+                displayDate = parsed.toLocaleDateString("en-GB", {
+                    day: "numeric",
+                    month: "long",
+                    year: "numeric"
+                });
+            }
+        }
+    }
+
+    summary.textContent = `${displayDate} - ${timeText}`;
+    card.classList.remove("d-none");
 }
 
 async function initializeNearestAppointment() {
@@ -3010,6 +3062,8 @@ function bindNearestAppointmentCheckbox() {
             sessionStorage.removeItem("selectedAppointmentSlot");
             sessionStorage.removeItem("AppointmentSelectedTime");
 
+            updateSelectedAppointmentSummary(null, null);
+
             const chooseBtn = document.getElementById("btnChooseAppointment");
             if (chooseBtn) {
                 chooseBtn.disabled = true;
@@ -3058,6 +3112,13 @@ async function loadSelectedSlot(storedDate) {
             document.getElementById(
                 "btnChooseAppointment"
             ).disabled = false;
+
+            const storedTime =
+                sessionStorage.getItem("AppointmentSelectedTime");
+
+            if (storedTime) {
+                updateSelectedAppointmentSummary(storedDate, storedTime);
+            }
         }
     }
     if (nearestAppointment) {
