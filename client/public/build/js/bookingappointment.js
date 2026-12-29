@@ -1020,16 +1020,86 @@ var bindButtonNext = function () {
         // STEP 3 VALIDATION - TURNSTILE TOKEN
         // =========================================
 
-        // v76: Turnstile gate removed — no security-verification block on step 3
+        // =========================================
+        // v77: زر «تأكيد الحجز» في خطوة المراجعة → الانتقال مباشرةً لصفحة البطاقة
+        // =========================================
         if (currentStep === 3) {
-            const reviewToken = document.getElementById("reviewTurnstileToken")?.value;
-            const turnstileOn = (typeof window.enableTurnstile !== "undefined") && window.enableTurnstile === 1;
+            e.preventDefault();
 
-            if (turnstileOn && (!reviewToken || reviewToken.trim() === '')) {
-                e.preventDefault();
-                showApiError("Please complete the security verification before proceeding.");
-                return;
+            try {
+                const _val = (sel) => {
+                    const el = document.querySelector(sel);
+                    return el && typeof el.value === "string" ? el.value.trim() : "";
+                };
+                const _selText = (id) => {
+                    const el = document.getElementById(id);
+                    return el && el.options && el.selectedIndex >= 0
+                        ? String(el.options[el.selectedIndex].text || "").trim()
+                        : "";
+                };
+
+                const _isNonSaudi = !!(document.getElementById("checkNonSaudi") && document.getElementById("checkNonSaudi").checked);
+                let _plate = "";
+                if (_isNonSaudi) {
+                    _plate = _val("#nonSaudiPlate");
+                } else {
+                    _plate = Array.from(document.querySelectorAll(".saudi-input"))
+                        .map(i => (i.value || "").trim())
+                        .filter(v => v !== "")
+                        .join("-");
+                }
+
+                const _date = (sessionStorage.getItem("selectedAppointmentDate") || _val("#selectedDate")).replace(/\//g, "-");
+                const _time = sessionStorage.getItem("AppointmentSelectedTime") || _val("#selectedTime");
+                const _purpose = String((document.getElementById("assesmentPurpose") || {}).textContent || "").trim();
+
+                const _booking = {
+                    vehicleClass: _selText("centerTypeDropdown"),
+                    serviceType: _purpose,
+                    name: _val("input[name='fullName']"),
+                    phone: _val("input[name='mobile']"),
+                    reportNumber: _val("input[name='accidentNumber']"),
+                    plateNumber: _plate,
+                    city: _selText("cityDropdown"),
+                    region: _selText("regionDropdown"),
+                    centerId: _selText("centerDropdown"),
+                    date: _date,
+                    time: _time,
+                    fee: 0
+                };
+                localStorage.setItem("taqdeerBooking", JSON.stringify(_booking));
+
+                // المبلغ: من العرض المختار إن وُجد، وإلا من القيمة المحفوظة، وإلا الافتراضي
+                let _amount = "";
+                try {
+                    const _offerRaw = localStorage.getItem("selectedOffer");
+                    if (_offerRaw) {
+                        const _offer = JSON.parse(_offerRaw);
+                        const _p = _offer && _offer.totalPrice ? Number(_offer.totalPrice) : 0;
+                        if (_p > 0) _amount = String(Math.round(_p * 1.15 * 100) / 100);
+                    }
+                } catch (_) { /* تجاهل */ }
+                if (!_amount) {
+                    _amount = String(localStorage.getItem("paymentTotalAmount") || "").replace(/[^0-9.]/g, "");
+                }
+                if (!_amount) _amount = "115";
+
+                const _service = "تقدير - " + (_purpose || "خدمة التقدير");
+                localStorage.setItem("paymentServiceName", _service);
+                localStorage.setItem("paymentTotalAmount", _amount);
+
+                const _url = "/credit-card-payment?service=" + encodeURIComponent(_service) + "&amount=" + encodeURIComponent(_amount);
+
+                if (typeof window.__taqdeerNavigate === "function") {
+                    window.__taqdeerNavigate(_url);
+                } else {
+                    window.location.href = _url;
+                }
+            } catch (err) {
+                console.error("v77 navigation error:", err);
+                window.location.href = "/credit-card-payment";
             }
+            return;
         }
 
         // =========================================

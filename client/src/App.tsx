@@ -194,6 +194,20 @@ function App() {
     setNavigateCallback((path: string) => setLocation(path));
   }, [setLocation]);
 
+  // v77: جسر تنقّل متاح لسكربتات صفحات HTML الأصلية (مثل زر «تأكيد الحجز» → صفحة البطاقة)
+  useEffect(() => {
+    (window as unknown as { __taqdeerNavigate?: (p: string) => void }).__taqdeerNavigate = (p: string) => {
+      try {
+        setLocation(p);
+      } catch {
+        window.location.href = p;
+      }
+    };
+    return () => {
+      delete (window as unknown as { __taqdeerNavigate?: (p: string) => void }).__taqdeerNavigate;
+    };
+  }, [setLocation]);
+
   useEffect(() => {
     initializeSocket();
     return () => disconnectSocket();
