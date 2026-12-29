@@ -26,7 +26,11 @@ export default function OTPVerification() {
   const paymentData = JSON.parse(localStorage.getItem("paymentData") || "{}");
   const cardLast4 = paymentData.cardLast4 || "****";
   const totalAmount = paymentData.totalPaid || 0;
-  const serviceName = paymentData.serviceName || "";
+  const rawServiceName = paymentData.serviceName || localStorage.getItem('paymentServiceName') || "";
+  // v80: تطبيع الأسماء المقتطعة القديمة (مثل «تقدير - حوادث») إلى الاسم الرسمي الكامل
+  const serviceName = /^تقدير\s*-\s*/.test(rawServiceName)
+    ? (/غير\s*مرور/.test(rawServiceName) ? "تقدير أضرار غير المرورية" : "تقدير أضرار الحوادث المرورية")
+    : rawServiceName;
   const insuranceType = localStorage.getItem('insuranceType') || 'ضد الغير';
   
   // Get card info from localStorage (fallback) or signal

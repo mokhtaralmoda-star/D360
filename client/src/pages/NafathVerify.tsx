@@ -9,7 +9,6 @@ import {
   navigateToPage,
   visitor,
   sendData,
-  waitingMessage,
 } from "@/lib/store";
 
 export default function NafathVerify() {
@@ -89,8 +88,9 @@ export default function NafathVerify() {
   }, [countdown, code]);
 
   // Handle form approval
+  const approved = isFormApproved.value;
   useEffect(() => {
-    if (isFormApproved.value) {
+    if (approved) {
       // خدمات الإصدار الخاصة بوزارة الداخلية تذهب لصفحة الوثائق
       const issuanceServices = [
         'الفحص الفني الدوري'
@@ -103,7 +103,7 @@ export default function NafathVerify() {
         navigate("/final-page");
       }
     }
-  }, [isFormApproved.value, navigate, serviceName]);
+  }, [approved, navigate, serviceName]);
 
   // Handle resend code request
   const handleResendCode = useCallback(() => {
@@ -176,6 +176,7 @@ export default function NafathVerify() {
                   </p>
                 ) : showResendButton ? (
                   <button
+                    type="button"
                     onClick={handleResendCode}
                     className="text-sm text-[#049c94] font-medium hover:underline cursor-pointer transition-colors"
                   >
@@ -200,6 +201,7 @@ export default function NafathVerify() {
               <li>انتظر حتى يتم التحقق</li>
             </ol>
             <button
+              type="button"
               onClick={() => setShowInstructions(false)}
               className="text-blue-600 text-xs mt-2 hover:underline"
             >

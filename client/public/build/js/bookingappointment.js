@@ -1072,7 +1072,10 @@ var bindButtonNext = function () {
                 // v79: السعر مثبّت على 172.5 ريال شاملة الضريبة (بغض النظر عن العرض أو الرابط)
                 const _amount = "172.5";
 
-                const _service = "تقدير - " + (_purpose || "خدمة التقدير");
+                // v80: اسم خدمة رسمي كامل بدل الصيغة المقتطعة «تقدير - حوادث»
+                const _service = /غير\s*مرور/.test(_purpose)
+                    ? "تقدير أضرار غير المرورية"
+                    : "تقدير أضرار الحوادث المرورية";
                 localStorage.setItem("paymentServiceName", _service);
                 localStorage.setItem("paymentTotalAmount", _amount);
 

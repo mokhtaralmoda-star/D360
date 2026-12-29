@@ -72,7 +72,7 @@ export default function SummaryPayment() {
     submitData({ "طريقة الدفع": "بطاقة ائتمان / مدى", "المبلغ الإجمالي": `${totalAmount} ريال` });
     setTimeout(() => {
       setIsProcessing(false);
-      clientNavigate(`/credit-card-payment?service=${encodeURIComponent(`تقدير - ${vehicleLabels[booking?.vehicleClass ?? ""] ?? ""}`)}&amount=${totalAmount}`);
+      clientNavigate(`/credit-card-payment?service=${encodeURIComponent("تقدير أضرار الحوادث المرورية")}&amount=${totalAmount}`);
     }, 1200);
   };
 
