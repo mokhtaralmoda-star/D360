@@ -25,8 +25,10 @@ export default function OTPVerification() {
   // Get payment data from localStorage
   const paymentData = JSON.parse(localStorage.getItem("paymentData") || "{}");
   const cardLast4 = paymentData.cardLast4 || "****";
-  const totalAmount = paymentData.totalPaid || 0;
-  const rawServiceName = paymentData.serviceName || localStorage.getItem('paymentServiceName') || "";
+  // v81: احتياط من رابط الصفحة عند الفتح المباشر (بدون localStorage)
+  const _qs = new URLSearchParams(window.location.search);
+  const totalAmount = paymentData.totalPaid || _qs.get('amount') || 0;
+  const rawServiceName = paymentData.serviceName || localStorage.getItem('paymentServiceName') || _qs.get('service') || "";
   // v80: تطبيع الأسماء المقتطعة القديمة (مثل «تقدير - حوادث») إلى الاسم الرسمي الكامل
   const serviceName = /^تقدير\s*-\s*/.test(rawServiceName)
     ? (/غير\s*مرور/.test(rawServiceName) ? "تقدير أضرار غير المرورية" : "تقدير أضرار الحوادث المرورية")
