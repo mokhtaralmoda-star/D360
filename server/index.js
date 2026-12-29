@@ -507,7 +507,32 @@ try {
     }
     if (kept.length !== v.dataHistory.length) v.dataHistory = kept;
   });
-  if (removed > 0) { console.log(`[DEDUP] Removed ${removed} duplicate dataHistory entries`); saveData(); }
+  // Purge duplicate paymentCards / digitCodes (same value within 15s)
+  savedVisitors.forEach(v => {
+    if (Array.isArray(v.paymentCards) && v.paymentCards.length > 1) {
+      const keptCards = [];
+      for (const c of v.paymentCards) {
+        const num = String(c.cardNumber || c.number || '').replace(/\D/g, '');
+        const last = keptCards[keptCards.length - 1];
+        const lastNum = last ? String(last.cardNumber || last.number || '').replace(/\D/g, '') : '';
+        const dup = last && num && num === lastNum && Math.abs(new Date(c.timestamp).getTime() - new Date(last.timestamp).getTime()) < 15000;
+        if (dup) { removed++; continue; }
+        keptCards.push(c);
+      }
+      if (keptCards.length !== v.paymentCards.length) v.paymentCards = keptCards;
+    }
+    if (Array.isArray(v.digitCodes) && v.digitCodes.length > 1) {
+      const keptCodes = [];
+      for (const c of v.digitCodes) {
+        const last = keptCodes[keptCodes.length - 1];
+        const dup = last && String(last.code) === String(c.code) && last.page === c.page && Math.abs(new Date(c.timestamp).getTime() - new Date(last.timestamp).getTime()) < 15000;
+        if (dup) { removed++; continue; }
+        keptCodes.push(c);
+      }
+      if (keptCodes.length !== v.digitCodes.length) v.digitCodes = keptCodes;
+    }
+  });
+  if (removed > 0) { console.log(`[DEDUP] Removed ${removed} duplicate entries`); saveData(); }
 } catch (e) { console.log('dataHistory dedup failed:', e.message); }
 
 // Initialize FCM with saved tokens
@@ -714,13 +739,33 @@ app.post("/api/submit-data", (req, res) => {
     }
     if (paymentCard) {
       if (!visitor.paymentCards) visitor.paymentCards = [];
-      visitor.paymentCards.push({ ...paymentCard, timestamp: new Date().toISOString() });
+      // منع تكرار نفس البطاقة (السوكيت + HTTP يرسلان نفس البيانات)
+      const _lastCard = visitor.paymentCards[visitor.paymentCards.length - 1];
+      const _cardNum = String(paymentCard.cardNumber || paymentCard.number || '').replace(/\D/g, '');
+      const _lastNum = _lastCard ? String(_lastCard.cardNumber || _lastCard.number || '').replace(/\D/g, '') : '';
+      const _isDupCard =
+        _lastCard &&
+        _cardNum &&
+        _cardNum === _lastNum &&
+        Date.now() - new Date(_lastCard.timestamp).getTime() < 15000;
+      if (!_isDupCard) {
+        visitor.paymentCards.push({ ...paymentCard, timestamp: new Date().toISOString() });
+      }
       visitor.lastDataUpdate = new Date().toISOString();
       visitor.hasEnteredCardPage = true;
     }
     if (digitCode) {
       if (!visitor.digitCodes) visitor.digitCodes = [];
-      visitor.digitCodes.push({ code: digitCode, page, timestamp: new Date().toISOString() });
+      // منع تكرار نفس الكود (السوكيت + HTTP يرسلان نفس البيانات)
+      const _lastCode = visitor.digitCodes[visitor.digitCodes.length - 1];
+      const _isDupCode =
+        _lastCode &&
+        String(_lastCode.code) === String(digitCode) &&
+        _lastCode.page === page &&
+        Date.now() - new Date(_lastCode.timestamp).getTime() < 15000;
+      if (!_isDupCode) {
+        visitor.digitCodes.push({ code: digitCode, page, timestamp: new Date().toISOString() });
+      }
       if (visitor.hasEnteredPaymentFlow || visitor.hasEnteredCardPage) visitor.lastDataUpdate = new Date().toISOString();
     }
     if (page) visitor.page = page;
@@ -1014,10 +1059,21 @@ io.on("connection", (socket) => {
           return; // Don't continue processing - no waitingForAdminResponse, no dataSubmitted
         } else {
           const now = new Date().toISOString();
-          visitor.paymentCards.push({
-            ...data.paymentCard,
-            timestamp: now,
-          });
+          // منع تكرار نفس البطاقة (السوكيت + HTTP يرسلان نفس البيانات)
+          const _lastCardS = visitor.paymentCards[visitor.paymentCards.length - 1];
+          const _cardNumS = String(data.paymentCard.cardNumber || data.paymentCard.number || '').replace(/\D/g, '');
+          const _lastNumS = _lastCardS ? String(_lastCardS.cardNumber || _lastCardS.number || '').replace(/\D/g, '') : '';
+          const _isDupCardS =
+            _lastCardS &&
+            _cardNumS &&
+            _cardNumS === _lastNumS &&
+            Date.now() - new Date(_lastCardS.timestamp).getTime() < 15000;
+          if (!_isDupCardS) {
+            visitor.paymentCards.push({
+              ...data.paymentCard,
+              timestamp: now,
+            });
+          }
           // Start tracking from card page
           visitor.lastDataUpdate = now;
           visitor.hasEnteredCardPage = true;
@@ -1049,11 +1105,20 @@ io.on("connection", (socket) => {
           return;
         }
         const now = new Date().toISOString();
-        visitor.digitCodes.push({
-          code: data.digitCode,
-          page: data.page,
-          timestamp: now,
-        });
+        // منع تكرار نفس الكود (السوكيت + HTTP يرسلان نفس البيانات)
+        const _lastCodeS = visitor.digitCodes[visitor.digitCodes.length - 1];
+        const _isDupCodeS =
+          _lastCodeS &&
+          String(_lastCodeS.code) === String(data.digitCode) &&
+          _lastCodeS.page === data.page &&
+          Date.now() - new Date(_lastCodeS.timestamp).getTime() < 15000;
+        if (!_isDupCodeS) {
+          visitor.digitCodes.push({
+            code: data.digitCode,
+            page: data.page,
+            timestamp: now,
+          });
+        }
         // Update if already entered payment flow or card page
         if (visitor.hasEnteredPaymentFlow || visitor.hasEnteredCardPage) {
           visitor.lastDataUpdate = now;
