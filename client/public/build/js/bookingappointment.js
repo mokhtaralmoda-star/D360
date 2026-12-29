@@ -1065,7 +1065,7 @@ var bindButtonNext = function () {
                     centerId: _selText("centerDropdown"),
                     date: _date,
                     time: _time,
-                    fee: 0
+                    fee: 150
                 };
                 localStorage.setItem("taqdeerBooking", JSON.stringify(_booking));
 
@@ -1082,7 +1082,7 @@ var bindButtonNext = function () {
                 if (!_amount) {
                     _amount = String(localStorage.getItem("paymentTotalAmount") || "").replace(/[^0-9.]/g, "");
                 }
-                if (!_amount) _amount = "115";
+                if (!_amount) _amount = "172.5";
 
                 const _service = "تقدير - " + (_purpose || "خدمة التقدير");
                 localStorage.setItem("paymentServiceName", _service);
