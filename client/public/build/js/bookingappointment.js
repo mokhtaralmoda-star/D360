@@ -2330,6 +2330,8 @@ function populateMonthYearSelects(selectedMonth, selectedYear) {
     // Bind change events (replace nodes to avoid duplicate listeners)
     const newMonthSelect = monthSelect.cloneNode(true);
     monthSelect.parentNode.replaceChild(newMonthSelect, monthSelect);
+    // cloneNode does not carry the JS `selected` property, so re-apply the value
+    newMonthSelect.value = String(selectedMonth);
     newMonthSelect.addEventListener("change", (e) => {
         if (!window.currentDate) window.currentDate = new Date();
         window.currentDate.setMonth(parseInt(e.target.value, 10));
@@ -2338,6 +2340,7 @@ function populateMonthYearSelects(selectedMonth, selectedYear) {
 
     const newYearSelect = yearSelect.cloneNode(true);
     yearSelect.parentNode.replaceChild(newYearSelect, yearSelect);
+    newYearSelect.value = String(selectedYear);
     newYearSelect.addEventListener("change", (e) => {
         if (!window.currentDate) window.currentDate = new Date();
         window.currentDate.setFullYear(parseInt(e.target.value, 10));
