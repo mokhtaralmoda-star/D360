@@ -47,9 +47,9 @@ export default function Header({ searchQuery, setSearchQuery }: HeaderProps) {
             </div>
             
             <div className="hidden md:flex items-center gap-3 text-[#006C35] border-l border-gray-300 pl-4 ml-2 h-4">
-              <button title="Zoom In"><ZoomIn className="w-4 h-4" /></button>
-              <button title="Zoom Out"><ZoomOut className="w-4 h-4" /></button>
-              <button title="High Contrast"><Eye className="w-4 h-4" /></button>
+              <button type="button" title="Zoom In"><ZoomIn className="w-4 h-4" /></button>
+              <button type="button" title="Zoom Out"><ZoomOut className="w-4 h-4" /></button>
+              <button type="button" title="High Contrast"><Eye className="w-4 h-4" /></button>
             </div>
           </div>
         </div>
@@ -72,26 +72,26 @@ export default function Header({ searchQuery, setSearchQuery }: HeaderProps) {
 
             {/* Navigation Links */}
             <nav className="hidden lg:flex items-center gap-6 text-sm font-medium text-gray-700">
-              <button className="flex items-center gap-1 hover:text-[#006C35]">
+              <button type="button" className="flex items-center gap-1 hover:text-[#006C35]">
                 عن المملكة
                 <ChevronDown className="w-3 h-3 text-gray-400" />
               </button>
-              <button className="flex items-center gap-1 hover:text-[#006C35]">
+              <button type="button" className="flex items-center gap-1 hover:text-[#006C35]">
                 الجهات
                 <ChevronDown className="w-3 h-3 text-gray-400" />
               </button>
-              <button className="flex items-center gap-1 hover:text-[#006C35]">
+              <button type="button" className="flex items-center gap-1 hover:text-[#006C35]">
                 الخدمات
               </button>
-              <button className="flex items-center gap-1 hover:text-[#006C35]">
+              <button type="button" className="flex items-center gap-1 hover:text-[#006C35]">
                 المشاركة
                 <ChevronDown className="w-3 h-3 text-gray-400" />
               </button>
-              <button className="flex items-center gap-1 hover:text-[#006C35]">
+              <button type="button" className="flex items-center gap-1 hover:text-[#006C35]">
                 نهتم بكم
                 <ChevronDown className="w-3 h-3 text-gray-400" />
               </button>
-              <button className="flex items-center gap-1 hover:text-[#006C35]">
+              <button type="button" className="flex items-center gap-1 hover:text-[#006C35]">
                 عن المنصة
                 <ChevronDown className="w-3 h-3 text-gray-400" />
               </button>
@@ -100,12 +100,12 @@ export default function Header({ searchQuery, setSearchQuery }: HeaderProps) {
 
           {/* Left: Actions & Vision Logo */}
           <div className="flex items-center gap-6">
-            <button className="hidden lg:flex items-center gap-2 text-sm font-medium text-gray-800 hover:text-[#006C35]">
+            <button type="button" className="hidden lg:flex items-center gap-2 text-sm font-medium text-gray-800 hover:text-[#006C35]">
               <Search className="w-5 h-5" />
               البحث
             </button>
             
-            <button className="hidden lg:flex items-center gap-2 text-sm font-medium text-gray-800 hover:text-[#006C35]">
+            <button type="button" className="hidden lg:flex items-center gap-2 text-sm font-medium text-gray-800 hover:text-[#006C35]">
               <Globe className="w-5 h-5" />
               English
             </button>
@@ -125,7 +125,7 @@ export default function Header({ searchQuery, setSearchQuery }: HeaderProps) {
 
             {/* Mobile Header Elements (Vision 2030 + English) */}
             <div className="flex lg:hidden items-center gap-3">
-              <button className="flex items-center gap-1 text-xs font-medium text-gray-800 hover:text-[#006C35]">
+              <button type="button" className="flex items-center gap-1 text-xs font-medium text-gray-800 hover:text-[#006C35]">
                 English
                 <Globe className="w-4 h-4" />
               </button>
