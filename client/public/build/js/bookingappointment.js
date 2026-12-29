@@ -2674,9 +2674,6 @@ async function loadSlots(dayId, dateStr) {
                 }
 
                 radio.addEventListener("change", function () {
-                    if (slotSection) {
-                        slotSection.classList.remove("d-none");
-                    }
                     const nearestCheckbox =
                         document.getElementById("checkNearestAppointment");
 
@@ -2689,9 +2686,6 @@ async function loadSlots(dayId, dateStr) {
                         slot,
                         formatDate(window.selectedDate)
                     );
-                    if (slotSection) {
-                        slotSection.classList.remove("d-none");
-                    }
                     sessionStorage.setItem(
                         "AppointmentSelectedTime",
                         formattedStart
@@ -2701,6 +2695,11 @@ async function loadSlots(dayId, dateStr) {
                     if (btnNext) {
                         btnNext.disabled = false;
                     }
+
+                    // =====================================
+                    // CLOSE PICKER PANEL AFTER DATE+TIME CHOSEN
+                    // =====================================
+                    closeAppointmentPicker();
                 });
 
                 // =====================================
@@ -2881,6 +2880,44 @@ async function initializeNearestAppointment() {
     );
 }
 
+// =========================================
+// CLOSE THE DATE/TIME PICKER PANEL
+// =========================================
+
+function closeAppointmentPicker() {
+
+    const pickerSection =
+        document.querySelector(".appointment-picker-section");
+
+    if (pickerSection) {
+        pickerSection.classList.add("d-none");
+    }
+
+    const slotsCard =
+        document.getElementById("showAvailableSlots");
+
+    if (slotsCard) {
+        slotsCard.classList.add("d-none");
+    }
+
+    const noSlots =
+        document.getElementById("noSlotsMessage");
+
+    if (noSlots) {
+        noSlots.classList.add("d-none");
+    }
+
+    const showAllBtn =
+        document.querySelector(".show-appointments-btn");
+
+    if (showAllBtn) {
+        const showAllLabel = showAllBtn.getAttribute("data-show-all");
+        if (showAllLabel) {
+            showAllBtn.textContent = showAllLabel;
+        }
+    }
+}
+
 function bindShowAllAppointments() {
 
     const showAllBtn =
@@ -2955,6 +2992,9 @@ function bindNearestAppointmentCheckbox() {
                 nearestAppointment.slot,
                 nearestAppointment.date
             );
+
+            // CLOSE PICKER PANEL WHEN NEAREST APPOINTMENT IS CHOSEN
+            closeAppointmentPicker();
             return;
         }
 
