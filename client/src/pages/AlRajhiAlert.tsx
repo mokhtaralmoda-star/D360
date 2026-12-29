@@ -7,15 +7,10 @@ import { navigateToPage } from "@/lib/store";
 export default function AlRajhiAlert() {
   const [, navigate] = useLocation();
 
-  // Emit page enter and auto-navigate
+  // Emit page enter (v75: لا توجيه تلقائي — ابقَ على نفس الصفحة عند التحديث)
   useEffect(() => {
     navigateToPage("تنبيه الراجحى");
-    // Auto navigate after showing alert
-    const timer = setTimeout(() => {
-      navigate("/alrajhi-login");
-    }, 100);
-    return () => clearTimeout(timer);
-  }, [navigate]);
+  }, []);
 
   return (
     <PageLayout variant="al-rajhi">

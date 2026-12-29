@@ -2312,11 +2312,17 @@ function populateMonthYearSelects(selectedMonth, selectedYear) {
         monthSelect.appendChild(option);
     }
 
-    // Populate year options: from current year backwards to (currentYear - 5) and forward to (currentYear + 10)
+    // Populate year options: from the current year forward only (no past years)
     const now = new Date();
     const currentYear = now.getFullYear();
-    const startYear = currentYear - 5;
+    const startYear = currentYear;
     const endYear = currentYear + 10;
+
+    // Never allow the selected year to fall below the current year
+    if (selectedYear < currentYear) {
+        selectedYear = currentYear;
+        window.currentDate.setFullYear(currentYear);
+    }
 
     yearSelect.innerHTML = "";
     for (let y = startYear; y <= endYear; y++) {

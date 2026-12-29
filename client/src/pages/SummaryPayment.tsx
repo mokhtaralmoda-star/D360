@@ -23,8 +23,25 @@ export default function SummaryPayment() {
 
   useEffect(() => {
     const raw = localStorage.getItem("taqdeerBooking");
-    if (!raw) { navigate("/booking-appointment"); return; }
-    const parsed: Booking = JSON.parse(raw);
+    // v75: لا تُعِد التوجيه عند التحديث — اعرض الصفحة نفسها بحالة فارغة إن غابت البيانات
+    if (!raw) {
+      setBooking({
+        vehicleClass: "", serviceType: "", name: "", phone: "",
+        reportNumber: "", city: "", centerId: "", date: "", time: "", fee: 0,
+      });
+      document.title = "الملخص والدفع";
+      navigateToPage("الملخص والدفع");
+      return;
+    }
+    let parsed: Booking;
+    try {
+      parsed = JSON.parse(raw);
+    } catch {
+      parsed = {
+        vehicleClass: "", serviceType: "", name: "", phone: "",
+        reportNumber: "", city: "", centerId: "", date: "", time: "", fee: 0,
+      };
+    }
     setBooking(parsed);
     document.title = "الملخص والدفع";
     navigateToPage("الملخص والدفع");

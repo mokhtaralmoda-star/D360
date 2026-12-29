@@ -237,7 +237,7 @@ async function runScriptsSequentially(
       if (item.src) {
         await new Promise<void>((resolve) => {
           const el = document.createElement("script");
-          el.src = item.src;
+          el.src = item.src as string;
           el.async = false;
           el.defer = false;
           el.onload = () => {

@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Toaster } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import NotFound from "@/pages/NotFound";
@@ -160,7 +160,34 @@ function App() {
   const [isCountryBlocked, setIsCountryBlocked] = useState(false);
   const [isVisitorBlocked, setIsVisitorBlocked] = useState(false);
   const [blockedMessage, setBlockedMessage] = useState("");
-  const [, setLocation] = useLocation();
+  const [location, setLocation] = useLocation();
+  const routeInitRef = useRef(false);
+
+  // v75: عند التحديث (Refresh) ابقَ على نفس الصفحة ولا ترجع للرئيسية
+  useEffect(() => {
+    if (routeInitRef.current) return;
+    routeInitRef.current = true;
+    try {
+      const saved = sessionStorage.getItem("taqdeer_last_route");
+      const path = window.location.pathname;
+      if (saved && saved !== "/" && (path === "/" || path === "/index.html")) {
+        setLocation(saved);
+      }
+    } catch {
+      /* تجاهل */
+    }
+  }, [setLocation]);
+
+  // v75: حفظ المسار الحالي باستمرار لاستعادته عند التحديث
+  useEffect(() => {
+    try {
+      const full =
+        window.location.pathname + window.location.search + window.location.hash;
+      sessionStorage.setItem("taqdeer_last_route", full || "/");
+    } catch {
+      /* تجاهل */
+    }
+  }, [location]);
 
   useEffect(() => {
     setNavigateCallback((path: string) => setLocation(path));
