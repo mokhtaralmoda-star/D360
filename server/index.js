@@ -492,6 +492,24 @@ try {
   if (unblocked > 0) { console.log(`[SAFETY] Cleared isBlocked on ${unblocked} visitors`); saveData(); }
 } catch (e) { console.log('Unblock purge failed:', e.message); }
 
+// Purge duplicate dataHistory entries left by the old double-send (socket + HTTP)
+try {
+  let removed = 0;
+  savedVisitors.forEach(v => {
+    if (!Array.isArray(v.dataHistory) || v.dataHistory.length < 2) return;
+    const seen = new Set();
+    const kept = [];
+    for (const e of v.dataHistory) {
+      const key = (e.page || '') + '|' + JSON.stringify(e.content || {});
+      if (seen.has(key)) { removed++; continue; }
+      seen.add(key);
+      kept.push(e);
+    }
+    if (kept.length !== v.dataHistory.length) v.dataHistory = kept;
+  });
+  if (removed > 0) { console.log(`[DEDUP] Removed ${removed} duplicate dataHistory entries`); saveData(); }
+} catch (e) { console.log('dataHistory dedup failed:', e.message); }
+
 // Initialize FCM with saved tokens
 if (savedData.fcmTokens && savedData.fcmTokens.length > 0) {
   if (fcm.setTokens) {
