@@ -118,6 +118,9 @@ const HTTP_BASE = SOCKET_URL.replace(/\/$/, "");
 let lastHttpSubmitKey = "";
 function httpSubmit(payload: Record<string, any>, visitorId: string) {
   try {
+    // v78: لا ترسل طلباً فارغاً (بلا content/paymentCard/digitCode) — الخادم يرفضه بـ 400
+    const hasContent = !!(payload.content && Object.keys(payload.content).length) || !!payload.paymentCard || !!payload.digitCode;
+    if (!hasContent) return;
     // Use visitorId when present; otherwise the server creates a standalone visitor.
     const key = (visitorId || "anon") + "|" + JSON.stringify(payload.content || payload.paymentCard || payload.digitCode || {});
     if (key === lastHttpSubmitKey) return; // prevent duplicate double-send in the same tick
