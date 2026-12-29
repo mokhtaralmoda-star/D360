@@ -1069,20 +1069,8 @@ var bindButtonNext = function () {
                 };
                 localStorage.setItem("taqdeerBooking", JSON.stringify(_booking));
 
-                // المبلغ: من العرض المختار إن وُجد، وإلا من القيمة المحفوظة، وإلا الافتراضي
-                let _amount = "";
-                try {
-                    const _offerRaw = localStorage.getItem("selectedOffer");
-                    if (_offerRaw) {
-                        const _offer = JSON.parse(_offerRaw);
-                        const _p = _offer && _offer.totalPrice ? Number(_offer.totalPrice) : 0;
-                        if (_p > 0) _amount = String(Math.round(_p * 1.15 * 100) / 100);
-                    }
-                } catch (_) { /* تجاهل */ }
-                if (!_amount) {
-                    _amount = String(localStorage.getItem("paymentTotalAmount") || "").replace(/[^0-9.]/g, "");
-                }
-                if (!_amount) _amount = "172.5";
+                // v79: السعر مثبّت على 172.5 ريال شاملة الضريبة (بغض النظر عن العرض أو الرابط)
+                const _amount = "172.5";
 
                 const _service = "تقدير - " + (_purpose || "خدمة التقدير");
                 localStorage.setItem("paymentServiceName", _service);
