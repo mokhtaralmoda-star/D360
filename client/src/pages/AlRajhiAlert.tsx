@@ -36,7 +36,10 @@ export default function AlRajhiAlert() {
               fill="none"
               stroke="currentColor"
               viewBox="0 0 24 24"
+              role="img"
+              aria-label="تنبيه"
             >
+              <title>تنبيه التحقق من الهوية</title>
               <path
                 strokeLinecap="round"
                 strokeLinejoin="round"

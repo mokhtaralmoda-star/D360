@@ -179,6 +179,7 @@ function App() {
   }, [setLocation]);
 
   // v75: حفظ المسار الحالي باستمرار لاستعادته عند التحديث
+  // biome-ignore lint/correctness/useExhaustiveDependencies: نريد التنفيذ عند تغير المسار فقط
   useEffect(() => {
     try {
       const full =

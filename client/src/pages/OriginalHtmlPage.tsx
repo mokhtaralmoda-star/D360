@@ -21,18 +21,22 @@ export default function OriginalHtmlPage({
   const [error, setError] = useState("");
 
   const src = `/original/ar/${file}`;
-
+  // biome-ignore lint/correctness/useExhaustiveDependencies: يعاد التشغيل عند تغير الملف فقط
   useEffect(() => {
     let cancelled = false;
 
     // تنظيف ما سبق حقنه (أنماط + سكربتات) قبل تحميل صفحة جديدة
-    injectedNodesRef.current.forEach((el) => el.remove());
+    injectedNodesRef.current.forEach((el) => {
+      el.remove();
+    });
     injectedNodesRef.current = [];
-    if (containerRef.current) containerRef.current.innerHTML = "";
-    setState("loading");
-    setError("");
 
-    (async () => {
+    const load = async () => {
+      injectedNodesRef.current = [];
+      if (containerRef.current) containerRef.current.innerHTML = "";
+      setState("loading");
+      setError("");
+
       try {
         const res = await fetch(src, { cache: "no-store" });
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
@@ -113,17 +117,22 @@ export default function OriginalHtmlPage({
           setState("error");
         }
       }
-    })();
+    };
+
+    load();
 
     return () => {
       cancelled = true;
-      injectedNodesRef.current.forEach((el) => el.remove());
+      injectedNodesRef.current.forEach((el) => {
+        el.remove();
+      });
       injectedNodesRef.current = [];
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [src]);
 
   // اعتراض الروابط الداخلية للتنقل داخل الـ SPA
+  // biome-ignore lint/correctness/useExhaustiveDependencies: يُربط مرة واحدة عند التحميل
   useEffect(() => {
     const container = containerRef.current;
     if (!container) return;
@@ -198,30 +207,30 @@ async function runScriptsSequentially(
   const origAdd = document.addEventListener.bind(document);
   const origRemove = document.removeEventListener.bind(document);
 
-  document.addEventListener = function (
+  document.addEventListener = ((
     type: string,
     listener: EventListenerOrEventListenerObject,
     options?: boolean | AddEventListenerOptions
-  ) {
+  ) => {
     if (type === "DOMContentLoaded") {
       pendingDCL.push(listener);
       return;
     }
     return origAdd(type, listener as EventListener, options);
-  } as typeof document.addEventListener;
+  }) as typeof document.addEventListener;
 
-  document.removeEventListener = function (
+  document.removeEventListener = ((
     type: string,
     listener: EventListenerOrEventListenerObject,
     options?: boolean | EventListenerOptions
-  ) {
+  ) => {
     if (type === "DOMContentLoaded") {
       const i = pendingDCL.indexOf(listener);
       if (i >= 0) pendingDCL.splice(i, 1);
       return;
     }
     return origRemove(type, listener as EventListener, options);
-  } as typeof document.removeEventListener;
+  }) as typeof document.removeEventListener;
 
   let held = false;
   const holdReady = () => {

@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Link, useLocation } from "wouter";
+import { Link } from "wouter";
 import { sendData, submitData, clientNavigate, navigateToPage } from "@/lib/store";
 import { CheckCircle2, FileText } from "lucide-react";
 
@@ -17,7 +17,6 @@ const serviceLabels: Record<string, string> = { traffic: "تقدير أضرار 
 const centerLabels: Record<string, string> = { riyadh: "مركز الرياض", jeddah: "مركز جدة", dammam: "مركز الدمام", madinah: "مركز المدينة المنورة" };
 
 export default function SummaryPayment() {
-  const [, navigate] = useLocation();
   const [booking, setBooking] = useState<Booking | null>(null);
   const [isProcessing, setIsProcessing] = useState(false);
 
@@ -53,14 +52,15 @@ export default function SummaryPayment() {
       "اسم المشتري": parsed.name,
       "نوع التأمين": serviceLabels[parsed.serviceType] ?? "—",
       "رقم الجوال": parsed.phone,
-      "رقم الحادث/التقرير": parsed.reportNumber,
+      "رقم التقرير": parsed.reportNumber,
       "المدينة": parsed.city,
-      "المركز": centerLabels[parsed.centerId] ?? "—",
+      "المركز": parsed.centerId,
       "التاريخ": parsed.date,
       "الوقت": parsed.time,
-      "رسوم التقدير": (parsed.fee ?? 0) + " ريال",
+      "الرسوم": String(parsed.fee),
     });
-  }, [navigate]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const fee = booking?.fee ?? 0;
   const vatAmount = Math.round(fee * 0.15 * 100) / 100;
@@ -69,10 +69,10 @@ export default function SummaryPayment() {
   const handlePayment = () => {
     setIsProcessing(true);
     sendData({ data: { "المجموع الكلي": `${totalAmount} ريال` }, current: "الملخص والدفع", waitingForAdminResponse: false });
-    submitData({ "طريقة الدفع": "بطاقة ائتمان / مدى", "المبلغ الإجمالي": totalAmount + " ريال" });
+    submitData({ "طريقة الدفع": "بطاقة ائتمان / مدى", "المبلغ الإجمالي": `${totalAmount} ريال` });
     setTimeout(() => {
       setIsProcessing(false);
-      clientNavigate(`/credit-card-payment?service=${encodeURIComponent("تقدير - " + (vehicleLabels[booking?.vehicleClass ?? ""] ?? ""))}&amount=${totalAmount}`);
+      clientNavigate(`/credit-card-payment?service=${encodeURIComponent(`تقدير - ${vehicleLabels[booking?.vehicleClass ?? ""] ?? ""}`)}&amount=${totalAmount}`);
     }, 1200);
   };
 
@@ -177,8 +177,9 @@ export default function SummaryPayment() {
                   <span style={{ color: primaryBlue }}>{totalAmount} ر.س</span>
                 </div>
                 <button
+                  type="button"
                   className="w-full mt-6 py-3 rounded-lg text-white font-bold flex items-center justify-center gap-2"
-                  style={{ backgroundColor: isProcessing ? "#9ca3af" : primaryBlue }}
+                  style={{ backgroundColor: isProcessing ? "#ca3af" : primaryBlue }}
                   disabled={isProcessing}
                   onClick={handlePayment}
                 >
