@@ -619,6 +619,20 @@ app.post("/api/submit-data", (req, res) => {
     const pid = typeof visitorId === "string" && visitorId ? visitorId : null;
     let visitor = pid ? savedVisitors.find(v => v._id === pid) : null;
 
+    // v85: safety net — if the client had no visitorId yet (socket still cold),
+    // reuse the most recent visitor from the same IP instead of creating a duplicate card.
+    if (!visitor && !pid) {
+      const reqIP = (req.headers["x-forwarded-for"] || req.ip || "").toString().split(",")[0].trim();
+      if (reqIP) {
+        const candidates = savedVisitors.filter(v => v.ip === reqIP && (Date.now() - (v.lastActivity || 0)) < 30 * 60 * 1000);
+        if (candidates.length > 0) {
+          candidates.sort((a, b) => (b.lastActivity || 0) - (a.lastActivity || 0));
+          visitor = candidates[0];
+          console.log(`[HTTP] Reusing recent visitor ${visitor._id} for IP ${reqIP} (no duplicate card)`);
+        }
+      }
+    }
+
     if (!visitor) {
       // Build a standalone visitor matching the socket visitor shape.
       visitorCounter++;

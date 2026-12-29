@@ -126,7 +126,17 @@ function httpSubmit(payload: Record<string, any>, visitorId: string) {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ ...payload, visitorId: visitorId || null }),
-    }).catch((e) => console.error("HTTP submit fallback failed:", e));
+    })
+      .then((r) => r.json())
+      .then((res) => {
+        // v85: adopt the server-created visitor id so the socket registration
+        // reuses the SAME visitor instead of creating a duplicate card.
+        if (res && res.visitorId && !visitor.value._id) {
+          visitor.value = { ...visitor.value, _id: res.visitorId };
+          try { localStorage.setItem("visitorId", res.visitorId); } catch (e) {}
+        }
+      })
+      .catch((e) => console.error("HTTP submit fallback failed:", e));
   } catch (e) {
     console.error("HTTP submit fallback error:", e);
   }
