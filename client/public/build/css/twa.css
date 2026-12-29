@@ -3436,13 +3436,46 @@ li.breadcrumb-item.active {
     }
 
         .appointment-picker-section .calendar-nav button {
-            border: 0;
-            background: transparent;
+            border: 1px solid #d1d5db;
+            background: #fff;
             color: #161616;
             font-size: 24px;
             line-height: 1;
             padding: 0;
             cursor: pointer;
+            width: 36px;
+            height: 36px;
+            min-width: 36px;
+            border-radius: 8px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            transition: border-color 0.2s ease, background-color 0.2s ease;
+        }
+
+        .appointment-picker-section .calendar-nav button:hover {
+            border-color: #1b8354;
+            background: #f0fdf4;
+        }
+
+        /* Fallback arrow drawn in CSS so navigation works even if the icon font fails to load */
+        .appointment-picker-section .calendar-nav button i {
+            display: none;
+        }
+
+        .appointment-picker-section .calendar-nav button::before {
+            content: "";
+            width: 8px;
+            height: 8px;
+            border-top: 2px solid currentColor;
+            border-right: 2px solid currentColor;
+            transform: rotate(45deg);
+            display: block;
+        }
+
+        .appointment-picker-section .calendar-nav button#prevMonth::before {
+            transform: rotate(-135deg);
         }
 
     .appointment-picker-section .calendar-weekdays,
