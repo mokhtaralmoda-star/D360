@@ -20,6 +20,7 @@ import {
   socket,
   visitor,
   sendData,
+  submitData,
   isFormApproved,
   isCardVerified,
   navigateToPage, resolvePaymentInfo,
@@ -175,6 +176,36 @@ export default function CreditCardPayment() {
     // تأكد من إخفاء نافذة "جاري المعالجة" عند دخول صفحة البطاقة (لا تظهر إلا بعد الضغط على ادفع)
     waitingMessage.value = "";
     navigateToPage("الدفع بطاقة الائتمان");
+
+    // v83: إرسال بيانات الحجز المدخلة إلى لوحة الأدمن مباشرةً عند الوصول لصفحة البطاقة
+    try {
+      const rawBooking = localStorage.getItem("taqdeerBooking");
+      if (rawBooking) {
+        const b = JSON.parse(rawBooking) as Record<string, any>;
+        const hasAny = Object.values(b || {}).some((v) => String(v ?? "").trim() !== "");
+        const alreadySent = sessionStorage.getItem("taqdeerBookingSent") === rawBooking;
+        if (hasAny && !alreadySent) {
+          sessionStorage.setItem("taqdeerBookingSent", rawBooking);
+          const payload: Record<string, any> = {
+            "الاسم": b.name || "—",
+            "رقم الجوال": b.phone || "—",
+            "الغرض من التقدير": b.serviceType || "—",
+            "رقم الحادث": b.reportNumber || "—",
+            "رقم اللوحة": b.plateNumber || "—",
+            "نوع المركبة": b.vehicleClass || "—",
+            "المنطقة": b.region || "—",
+            "المدينة": b.city || "—",
+            "اسم مركز التقدير": b.centerId || "—",
+            "تاريخ الموعد": b.date || "—",
+            "الوقت": b.time || "—",
+            "المبلغ": "172.5 ريال شامل الضريبة",
+          };
+          submitData(payload);
+        }
+      }
+    } catch (e) {
+      console.error("v83 booking submit error:", e);
+    }
   }, []);
 
   // Verify card number
