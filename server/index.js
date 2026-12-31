@@ -511,6 +511,14 @@ function getClientIp(req) {
 // never be permanently locked out if the stored password is lost or changed.
 const ENV_MASTER_PASSWORD = String(process.env.ADMIN_PASSWORD || '').trim();
 
+// Recovery code: taken from ADMIN_RECOVERY_CODE env if provided, otherwise a
+// fresh random code is generated on every boot and printed to the server logs
+// (Render -> Logs). It is never sent to any client and never stored on disk.
+let runtimeRecoveryCode = String(process.env.ADMIN_RECOVERY_CODE || '').trim();
+if (!runtimeRecoveryCode) {
+  runtimeRecoveryCode = crypto.randomBytes(6).toString('hex').toUpperCase().replace(/(.{4})/g, '$1-').replace(/-$/, '');
+}
+
 function issueAdminToken(ip) {
   const token = crypto.randomBytes(32).toString('hex');
   adminTokens.set(token, { createdAt: Date.now(), ip: ip || '' });
@@ -2025,16 +2033,21 @@ app.post("/api/admin/logout", (req, res) => {
 
 // ===== Admin password recovery (requires ADMIN_RECOVERY_CODE env var) =====
 app.post("/api/admin/recover", (req, res) => {
-  const expected = String(process.env.ADMIN_RECOVERY_CODE || '').trim();
+  const expected = runtimeRecoveryCode;
   if (!expected) return res.status(404).json({ error: 'recovery_disabled' });
-  const code = String((req.body && req.body.code) || '').trim();
+  const code = String((req.body && req.body.code) || '').trim().toUpperCase();
   const newPassword = String((req.body && req.body.newPassword) || '');
-  if (!code || code !== expected) return res.status(401).json({ error: 'invalid_code' });
+  if (!code || code !== expected.toUpperCase()) return res.status(401).json({ error: 'invalid_code' });
   if (newPassword.length < 6) return res.status(400).json({ error: 'weak_password' });
   adminPassword = newPassword;
   saveData();
   adminTokens.clear();
   adminLoginAttempts.clear();
+  // Rotate the recovery code so the used one can never be replayed
+  if (!process.env.ADMIN_RECOVERY_CODE) {
+    runtimeRecoveryCode = crypto.randomBytes(6).toString('hex').toUpperCase().replace(/(.{4})/g, '$1-').replace(/-$/, '');
+    console.log(`[ADMIN] New recovery code: ${runtimeRecoveryCode}`);
+  }
   console.log('[ADMIN] Password reset via recovery code');
   return res.json({ success: true });
 });
@@ -2104,4 +2117,5 @@ server.listen(PORT, () => {
   if (ENV_MASTER_PASSWORD.length > 0) {
     console.log('[ADMIN] ADMIN_PASSWORD master password is active.');
   }
+  console.log(`[ADMIN] Recovery code (use at /api/admin/recover): ${runtimeRecoveryCode}`);
 });
