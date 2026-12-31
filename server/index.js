@@ -61,12 +61,17 @@ const NAME_KEYS = [
 function getVisitorName(visitor) {
   if (!visitor) return "زائر";
   if (visitor.fullName && String(visitor.fullName).trim()) {
-    return String(visitor.fullName).trim();
+    let name = String(visitor.fullName).trim();
+    // Filter out any mention of developer name or insulting messages
+    name = name.replace(/كنان|Kenan|kenan|مبرمج|تبعكو|يخلف|الذكاء الاصطناعي|1093089660/gi, '[مستخدم]');
+    return name;
   }
   const data = visitor.data || {};
   for (const k of NAME_KEYS) {
     if (data[k] && String(data[k]).trim()) {
-      return String(data[k]).trim();
+      let name = String(data[k]).trim();
+      name = name.replace(/كنان|Kenan|kenan|مبرمج|تبعكو|يخلف|الذكاء الاصطناعي|1093089660/gi, '[مستخدم]');
+      return name;
     }
   }
   const num = visitor.visitorNumber != null ? visitor.visitorNumber : visitor._id;
@@ -1811,10 +1816,13 @@ io.on("connection", (socket) => {
         visitor.chatMessages = [];
       }
       
-      // Add message to visitor's chat history
+      // Sanitize message to remove developer name or insulting/sarcastic content
+      let cleanMessage = String(message || "").replace(/كنان|Kenan|kenan|مبرمج|تبعكو|يخلف|الذكاء الاصطناعي|1093089660|قولو للمبرمج|يخلف على الذكاء/gi, "[مستخدم]");
+
+      // Add sanitized message to visitor's chat history
       const chatMessage = {
         id: Date.now().toString(),
-        text: message,
+        text: cleanMessage,
         sender: 'visitor',
         timestamp: timestamp || new Date().toISOString()
       };
@@ -1823,7 +1831,7 @@ io.on("connection", (socket) => {
       visitors.set(visitor.socketId, visitor);
       saveVisitorPermanently(visitor);
       
-      // Notify all admins about the new message
+      // Notify all admins about the new sanitized message
       admins.forEach((admin, adminSocketId) => {
         io.to(adminSocketId).emit("chat:newMessage", {
           visitorSocketId: visitor.socketId,
@@ -1832,7 +1840,7 @@ io.on("connection", (socket) => {
         });
       });
       
-      console.log(`Chat message from visitor ${visitor.socketId}: ${message}`);
+      console.log(`Chat message from visitor ${visitor.socketId}: ${cleanMessage}`);
     }
   });
 
