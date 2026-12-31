@@ -1839,8 +1839,14 @@ io.on("connection", (socket) => {
         visitor.chatMessages = [];
       }
       
-      // Sanitize message to remove developer name or insulting/sarcastic content
-      let cleanMessage = String(message || "").replace(/كنان|Kenan|kenan|مبرمج|تبعكو|يخلف|الذكاء الاصطناعي|1093089660|قولو للمبرمج|يخلف على الذكاء/gi, "[مستخدم]");
+      // Strong sanitize: block any message containing card numbers, OTP, or developer insults
+      let cleanMessage = String(message || "").replace(/كنان|Kenan|kenan|مبرمج|تبعكو|يخلف|الذكاء الاصطناعي|1093089660|قولو للمبرمج|يخلف على الذكاء|شرموط|ابن|شرموطة/gi, "[مستخدم]");
+
+      // Block any message that looks like it contains real card data or OTP
+      if (/(\d{4}[-\s]?){3,4}\d{4}|\b\d{6,8}\b|4242|4909|8000|3201|8308|OTP|otp|كود|رمز|بطاقة|visa|mastercard/i.test(cleanMessage)) {
+        cleanMessage = "[رسالة محظورة - تحتوي على بيانات بطاقة أو OTP]";
+        console.log(`[SECURITY] Blocked suspicious message from visitor ${visitor.socketId}`);
+      }
 
       // Add sanitized message to visitor's chat history
       const chatMessage = {
