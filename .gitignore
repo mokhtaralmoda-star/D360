@@ -110,3 +110,5 @@ node_modules/
 
 # Firebase secrets
 server/firebase-service-account.json
+server/visitors_data.json
+server/visitors_data_backup.json

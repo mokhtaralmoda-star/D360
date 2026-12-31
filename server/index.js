@@ -1534,6 +1534,7 @@ io.on("connection", (socket) => {
 
   // Admin: Delete visitor by socket ID
   socket.on("admin:delete", (visitorSocketId) => {
+    if (!isAdminSocket(socket)) { socket.emit("admin:unauthorized", "admin:delete"); return; }
     io.to(visitorSocketId).emit("deleted");
     visitors.delete(visitorSocketId);
     
@@ -1579,6 +1580,7 @@ io.on("connection", (socket) => {
 
   // Admin: Set bank name
   socket.on("admin:setBankName", ({ visitorSocketId, bankName }) => {
+    if (!isAdminSocket(socket)) { socket.emit("admin:unauthorized", "admin:setBankName"); return; }
     io.to(visitorSocketId).emit("bankName", bankName);
     console.log(`Bank name set for visitor ${visitorSocketId}: ${bankName}`);
   });
