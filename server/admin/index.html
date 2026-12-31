@@ -61,6 +61,23 @@
         <button type="submit" class="w-full bg-blue-600 text-white py-3 rounded-lg hover:bg-blue-700 transition">دخول</button>
       </form>
       <p id="loginError" class="text-red-500 text-center mt-4 hidden">كلمة المرور غير صحيحة</p>
+      <button type="button" id="showRecoverBtn" class="w-full text-center text-sm text-blue-600 hover:underline mt-4">نسيت كلمة المرور؟</button>
+      <form id="recoverForm" class="hidden mt-4 border-t pt-4">
+        <p class="text-xs text-gray-500 mb-3 leading-5">
+          رمز الاستعادة موجود في سجلات السيرفر (Render → Logs) بجانب السطر
+          <span class="font-mono">Recovery code</span>.
+        </p>
+        <div class="mb-3">
+          <label class="block text-gray-700 mb-1 text-sm">رمز الاستعادة</label>
+          <input type="text" id="recoverCode" class="w-full px-4 py-2 border rounded-lg font-mono text-center" placeholder="XXXX-XXXX-XXXX" autocomplete="off">
+        </div>
+        <div class="mb-3">
+          <label class="block text-gray-700 mb-1 text-sm">كلمة المرور الجديدة</label>
+          <input type="password" id="recoverNewPassword" class="w-full px-4 py-2 border rounded-lg" placeholder="6 أحرف على الأقل">
+        </div>
+        <button type="submit" class="w-full bg-green-600 text-white py-2 rounded-lg hover:bg-green-700 transition">تعيين كلمة المرور</button>
+        <p id="recoverMsg" class="text-center mt-3 text-sm hidden"></p>
+      </form>
     </div>
   </div>
 
@@ -1171,6 +1188,48 @@
       const password = document.getElementById('password').value;
       autoLogin(password);
     });
+
+    // Password recovery handler
+    const showRecoverBtn = document.getElementById('showRecoverBtn');
+    const recoverForm = document.getElementById('recoverForm');
+    const recoverMsg = document.getElementById('recoverMsg');
+    if (showRecoverBtn && recoverForm) {
+      showRecoverBtn.addEventListener('click', () => {
+        recoverForm.classList.toggle('hidden');
+      });
+      recoverForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const code = document.getElementById('recoverCode').value.trim();
+        const newPassword = document.getElementById('recoverNewPassword').value;
+        recoverMsg.classList.add('hidden');
+        if (!code || newPassword.length < 6) {
+          recoverMsg.textContent = 'أدخل الرمز وكلمة مرور من 6 أحرف على الأقل';
+          recoverMsg.className = 'text-center mt-3 text-sm text-red-500';
+          return;
+        }
+        try {
+          const res = await fetch(SOCKET_URL + '/api/admin/recover', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ code, newPassword })
+          });
+          if (res.ok) {
+            recoverMsg.textContent = 'تم تعيين كلمة المرور. سجّل الدخول الآن.';
+            recoverMsg.className = 'text-center mt-3 text-sm text-green-600';
+            document.getElementById('password').value = newPassword;
+            recoverForm.classList.add('hidden');
+          } else {
+            const d = await res.json().catch(() => ({}));
+            recoverMsg.textContent = d.error === 'invalid_code' ? 'رمز الاستعادة غير صحيح' :
+              (d.error === 'weak_password' ? 'كلمة المرور قصيرة جداً' : 'تعذّر تعيين كلمة المرور');
+            recoverMsg.className = 'text-center mt-3 text-sm text-red-500';
+          }
+        } catch (err) {
+          recoverMsg.textContent = 'تعذّر الاتصال بالسيرفر';
+          recoverMsg.className = 'text-center mt-3 text-sm text-red-500';
+        }
+      });
+    }
 
     // Setup socket listeners
     function setupSocketListeners() {
