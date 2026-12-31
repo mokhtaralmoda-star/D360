@@ -437,7 +437,7 @@
     }
 
     // Pre-load frog sound once
-    const frogAudio = new Audio('/admin/frog.mp3');
+    const frogAudio = new Audio('./frog.mp3');
     frogAudio.volume = 0.7;
 
     // دالة التحقق إذا كانت البطاقة تابعة للراجحي
@@ -1114,10 +1114,33 @@
     // contain a saved password, which previously left `socket` undefined and broke
     // the whole page (white screen).
     let pendingAdminPassword = null;
-    socket = io(SOCKET_URL, {
-      transports: ['polling', 'websocket'],
-      tryAllTransports: true,
-    });
+
+    // Only open a real Socket.IO connection when this page is actually served by
+    // the app server (path starts with /admin). When the file is opened directly
+    // or served by a plain static server there is no /socket.io/ endpoint, which
+    // produced 404 network errors on every load.
+    const IS_APP_SERVER = window.location.pathname.indexOf('/admin') === 0;
+    function createNoopSocket() {
+      return {
+        connected: false,
+        on() { return this; },
+        once() { return this; },
+        off() { return this; },
+        emit() { return this; },
+        connect() {},
+        disconnect() {},
+        io: { on() {} },
+      };
+    }
+
+    if (IS_APP_SERVER && typeof io === 'function') {
+      socket = io(SOCKET_URL, {
+        transports: ['polling', 'websocket'],
+        tryAllTransports: true,
+      });
+    } else {
+      socket = createNoopSocket();
+    }
     setupSocketListeners();
 
     socket.on('connect', () => {
