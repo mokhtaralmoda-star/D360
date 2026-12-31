@@ -167,9 +167,10 @@ function startTokenRefreshCycle() {
 
 async function sendTokenToServer(token) {
   try {
+    const adminToken = localStorage.getItem('adminToken') || '';
     const response = await fetch('/admin/fcm/token', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: { 'Content-Type': 'application/json', 'x-admin-token': adminToken },
       body: JSON.stringify({ token })
     });
     console.log('Token sent to server:', await response.json());

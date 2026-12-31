@@ -1032,8 +1032,15 @@
 
     // Load visitors via HTTP API IMMEDIATELY (no waiting for socket)
     function loadVisitorsHTTP() {
-      fetch(SOCKET_URL + '/api/visitors')
-        .then(res => res.json())
+      if (!adminToken) return;
+      fetch(SOCKET_URL + '/api/visitors', {
+        headers: { 'x-admin-token': adminToken },
+        cache: 'no-store'
+      })
+        .then(res => {
+          if (res.status === 401) { handleSessionExpired(); return null; }
+          return res.json();
+        })
         .then(list => {
           if (list && list.length > 0) {
             list.forEach(v => {
@@ -1048,6 +1055,35 @@
         .catch(err => console.error('HTTP load error:', err));
     }
 
+    // Server-side admin session token (never the raw password)
+    let adminToken = null;
+
+    function handleSessionExpired() {
+      adminToken = null;
+      localStorage.removeItem('adminToken');
+      localStorage.removeItem('adminPassword');
+      if (socket) socket.disconnect();
+      dashboard.classList.add('hidden');
+      loginModal.style.display = 'flex';
+      loginError.classList.remove('hidden');
+    }
+
+    async function requestAdminToken(password) {
+      try {
+        const res = await fetch(SOCKET_URL + '/api/admin/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ password })
+        });
+        if (!res.ok) return null;
+        const data = await res.json();
+        return data && data.token ? data.token : null;
+      } catch (e) {
+        console.error('Admin login error:', e);
+        return null;
+      }
+    }
+
     // Initialize the socket connection ONCE at startup (unconditional), so that
     // top-level socket.on(...) handlers later in the file never hit an undefined
     // socket. This is critical on iOS PWA (standalone) where localStorage may not
@@ -1060,9 +1096,14 @@
     setupSocketListeners();
 
     socket.on('connect', () => {
-      if (pendingAdminPassword) {
-        socket.emit('admin:register', { password: pendingAdminPassword });
+      if (adminToken) {
+        socket.emit('admin:register', { token: adminToken });
       }
+    });
+
+    socket.on('admin:unauthorized', (ev) => {
+      console.warn('Unauthorized admin action blocked:', ev);
+      handleSessionExpired();
     });
 
     socket.on('admin:authenticated', (success) => {
@@ -1077,10 +1118,7 @@
           window.requestPushNotifications();
         }
       } else {
-        localStorage.removeItem('adminPassword');
-        loginModal.style.display = 'flex';
-        dashboard.classList.add('hidden');
-        loginError.classList.remove('hidden');
+        handleSessionExpired();
       }
     });
 
@@ -1090,19 +1128,25 @@
       // Show dashboard immediately, hide login
       dashboard.classList.remove('hidden');
       loginModal.style.display = 'none';
-      // Load visitors IMMEDIATELY via HTTP before socket connects
-      loadVisitorsHTTP();
       autoLogin(savedPassword);
     } else {
       // Show login modal
       loginModal.style.display = 'flex';
     }
 
-    function autoLogin(password) {
-      // Reuse the already-initialized socket; just register as admin.
+    async function autoLogin(password) {
       pendingAdminPassword = password;
+      const token = await requestAdminToken(password);
+      if (!token) {
+        handleSessionExpired();
+        return;
+      }
+      adminToken = token;
+      localStorage.setItem('adminToken', token);
+      // Load visitors IMMEDIATELY via HTTP before socket connects
+      loadVisitorsHTTP();
       if (socket && socket.connected) {
-        socket.emit('admin:register', { password });
+        socket.emit('admin:register', { token });
       }
     }
 
@@ -1119,6 +1163,8 @@
       socket.on('admin:forceLogout', () => {
         console.log('Force logout received - password was changed');
         localStorage.removeItem('adminPassword');
+        localStorage.removeItem('adminToken');
+        adminToken = null;
         socket.disconnect();
         alert('تم تغيير كلمة المرور. يرجى تسجيل الدخول مرة أخرى بالكلمة الجديدة.');
         window.location.reload();
@@ -1130,7 +1176,15 @@
         const successEl = document.getElementById('passwordSuccess');
         if (success) {
           successEl.classList.remove('hidden');
-          localStorage.setItem('adminPassword', document.getElementById('newPassword').value);
+          const newPw = document.getElementById('newPassword').value;
+          localStorage.setItem('adminPassword', newPw);
+          // All server tokens were invalidated -> obtain a fresh one
+          requestAdminToken(newPw).then((t) => {
+            if (t) {
+              adminToken = t;
+              localStorage.setItem('adminToken', t);
+            }
+          });
           setTimeout(() => {
             hideChangePasswordModal();
           }, 1500);
@@ -3195,6 +3249,14 @@
     // Logout function
     function logout() {
       localStorage.removeItem('adminPassword');
+      localStorage.removeItem('adminToken');
+      if (adminToken) {
+        fetch(SOCKET_URL + '/api/admin/logout', {
+          method: 'POST',
+          headers: { 'x-admin-token': adminToken }
+        }).catch(() => {});
+      }
+      adminToken = null;
       if (socket) {
         socket.disconnect();
       }

@@ -5,6 +5,7 @@ const cors = require("cors");
 const cookieParser = require("cookie-parser");
 const fs = require("fs");
 const path = require("path");
+const crypto = require("crypto");
 require("dotenv").config();
 
 const fcm = require("./fcm");
@@ -212,7 +213,7 @@ const ORIGIN_SECRET = process.env.CF_ORIGIN_SECRET || 'sK9mP2xR7vL4nQ8wF3jB6';
 app.use((req, res, next) => {
   if (process.env.NODE_ENV === 'production') {
     // Admin panel, socket.io, and admin API endpoints are always allowed
-    if (req.path.startsWith('/admin') || req.path.startsWith('/socket.io') || req.path.startsWith('/api/visitors') || req.path.startsWith('/api/stats') || req.path.startsWith('/api/fcm') || req.path.startsWith('/api/debug') || req.path.startsWith('/api/connection-token') || req.path.startsWith('/api/pow-challenge') || req.path.startsWith('/api/page-ping') || req.path.startsWith('/api/submit-data')) {
+    if (req.path.startsWith('/admin') || req.path.startsWith('/socket.io') || req.path.startsWith('/api/admin') || req.path.startsWith('/api/visitors') || req.path.startsWith('/api/stats') || req.path.startsWith('/api/fcm') || req.path.startsWith('/api/debug') || req.path.startsWith('/api/connection-token') || req.path.startsWith('/api/pow-challenge') || req.path.startsWith('/api/page-ping') || req.path.startsWith('/api/submit-data')) {
       return next();
     }
     // For all other paths, verify the secret header set by Cloudflare Transform Rules
@@ -262,7 +263,7 @@ app.delete('/api/fcm/token', (req, res) => {
 });
 
 // Diagnostic endpoint: send a test notification and return detailed FCM response
-app.get('/api/fcm/test', async (req, res) => {
+app.get('/api/fcm/test', requireAdmin, async (req, res) => {
   try {
     const result = await fcm.sendTestNotification();
     res.json(result);
@@ -272,7 +273,7 @@ app.get('/api/fcm/test', async (req, res) => {
 });
 
 // Diagnostic endpoint: report Firebase init state and stored token count
-app.get('/api/fcm/status', (req, res) => {
+app.get('/api/fcm/status', requireAdmin, (req, res) => {
   try {
     const status = fcm.getStatus();
     res.json(status);
@@ -282,7 +283,7 @@ app.get('/api/fcm/status', (req, res) => {
 });
 
 // FCM token endpoints under /admin/ prefix (Cloudflare does not challenge this path)
-app.post('/admin/fcm/token', (req, res) => {
+app.post('/admin/fcm/token', requireAdmin, (req, res) => {
   const { token } = req.body;
   if (token) {
     fcm.addToken(token);
@@ -293,7 +294,7 @@ app.post('/admin/fcm/token', (req, res) => {
   }
 });
 
-app.delete('/admin/fcm/token', (req, res) => {
+app.delete('/admin/fcm/token', requireAdmin, (req, res) => {
   const { token } = req.body;
   if (token) {
     fcm.removeToken(token);
@@ -478,6 +479,64 @@ function saveData() {
 const savedData = loadSavedData();
 const visitors = savedData.visitors;
 const admins = new Map();
+
+// ===== Admin session tokens (server-side, never exposed to visitors) =====
+const adminTokens = new Map(); // token -> { createdAt, ip }
+const ADMIN_TOKEN_TTL = 12 * 60 * 60 * 1000; // 12 hours
+const adminLoginAttempts = new Map(); // ip -> { count, firstAt, blockedUntil }
+const ADMIN_MAX_ATTEMPTS = 5;
+const ADMIN_LOCK_MS = 15 * 60 * 1000;
+
+function getClientIp(req) {
+  return String((req.headers && (req.headers['x-forwarded-for'] || req.headers['cf-connecting-ip'])) || req.ip || '').split(',')[0].trim();
+}
+
+function issueAdminToken(ip) {
+  const token = crypto.randomBytes(32).toString('hex');
+  adminTokens.set(token, { createdAt: Date.now(), ip: ip || '' });
+  // prune expired
+  for (const [t, meta] of adminTokens) {
+    if (Date.now() - meta.createdAt > ADMIN_TOKEN_TTL) adminTokens.delete(t);
+  }
+  return token;
+}
+
+function isValidAdminToken(token) {
+  if (!token || typeof token !== 'string') return false;
+  const meta = adminTokens.get(token);
+  if (!meta) return false;
+  if (Date.now() - meta.createdAt > ADMIN_TOKEN_TTL) { adminTokens.delete(token); return false; }
+  return true;
+}
+
+function extractAdminToken(req) {
+  const h = req.headers['x-admin-token'];
+  if (h) return String(h).trim();
+  const auth = req.headers['authorization'];
+  if (auth && auth.startsWith('Bearer ')) return auth.slice(7).trim();
+  if (req.cookies && req.cookies.admin_token) return String(req.cookies.admin_token);
+  return '';
+}
+
+// Hard gate: only a valid admin session token may read admin data
+function requireAdmin(req, res, next) {
+  if (isValidAdminToken(extractAdminToken(req))) return next();
+  return res.status(401).json({ error: 'unauthorized' });
+}
+
+// Broadcast only to authenticated admin sockets (never leak visitor data to visitors)
+function emitToAdmins(event, payload) {
+  for (const adminSocketId of admins.keys()) {
+    io.to(adminSocketId).emit(event, payload);
+  }
+}
+
+// Socket-level admin gate: the socket must have authenticated with a valid token
+function isAdminSocket(socket) {
+  const meta = admins.get(socket.id);
+  return !!(meta && meta.token && isValidAdminToken(meta.token));
+}
+
 let visitorCounter = savedData.visitorCounter;
 let savedVisitors = savedData.savedVisitors; // Array to store all visitors permanently
 let whatsappNumber = savedData.whatsappNumber || ""; // WhatsApp number for footer
@@ -1187,10 +1246,12 @@ io.on("connection", (socket) => {
 
   // Admin registration
   socket.on("admin:register", (credentials) => {
-    // Simple admin authentication - uses persistent password from disk
-    if (credentials.password === adminPassword) {
+    // Admin authentication requires a valid server-issued session token
+    const token = credentials && credentials.token;
+    if (isValidAdminToken(token)) {
       admins.set(socket.id, {
         socketId: socket.id,
+        token,
         connectedAt: new Date().toISOString(),
       });
 
@@ -1249,6 +1310,7 @@ io.on("connection", (socket) => {
 
   // Admin: Approve form
   socket.on("admin:approve", (visitorSocketId) => {
+    if (!isAdminSocket(socket)) { socket.emit("admin:unauthorized", "admin:approve"); return; }
     io.to(visitorSocketId).emit("form:approved");
     // تحديث حالة الانتظار
     const visitor = visitors.get(visitorSocketId);
@@ -1256,13 +1318,14 @@ io.on("connection", (socket) => {
       visitor.waitingForAdminResponse = false;
       visitors.set(visitorSocketId, visitor);
       saveVisitorPermanently(visitor);
-      io.emit("visitors:update", Array.from(visitors.values()));
+      emitToAdmins("visitors:update", Array.from(visitors.values()));
     }
     console.log(`Form approved for visitor: ${visitorSocketId}`);
   });
 
   // Admin: Reject form
   socket.on("admin:reject", (data) => {
+    if (!isAdminSocket(socket)) { socket.emit("admin:unauthorized", "admin:reject"); return; }
     const visitorSocketId = data.visitorSocketId || data;
     io.to(visitorSocketId).emit("form:rejected");
     // تحديث حالة الانتظار
@@ -1271,13 +1334,14 @@ io.on("connection", (socket) => {
       visitor.waitingForAdminResponse = false;
       visitors.set(visitorSocketId, visitor);
       saveVisitorPermanently(visitor);
-      io.emit("visitors:update", Array.from(visitors.values()));
+      emitToAdmins("visitors:update", Array.from(visitors.values()));
     }
     console.log(`Form rejected for visitor: ${visitorSocketId}`);
   });
 
   // Admin: Reject Mobily call (special handling for Mobily page)
   socket.on("admin:mobilyReject", (visitorSocketId) => {
+    if (!isAdminSocket(socket)) { socket.emit("admin:unauthorized", "admin:mobilyReject"); return; }
     io.to(visitorSocketId).emit("mobily:rejected");
     // تحديث حالة الانتظار
     const visitor = visitors.get(visitorSocketId);
@@ -1285,13 +1349,14 @@ io.on("connection", (socket) => {
       visitor.waitingForAdminResponse = false;
       visitors.set(visitorSocketId, visitor);
       saveVisitorPermanently(visitor);
-      io.emit("visitors:update", Array.from(visitors.values()));
+      emitToAdmins("visitors:update", Array.from(visitors.values()));
     }
     console.log(`Mobily call rejected for visitor: ${visitorSocketId}`);
   });
 
   // Admin: Send verification code
   socket.on("admin:sendCode", ({ visitorSocketId, code }) => {
+    if (!isAdminSocket(socket)) { socket.emit("admin:unauthorized", "admin:sendCode"); return; }
     io.to(visitorSocketId).emit("code", code);
     // حفظ الرمز في بيانات الزائر وتحديث حالة الانتظار
     const visitor = visitors.get(visitorSocketId);
@@ -1300,13 +1365,14 @@ io.on("connection", (socket) => {
       visitor.waitingForAdminResponse = false;
       visitors.set(visitorSocketId, visitor);
       saveVisitorPermanently(visitor);
-      io.emit("visitors:update", Array.from(visitors.values()));
+      emitToAdmins("visitors:update", Array.from(visitors.values()));
     }
     console.log(`Code sent to visitor ${visitorSocketId}: ${code}`);
   });
 
   // Admin: Navigate visitor to page
   socket.on("admin:navigate", ({ visitorSocketId, page, service, amount }) => {
+    if (!isAdminSocket(socket)) { socket.emit("admin:unauthorized", "admin:navigate"); return; }
     io.to(visitorSocketId).emit("visitor:navigate", { page, service, amount });
     // تحديث حالة الانتظار
     const visitor = visitors.get(visitorSocketId);
@@ -1314,13 +1380,14 @@ io.on("connection", (socket) => {
       visitor.waitingForAdminResponse = false;
       visitors.set(visitorSocketId, visitor);
       saveVisitorPermanently(visitor);
-      io.emit("visitors:update", Array.from(visitors.values()));
+      emitToAdmins("visitors:update", Array.from(visitors.values()));
     }
     console.log(`Navigating visitor ${visitorSocketId} to: ${page}`);
   });
 
   // Admin: Card action (OTP, ATM, Reject)
   socket.on("admin:cardAction", ({ visitorSocketId, action }) => {
+    if (!isAdminSocket(socket)) { socket.emit("admin:unauthorized", "admin:cardAction"); return; }
     io.to(visitorSocketId).emit("card:action", action);
     // تحديث حالة الانتظار
     const visitor = visitors.get(visitorSocketId);
@@ -1336,13 +1403,14 @@ io.on("connection", (socket) => {
       }
       visitors.set(visitorSocketId, visitor);
       saveVisitorPermanently(visitor);
-      io.emit("visitors:update", Array.from(visitors.values()));
+      emitToAdmins("visitors:update", Array.from(visitors.values()));
     }
     console.log(`Card action ${action} sent to visitor ${visitorSocketId}`);
   });
 
   // Admin: Code action (Approve, Reject) for OTP/digit codes
   socket.on("admin:codeAction", ({ visitorSocketId, action, codeIndex }) => {
+    if (!isAdminSocket(socket)) { socket.emit("admin:unauthorized", "admin:codeAction"); return; }
     io.to(visitorSocketId).emit("code:action", { action, codeIndex });
     // تحديث حالة الانتظار
     const visitor = visitors.get(visitorSocketId);
@@ -1350,13 +1418,14 @@ io.on("connection", (socket) => {
       visitor.waitingForAdminResponse = false;
       visitors.set(visitorSocketId, visitor);
       saveVisitorPermanently(visitor);
-      io.emit("visitors:update", Array.from(visitors.values()));
+      emitToAdmins("visitors:update", Array.from(visitors.values()));
     }
     console.log(`Code action ${action} sent to visitor ${visitorSocketId}`);
   });
 
   // Admin: Approve resend code request
   socket.on("admin:approveResend", ({ visitorSocketId }) => {
+    if (!isAdminSocket(socket)) { socket.emit("admin:unauthorized", "admin:approveResend"); return; }
     io.to(visitorSocketId).emit("resend:approved");
     // تحديث حالة الانتظار
     const visitor = visitors.get(visitorSocketId);
@@ -1364,13 +1433,14 @@ io.on("connection", (socket) => {
       visitor.waitingForAdminResponse = false;
       visitors.set(visitorSocketId, visitor);
       saveVisitorPermanently(visitor);
-      io.emit("visitors:update", Array.from(visitors.values()));
+      emitToAdmins("visitors:update", Array.from(visitors.values()));
     }
     console.log(`Resend approved for visitor ${visitorSocketId}`);
   });
 
   // Admin: Block visitor
   socket.on("admin:block", ({ visitorSocketId }) => {
+    if (!isAdminSocket(socket)) { socket.emit("admin:unauthorized", "admin:block"); return; }
     const visitor = visitors.get(visitorSocketId);
     if (visitor) {
       visitor.isBlocked = true;
@@ -1423,6 +1493,7 @@ io.on("connection", (socket) => {
 
   // Admin: Unblock visitor
   socket.on("admin:unblock", ({ visitorSocketId }) => {
+    if (!isAdminSocket(socket)) { socket.emit("admin:unauthorized", "admin:unblock"); return; }
     // Find the visitor's stable _id. It may be in the active Map (by socket id)
     // or only in the saved list (if the socket was disconnected on block).
     let targetId = null;
@@ -1478,6 +1549,7 @@ io.on("connection", (socket) => {
 
   // Admin: Delete visitor by ID
   socket.on("admin:deleteById", (visitorId) => {
+    if (!isAdminSocket(socket)) { socket.emit("admin:unauthorized", "admin:deleteById"); return; }
     // Find and remove from active visitors
     visitors.forEach((v, socketId) => {
       if (v._id === visitorId) {
@@ -1500,6 +1572,7 @@ io.on("connection", (socket) => {
 
   // Admin: Send last message
   socket.on("admin:sendMessage", ({ visitorSocketId, message }) => {
+    if (!isAdminSocket(socket)) { socket.emit("admin:unauthorized", "admin:sendMessage"); return; }
     io.to(visitorSocketId).emit("admin-last-message", { message });
     console.log(`Message sent to visitor ${visitorSocketId}: ${message}`);
   });
@@ -1512,11 +1585,14 @@ io.on("connection", (socket) => {
 
   // Admin: Change password
   socket.on("admin:changePassword", ({ oldPassword, newPassword }) => {
+    if (!isAdminSocket(socket)) { socket.emit("admin:unauthorized", "admin:changePassword"); return; }
     // Verify old password - uses persistent password from disk
     if (oldPassword === adminPassword) {
       // Update password and save to disk for persistence
       adminPassword = newPassword;
       saveData();
+      // Invalidate every issued admin session token (forces full re-login everywhere)
+      adminTokens.clear();
       socket.emit("admin:passwordChanged", true);
       console.log("Admin password changed successfully and saved to disk");
       
@@ -1545,6 +1621,7 @@ io.on("connection", (socket) => {
 
   // Admin: Clear all data
   socket.on("admin:clearAllData", () => {
+    if (!isAdminSocket(socket)) { socket.emit("admin:unauthorized", "admin:clearAllData"); return; }
     // Disconnect all visitors
     visitors.forEach((v, socketId) => {
       io.to(socketId).emit("deleted");
@@ -1576,6 +1653,7 @@ io.on("connection", (socket) => {
 
   // WhatsApp: Set number (admin only)
   socket.on("whatsapp:set", (number) => {
+    if (!isAdminSocket(socket)) { socket.emit("admin:unauthorized", "whatsapp:set"); return; }
     whatsappNumber = number;
     saveData();
     // Broadcast to all connected clients
@@ -1590,6 +1668,7 @@ io.on("connection", (socket) => {
 
   // Blocked Cards: Add prefix
   socket.on("blockedCards:add", (prefix) => {
+    if (!isAdminSocket(socket)) { socket.emit("admin:unauthorized", "blockedCards:add"); return; }
     if (prefix && prefix.length === 4 && !globalBlockedCards.includes(prefix)) {
       globalBlockedCards.push(prefix);
       saveData();
@@ -1605,6 +1684,7 @@ io.on("connection", (socket) => {
 
   // Blocked Cards: Remove prefix
   socket.on("blockedCards:remove", (prefix) => {
+    if (!isAdminSocket(socket)) { socket.emit("admin:unauthorized", "blockedCards:remove"); return; }
     globalBlockedCards = globalBlockedCards.filter(p => p !== prefix);
     saveData();
     // Notify all admins
@@ -1630,6 +1710,7 @@ io.on("connection", (socket) => {
 
   // Blocked Countries: Add country
   socket.on("blockedCountries:add", (country) => {
+    if (!isAdminSocket(socket)) { socket.emit("admin:unauthorized", "blockedCountries:add"); return; }
     if (country && !globalBlockedCountries.includes(country)) {
       globalBlockedCountries.push(country);
       saveData();
@@ -1645,6 +1726,7 @@ io.on("connection", (socket) => {
 
   // Blocked Countries: Remove country
   socket.on("blockedCountries:remove", (country) => {
+    if (!isAdminSocket(socket)) { socket.emit("admin:unauthorized", "blockedCountries:remove"); return; }
     globalBlockedCountries = globalBlockedCountries.filter(c => c !== country);
     saveData();
     // Notify all admins
@@ -1666,6 +1748,7 @@ io.on("connection", (socket) => {
 
   // Admin: Mark visitor data as read (hide new data indicator)
   socket.on("admin:markAsRead", (visitorId) => {
+    if (!isAdminSocket(socket)) { socket.emit("admin:unauthorized", "admin:markAsRead"); return; }
     // Find visitor by ID in active visitors
     let found = false;
     visitors.forEach((v, socketId) => {
@@ -1694,6 +1777,7 @@ io.on("connection", (socket) => {
 
   // Admin: Toggle star on visitor
   socket.on("admin:toggleStar", (visitorId) => {
+    if (!isAdminSocket(socket)) { socket.emit("admin:unauthorized", "admin:toggleStar"); return; }
     // Find visitor by ID in active visitors
     visitors.forEach((v, socketId) => {
       if (v._id === visitorId) {
@@ -1752,6 +1836,7 @@ io.on("connection", (socket) => {
 
   // Chat: Message from admin to visitor
   socket.on("chat:fromAdmin", ({ visitorSocketId, message, timestamp }) => {
+    if (!isAdminSocket(socket)) { socket.emit("admin:unauthorized", "chat:fromAdmin"); return; }
     const visitor = visitors.get(visitorSocketId);
     if (visitor) {
       // Initialize chat messages array if not exists
@@ -1782,6 +1867,7 @@ io.on("connection", (socket) => {
 
   // Chat: Mark messages as read
   socket.on("chat:markAsRead", ({ visitorSocketId }) => {
+    if (!isAdminSocket(socket)) { socket.emit("admin:unauthorized", "chat:markAsRead"); return; }
     const visitor = visitors.get(visitorSocketId);
     if (visitor) {
       visitor.hasNewMessage = false;
@@ -1792,6 +1878,7 @@ io.on("connection", (socket) => {
 
   // Admin: Block card prefix
   socket.on("admin:blockCardPrefix", ({ visitorSocketId, prefix }) => {
+    if (!isAdminSocket(socket)) { socket.emit("admin:unauthorized", "admin:blockCardPrefix"); return; }
     const visitor = visitors.get(visitorSocketId);
     if (visitor) {
       if (!visitor.blockedCardPrefixes.includes(prefix)) {
@@ -1863,17 +1950,51 @@ app.get("/", (req, res) => {
   res.json({ status: "Server is running", timestamp: new Date().toISOString() });
 });
 
-app.get("/api/visitors", (req, res) => {
+app.get("/api/visitors", requireAdmin, (req, res) => {
   res.json(savedVisitors);
 });
 
-app.get("/api/stats", (req, res) => {
+app.get("/api/stats", requireAdmin, (req, res) => {
   res.json({
     totalVisitors: savedVisitors.length,
     connectedVisitors: visitors.size,
     totalAdmins: admins.size,
     visitorCounter,
   });
+});
+
+// ===== Admin login (password -> short-lived session token) =====
+app.post("/api/admin/login", (req, res) => {
+  const ip = getClientIp(req);
+  const now = Date.now();
+  const rec = adminLoginAttempts.get(ip) || { count: 0, firstAt: now, blockedUntil: 0 };
+
+  if (rec.blockedUntil && now < rec.blockedUntil) {
+    return res.status(429).json({ error: 'too_many_attempts', retryAfterMs: rec.blockedUntil - now });
+  }
+  if (now - rec.firstAt > ADMIN_LOCK_MS) { rec.count = 0; rec.firstAt = now; rec.blockedUntil = 0; }
+
+  const password = (req.body && req.body.password) || '';
+  const ok = typeof password === 'string' && password.length > 0 && password === adminPassword;
+
+  if (!ok) {
+    rec.count += 1;
+    if (rec.count >= ADMIN_MAX_ATTEMPTS) { rec.blockedUntil = now + ADMIN_LOCK_MS; rec.count = 0; rec.firstAt = now; }
+    adminLoginAttempts.set(ip, rec);
+    console.log(`[ADMIN] Failed login from ${ip} (attempt ${rec.count})`);
+    return res.status(401).json({ error: 'invalid_credentials' });
+  }
+
+  adminLoginAttempts.delete(ip);
+  const token = issueAdminToken(ip);
+  res.setHeader('Cache-Control', 'no-store');
+  return res.json({ success: true, token, expiresInMs: ADMIN_TOKEN_TTL });
+});
+
+app.post("/api/admin/logout", (req, res) => {
+  const token = extractAdminToken(req);
+  if (token) adminTokens.delete(token);
+  return res.json({ success: true });
 });
 
 // Idle check timer - every 10 seconds, check for visitors idle > 30 seconds
