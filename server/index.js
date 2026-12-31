@@ -687,15 +687,32 @@ async function fetchCountryForVisitor(visitor) {
 }
 
 // Check if user agent is a bot or crawler - COMPREHENSIVE BLOCKING
-// Bot check DISABLED
+// Comprehensive bot detection (now ENABLED and strengthened)
 function isBot(ua) {
+  if (!ua) return true;
+  const lower = ua.toLowerCase();
+  
+  // Strong patterns for automation tools and suspicious behavior
+  const botPatterns = /bot|crawler|spider|scrapy|httpclient|python|curl|wget|postman|insomnia|test|selenium|phantomjs|headless|playwright|puppeteer|automation|script|java|go-http|axios|node|fetch|java|python-requests|httpie|insomnia|postman|burp|zap|nikto|sqlmap/i;
+  
+  if (botPatterns.test(lower)) return true;
+  
+  // Additional heuristics for fake UA that this bot is using
+  if (lower.includes('mobile') && lower.includes('macos') && lower.includes('safari') && 
+      (lower.includes('test') || lower.includes('automation') || !lower.includes('version'))) {
+    return true; // Suspicious combination used by the current bot
+  }
+  
   return false;
 }
 
-// Visitor validation DISABLED - allow everyone
 function isValidVisitor(ua) {
+  if (isBot(ua)) return false;
   return true;
 }
+
+// Global blacklist for IPs and visitor IDs that send bad content
+// (moved to top of file - these variables are already declared there)
 
 // Parse user agent
 function parseUserAgent(ua) {
