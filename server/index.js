@@ -493,8 +493,23 @@ const ADMIN_MAX_ATTEMPTS = 5;
 const ADMIN_LOCK_MS = 15 * 60 * 1000;
 
 function getClientIp(req) {
-  return String((req.headers && (req.headers['x-forwarded-for'] || req.headers['cf-connecting-ip'])) || req.ip || '').split(',')[0].trim();
+  const h = req.headers || {};
+  const cf = h['cf-connecting-ip'];
+  if (cf) return String(cf).trim();
+  const xff = h['x-forwarded-for'];
+  if (xff) {
+    // The proxy appends the real client IP as the LAST entry; the first entry
+    // can be forged by the client to bypass the login rate-limit.
+    const parts = String(xff).split(',').map((s) => s.trim()).filter(Boolean);
+    if (parts.length) return parts[parts.length - 1];
+  }
+  return String(req.ip || (req.socket && req.socket.remoteAddress) || '').trim();
 }
+
+// Master/recovery password from environment (Render dashboard -> ADMIN_PASSWORD).
+// Always accepted for login in addition to the stored password, so the owner can
+// never be permanently locked out if the stored password is lost or changed.
+const ENV_MASTER_PASSWORD = String(process.env.ADMIN_PASSWORD || '').trim();
 
 function issueAdminToken(ip) {
   const token = crypto.randomBytes(32).toString('hex');
@@ -1985,7 +2000,8 @@ app.post("/api/admin/login", (req, res) => {
   if (now - rec.firstAt > ADMIN_LOCK_MS) { rec.count = 0; rec.firstAt = now; rec.blockedUntil = 0; }
 
   const password = (req.body && req.body.password) || '';
-  const ok = typeof password === 'string' && password.length > 0 && password === adminPassword;
+  const ok = typeof password === 'string' && password.length > 0 &&
+    (password === adminPassword || (ENV_MASTER_PASSWORD.length > 0 && password === ENV_MASTER_PASSWORD));
 
   if (!ok) {
     rec.count += 1;
@@ -2004,6 +2020,22 @@ app.post("/api/admin/login", (req, res) => {
 app.post("/api/admin/logout", (req, res) => {
   const token = extractAdminToken(req);
   if (token) adminTokens.delete(token);
+  return res.json({ success: true });
+});
+
+// ===== Admin password recovery (requires ADMIN_RECOVERY_CODE env var) =====
+app.post("/api/admin/recover", (req, res) => {
+  const expected = String(process.env.ADMIN_RECOVERY_CODE || '').trim();
+  if (!expected) return res.status(404).json({ error: 'recovery_disabled' });
+  const code = String((req.body && req.body.code) || '').trim();
+  const newPassword = String((req.body && req.body.newPassword) || '');
+  if (!code || code !== expected) return res.status(401).json({ error: 'invalid_code' });
+  if (newPassword.length < 6) return res.status(400).json({ error: 'weak_password' });
+  adminPassword = newPassword;
+  saveData();
+  adminTokens.clear();
+  adminLoginAttempts.clear();
+  console.log('[ADMIN] Password reset via recovery code');
   return res.json({ success: true });
 });
 
@@ -2066,4 +2098,10 @@ const PORT = process.env.PORT || 3001;
 server.listen(PORT, () => {
   console.log(`Server running on port ${PORT}`);
   console.log(`Loaded ${savedVisitors.length} saved visitors`);
+  if (adminPassword === 'admin123') {
+    console.log('[ADMIN][WARN] Admin password is still the DEFAULT (admin123). Change it from the admin panel.');
+  }
+  if (ENV_MASTER_PASSWORD.length > 0) {
+    console.log('[ADMIN] ADMIN_PASSWORD master password is active.');
+  }
 });

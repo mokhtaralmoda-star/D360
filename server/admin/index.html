@@ -1068,18 +1068,25 @@
       loginError.classList.remove('hidden');
     }
 
+    let lastLoginError = null;
+
     async function requestAdminToken(password) {
+      lastLoginError = null;
       try {
         const res = await fetch(SOCKET_URL + '/api/admin/login', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ password })
         });
-        if (!res.ok) return null;
+        if (!res.ok) {
+          lastLoginError = res.status === 429 ? 'locked' : (res.status === 401 ? 'invalid' : 'server');
+          return null;
+        }
         const data = await res.json();
         return data && data.token ? data.token : null;
       } catch (e) {
         console.error('Admin login error:', e);
+        lastLoginError = 'network';
         return null;
       }
     }
@@ -1140,6 +1147,13 @@
       const token = await requestAdminToken(password);
       if (!token) {
         handleSessionExpired();
+        if (lastLoginError === 'locked') {
+          loginError.textContent = 'تم إيقاف المحاولات مؤقتاً بسبب تكرار كلمة مرور خاطئة. انتظر 15 دقيقة ثم أعد المحاولة.';
+        } else if (lastLoginError === 'network' || lastLoginError === 'server') {
+          loginError.textContent = 'تعذّر الاتصال بالسيرفر. تحقق من الإنترنت ثم أعد المحاولة.';
+        } else {
+          loginError.textContent = 'كلمة المرور غير صحيحة';
+        }
         return;
       }
       adminToken = token;
