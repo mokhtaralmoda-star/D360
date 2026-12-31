@@ -60,7 +60,7 @@
         </div>
         <button type="submit" class="w-full bg-blue-600 text-white py-3 rounded-lg hover:bg-blue-700 transition">دخول</button>
       </form>
-      <p id="loginError" class="text-red-500 text-center mt-4 hidden">كلمة المرور غير صحيحة</p>
+      <p id="loginError" class="text-red-500 text-center mt-4 hidden">كلمة المرور غير صحيحة أو انتهت الجلسة. حاول مرة أخرى.</p>
       <button type="button" id="showRecoverBtn" class="w-full text-center text-sm text-blue-600 hover:underline mt-4">نسيت كلمة المرور؟</button>
       <form id="recoverForm" class="hidden mt-4 border-t pt-4">
         <p class="text-xs text-gray-500 mb-3 leading-5">
@@ -1198,6 +1198,21 @@
       }
       adminToken = token;
       localStorage.setItem('adminToken', token);
+
+      // The password was accepted by the server: reveal the dashboard right away.
+      // Never wait for the socket handshake — a previous failed attempt calls
+      // handleSessionExpired() which disconnects the socket, and nothing used to
+      // reconnect it, so 'admin:authenticated' never fired again and the correct
+      // password kept showing "كلمة المرور غير صحيحة".
+      loginError.classList.add('hidden');
+      loginModal.style.display = 'none';
+      dashboard.classList.remove('hidden');
+
+      // Re-open the socket if a previous attempt left it disconnected.
+      if (socket && !socket.connected && typeof socket.connect === 'function') {
+        try { socket.connect(); } catch (e) { console.warn('socket reconnect failed:', e); }
+      }
+
       // Load visitors IMMEDIATELY via HTTP before socket connects
       loadVisitorsHTTP();
       if (socket && socket.connected) {
